@@ -8,6 +8,13 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("bel-v2",new() { Title="BEL V2 research depth", Version="v2" });
+    c.DocInclusionPredicate((_,api)=>api.RelativePath?.StartsWith("api/bel/v2/order-book",StringComparison.Ordinal)==true);
+    c.SupportNonNullableReferenceTypes();
+});
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<SessionCoverageMonitor>();
 builder.Services.AddSingleton<PredictionEvaluation>();
@@ -32,6 +39,23 @@ builder.Services.AddSingleton(TimeProvider.System);
 var holidays = builder.Configuration.GetSection("Nse:Holidays").Get<string[]>() ?? [];
 builder.Services.AddSingleton(new NseCalendar(holidays.Select(value =>
     DateOnly.ParseExact(value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture))));
+var section=builder.Configuration.GetSection(MarketDepthOptions.Section);
+var depthOptions=section.Get<MarketDepthOptions>() ?? new();
+// ConfigurationBinder appends to initialized arrays. Replace them with the exact configured values.
+depthOptions.Weights=section.GetSection("Weights").Get<decimal[]>() ?? depthOptions.Weights;
+depthOptions.RollingWindowsSeconds=section.GetSection("RollingWindowsSeconds").Get<int[]>() ?? depthOptions.RollingWindowsSeconds;
+depthOptions.Validate();
+builder.Services.AddSingleton(depthOptions);
+builder.Services.AddSingleton<IMarketDepthSnapshotStore,InMemoryMarketDepthSnapshotStore>();
+builder.Services.AddSingleton<IOrderBookImbalanceCalculator,OrderBookImbalanceCalculator>();
+builder.Services.AddSingleton<BelMarketDepthStatisticsService>();
+builder.Services.AddSingleton<BelMarketDepthService>();
+builder.Services.AddSingleton<IBelMarketDepthService>(sp=>sp.GetRequiredService<BelMarketDepthService>());
+if(depthOptions.Enabled)
+{
+    builder.Services.AddHostedService(sp=>sp.GetRequiredService<BelMarketDepthService>());
+    if(depthOptions.EnableSignalR) builder.Services.AddHostedService<BelDepthPublisher>();
+}
 builder.Services.AddHttpClient<SmartApiAuthenticationService>();
 builder.Services.AddSingleton<ISmartApiSessionProvider>(sp => sp.GetRequiredService<SmartApiAuthenticationService>());
 builder.Services.AddHttpClient<SmartApiInstrumentResolver>();
@@ -103,6 +127,11 @@ if (!string.IsNullOrWhiteSpace(marketConnection))
 }
 
 var app = builder.Build();
+if(app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c=>c.SwaggerEndpoint("/swagger/bel-v2/swagger.json","BEL V2 research depth"));
+}
 
 // Configure the HTTP request pipeline.
 

@@ -10,6 +10,12 @@ public sealed record MarketWebSocketFrame(MarketWebSocketFrameType Type, byte[] 
 
 public static class SmartApiWebSocketProtocol
 {
+    public static string BuildBelDepthSubscription(string token,string correlationId) => JsonSerializer.Serialize(new
+    {
+        correlationID=correlationId, action=1,
+        @params=new {mode=SmartApiMarketDepthParser.Mode,tokenList=new[]{new {exchangeType=1,tokens=new[]{token}}}}
+    });
+
     public static string BuildNiftyLtpSubscription(string token) => JsonSerializer.Serialize(new
     {
         correlationID = Guid.NewGuid().ToString("N")[..10],
@@ -40,6 +46,9 @@ public sealed class ClientWebSocketConnectionFactory(IOptions<SmartApiOptions> o
 internal sealed class ClientWebSocketConnection : IMarketWebSocketConnection
 {
     private readonly ClientWebSocket _socket = new();
+    // ClientWebSocket permits one active receive per connection. Payloads returned to
+    // asynchronous consumers must own their bytes, even across the next receive.
+    private readonly byte[] _receiveBuffer = new byte[8192];
     private readonly Uri _uri;
     private readonly SemaphoreSlim _sendGate = new(1, 1);
 
@@ -67,21 +76,24 @@ internal sealed class ClientWebSocketConnection : IMarketWebSocketConnection
 
     public async Task<MarketWebSocketFrame> ReceiveAsync(CancellationToken cancellationToken)
     {
-        var buffer = new byte[8192];
+        var result = await _socket.ReceiveAsync(_receiveBuffer.AsMemory(), cancellationToken);
+        if (result.MessageType == WebSocketMessageType.Close)
+            return new MarketWebSocketFrame(MarketWebSocketFrameType.Close, []);
+        var messageType=result.MessageType;
+        var type = messageType == WebSocketMessageType.Text ? MarketWebSocketFrameType.Text : MarketWebSocketFrameType.Binary;
+        if (result.EndOfMessage)
+            return new MarketWebSocketFrame(type, _receiveBuffer.AsSpan(0,result.Count).ToArray());
         using var payload = new MemoryStream();
-        WebSocketMessageType? messageType = null;
-        while (true)
+        payload.Write(_receiveBuffer, 0, result.Count);
+        do
         {
-            var result = await _socket.ReceiveAsync(buffer.AsMemory(), cancellationToken);
+            result = await _socket.ReceiveAsync(_receiveBuffer.AsMemory(), cancellationToken);
             if (result.MessageType == WebSocketMessageType.Close)
                 return new MarketWebSocketFrame(MarketWebSocketFrameType.Close, []);
-            messageType ??= result.MessageType;
             if (messageType != result.MessageType) throw new WebSocketException("WebSocket frame type changed during fragmented message.");
-            payload.Write(buffer, 0, result.Count);
-            if (!result.EndOfMessage) continue;
-            var type = messageType == WebSocketMessageType.Text ? MarketWebSocketFrameType.Text : MarketWebSocketFrameType.Binary;
-            return new MarketWebSocketFrame(type, payload.ToArray());
-        }
+            payload.Write(_receiveBuffer, 0, result.Count);
+        } while (!result.EndOfMessage);
+        return new MarketWebSocketFrame(type, payload.ToArray());
     }
 
     public async ValueTask DisposeAsync()

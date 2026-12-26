@@ -18,10 +18,11 @@ public sealed class BelPaperController : ControllerBase
     }
 
     [HttpGet("signals")]
-    public Task<IActionResult> Signals(CancellationToken ct,int take=50,int skip=0)
+    public Task<IActionResult> Signals(CancellationToken ct,int take=50,int skip=0,string? signalType=null)
     {
         if(take is <1 or >500 || skip<0) return Task.FromResult<IActionResult>(BadRequest("Invalid pagination."));
-        return Read(async j=>Ok(await j.Signals.ThenByDescending(x=>x.Id).Skip(skip).Take(take).ToListAsync(ct)));
+        if(signalType?.Length>32) return Task.FromResult<IActionResult>(BadRequest("Invalid signal type."));
+        return Read(async j=>Ok(await j.Page(skip,take,signalType).ToListAsync(ct)));
     }
 
     [HttpGet("signals/latest")]
@@ -30,9 +31,9 @@ public sealed class BelPaperController : ControllerBase
 
     [HttpGet("performance")]
     public Task<IActionResult> Performance(CancellationToken ct)=>Read(async j=>
-        Ok(BelPaperMetrics.Performance(await j.Signals.ToArrayAsync(ct))));
+        Ok(await BelPaperMetrics.PerformanceAsync(j.Signals.AsAsyncEnumerable(),ct)));
 
     [HttpGet("coverage")]
     public Task<IActionResult> Coverage(CancellationToken ct)=>Read(async j=>
-        Ok(BelPaperMetrics.Coverage(await j.Signals.ToArrayAsync(ct))));
+        Ok(await BelPaperMetrics.CoverageAsync(j.Signals.AsAsyncEnumerable(),ct)));
 }

@@ -12,7 +12,33 @@ namespace NiftyPrediction.Infrastructure;
 public sealed class BelPaperJournal(MarketDataDbContext db, IBelPaperPublisher publisher,
     ILogger<BelPaperJournal> log)
 {
-    public IOrderedQueryable<BelPaperSignal> Signals => db.BelPaperSignals.AsNoTracking().OrderByDescending(s=>s.TimestampUtc);
+    private static IOrderedQueryable<BelPaperSignal> Newest(IQueryable<BelPaperSignal> rows) =>
+        rows.AsNoTracking().OrderByDescending(s=>s.TimestampUtc).ThenByDescending(s=>s.Id);
+
+    public IOrderedQueryable<BelPaperSignal> Signals => Newest(db.BelPaperSignals);
+
+    public IQueryable<BelPaperSignal> Page(int skip, int take, string? signalType = null)
+    {
+        if (skip < 0) throw new ArgumentOutOfRangeException(nameof(skip));
+        if (take is < 1 or > 500) throw new ArgumentOutOfRangeException(nameof(take));
+        var filter = signalType?.Trim().ToUpperInvariant() ?? "";
+        if (skip == 0) return filter.Length == 0 ? Signals.Take(take)
+            : Signals.Where(s => s.SignalType == filter).Take(take);
+
+        // SQL Server 2008 R2 has ROW_NUMBER but no OFFSET. Rank only keys,
+        // then fetch the wide JSON columns for the requested page.
+        long last = (long)skip + take;
+        return Newest(db.BelPaperSignals.FromSqlInterpolated($"""
+            SELECT s.*
+            FROM [BelPaperSignals] AS s
+            INNER JOIN (
+                SELECT [Id], ROW_NUMBER() OVER (ORDER BY [TimestampUtc] DESC, [Id] DESC) AS rn
+                FROM [BelPaperSignals] AS keysOnly
+                WHERE ({filter} = N'' OR [SignalType] = {filter})
+            ) AS ranked ON ranked.[Id] = s.[Id]
+            WHERE ranked.rn > {skip} AND ranked.rn <= {last}
+            """));
+    }
 
     private async Task Notify(BelPaperSignal s,bool created,CancellationToken ct)
     {
@@ -38,7 +64,7 @@ public sealed class BelPaperJournal(MarketDataDbContext db, IBelPaperPublisher p
     public async Task EvaluateAsync(DateTimeOffset now,CancellationToken ct)
     {
         var due=await db.BelPaperSignals.Where(x=>x.FinishedUtc==null && x.TimestampUtc<=now.AddMinutes(-1))
-            .OrderBy(x=>x.TimestampUtc).Take(375).ToListAsync(ct);
+            .OrderBy(x=>x.TimestampUtc).ThenBy(x=>x.Id).Take(375).ToListAsync(ct);
         foreach(var day in due.GroupBy(x=>NseCalendar.Date(x.TimestampUtc)))
         {
             var first=day.Min(x=>x.TimestampUtc);

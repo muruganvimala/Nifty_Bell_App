@@ -45,7 +45,7 @@ public sealed class BelQuoteDecoder(IReadOnlyDictionary<string,string> symbols, 
 
 public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvider sessions,
     IMarketWebSocketConnectionFactory factory, IOptions<SmartApiOptions> options, NseCalendar calendar,
-    IServiceScopeFactory scopes, ILogger<BelLiveCollector> log) : BackgroundService
+    IServiceScopeFactory scopes, ILogger<BelLiveCollector> log, IBelMarketDepthService depth) : BackgroundService
 {
     private readonly Channel<MarketCandle> _queue = Channel.CreateBounded<MarketCandle>(1024);
 
@@ -64,6 +64,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                     try { await StreamAsync(open.AddMinutes(375).AddSeconds(5), ct); }
                     catch (Exception ex) when (!ct.IsCancellationRequested)
                     { log.LogWarning("BEL stream interrupted ({Type}). Check session gaps.", ex.GetType().Name); }
+                    finally { if (depth.Enabled) depth.Disconnected(); }
                 }
                 await Task.Delay(TimeSpan.FromSeconds(15), ct);
             }
@@ -86,6 +87,16 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
             correlationID = Guid.NewGuid().ToString("N")[..10], action = 1,
             @params = new { mode = 2, tokenList = new[] { new { exchangeType = 1, tokens = symbols.Keys.ToArray() } } }
         }), stop);
+        // Quote remains authoritative for candle price and volume, including during a depth outage.
+        string? depthId=null;
+        if(depth.Enabled)
+        {
+            var token=symbols.Single(x=>x.Value=="BEL").Key;
+            depthId=Guid.NewGuid().ToString("N")[..10];
+            await socket.SendTextAsync(SmartApiWebSocketProtocol.BuildBelDepthSubscription(token,depthId),stop);
+            depth.Connected(token);
+        }
+        long lastFrame=Environment.TickCount64;
         var decoder = new BelQuoteDecoder(symbols, DateTimeOffset.UtcNow);
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(stop);
         var ct = linked.Token;
@@ -101,14 +112,29 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
             while (!ct.IsCancellationRequested)
             {
                 var frame = await socket.ReceiveAsync(ct);
+                Interlocked.Exchange(ref lastFrame,Environment.TickCount64);
                 if (frame.Type == MarketWebSocketFrameType.Close) return;
                 if (frame.Type == MarketWebSocketFrameType.Text)
                 {
-                    if (Encoding.UTF8.GetString(frame.Payload).Contains("error", StringComparison.OrdinalIgnoreCase))
+                    var message=Encoding.UTF8.GetString(frame.Payload);
+                    if (message.Contains("error", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if(depthId!=null && message.Contains(depthId,StringComparison.Ordinal))
+                        {
+                            depth.Disconnected();
+                            log.LogWarning("BEL depth subscription rejected. Quote collection continues.");
+                            continue;
+                        }
                         throw new InvalidDataException("Quote subscription rejected.");
+                    }
                     continue;
                 }
                 var now = DateTimeOffset.UtcNow;
+                if(depth.Enabled && frame.Payload.Length>0 && frame.Payload[0]==SmartApiMarketDepthParser.Mode)
+                {
+                    depth.TrySubmit(frame.Payload,now);
+                    continue;
+                }
                 if (decoder.Decode(frame.Payload, now) is { } tick)
                     Queue(processors[tick.Symbol].Process(tick, now));
             }
@@ -122,6 +148,8 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 var now = DateTimeOffset.UtcNow;
                 foreach (var processor in processors.Values) Queue(processor.FinalizeDue(now));
                 if (now >= end) return;
+                if (depth.Enabled && Environment.TickCount64-Interlocked.Read(ref lastFrame)>30000)
+                    throw new TimeoutException("BEL socket heartbeat timeout.");
                 if (++seconds % 10 == 0) await socket.SendTextAsync("ping", ct);
             }
         }
