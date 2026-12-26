@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/NiftyPrediction.Application/NiftyPrediction.Application.csproj" />
+    <Project Path="backend/NiftyPrediction.Domain/NiftyPrediction.Domain.csproj" />
+    <Project Path="backend/NiftyPrediction.Infrastructure/NiftyPrediction.Infrastructure.csproj" />
+    <Project Path="backend/NiftyPrediction.Tests/NiftyPrediction.Tests.csproj" />
+  </Folder>
+  <Project Path="nifty/NseMcpApi.csproj" />
+</Solution>

@@ -1,0 +1,248 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Project\\nifty\\nifty\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\5be1f060-b968-4e46-aa16-d43d472b3cdc\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B00F1F90-EC7B-6C56-4F8D-7E0ADA89D124}|backend\\NiftyPrediction.Tests\\NiftyPrediction.Tests.csproj|d:\\project\\nifty\\nifty\\backend\\niftyprediction.tests\\smartapitests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B00F1F90-EC7B-6C56-4F8D-7E0ADA89D124}|backend\\NiftyPrediction.Tests\\NiftyPrediction.Tests.csproj|solutionrelative:backend\\niftyprediction.tests\\smartapitests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|d:\\project\\nifty\\nifty\\nifty\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|solutionrelative:nifty\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37CFD70C-58E3-4770-58C3-33A398CA10E0}|backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj|d:\\project\\nifty\\nifty\\backend\\niftyprediction.infrastructure\\smartapiwebsocketconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37CFD70C-58E3-4770-58C3-33A398CA10E0}|backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj|solutionrelative:backend\\niftyprediction.infrastructure\\smartapiwebsocketconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37CFD70C-58E3-4770-58C3-33A398CA10E0}|backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj|d:\\project\\nifty\\nifty\\backend\\niftyprediction.infrastructure\\smartapihistoricalcandleclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37CFD70C-58E3-4770-58C3-33A398CA10E0}|backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj|solutionrelative:backend\\niftyprediction.infrastructure\\smartapihistoricalcandleclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37CFD70C-58E3-4770-58C3-33A398CA10E0}|backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj|d:\\project\\nifty\\nifty\\backend\\niftyprediction.infrastructure\\smartapiauthenticationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37CFD70C-58E3-4770-58C3-33A398CA10E0}|backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj|solutionrelative:backend\\niftyprediction.infrastructure\\smartapiauthenticationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7F2BC2E-9210-8E9D-5CC9-DCAA439C2400}|backend\\NiftyPrediction.Application\\NiftyPrediction.Application.csproj|d:\\project\\nifty\\nifty\\backend\\niftyprediction.application\\marketdatacontracts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B7F2BC2E-9210-8E9D-5CC9-DCAA439C2400}|backend\\NiftyPrediction.Application\\NiftyPrediction.Application.csproj|solutionrelative:backend\\niftyprediction.application\\marketdatacontracts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|d:\\project\\nifty\\nifty\\nifty\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|solutionrelative:nifty\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|d:\\project\\nifty\\nifty\\nifty\\controllers\\marketcandlescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|solutionrelative:nifty\\controllers\\marketcandlescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37CFD70C-58E3-4770-58C3-33A398CA10E0}|backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj|d:\\project\\nifty\\nifty\\backend\\niftyprediction.infrastructure\\smartapibinarytickparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37CFD70C-58E3-4770-58C3-33A398CA10E0}|backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj|solutionrelative:backend\\niftyprediction.infrastructure\\smartapibinarytickparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|d:\\project\\nifty\\nifty\\nifty\\controllers\\niftycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|solutionrelative:nifty\\controllers\\niftycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|d:\\project\\nifty\\nifty\\nifty\\nsemcpapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|solutionrelative:nifty\\nsemcpapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|d:\\project\\nifty\\nifty\\nifty\\nsemcpclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{44B738BE-4055-572C-CEA4-49D390F2A830}|nifty\\NseMcpApi.csproj|solutionrelative:nifty\\nsemcpclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "secrets.json",
+              "DocumentMoniker": "C:\\Users\\acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\5be1f060-b968-4e46-aa16-d43d472b3cdc\\secrets.json",
+              "ToolTip": "C:\\Users\\acer\\AppData\\Roaming\\Microsoft\\UserSecrets\\5be1f060-b968-4e46-aa16-d43d472b3cdc\\secrets.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAACkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-25T17:03:18.806Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\nifty\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "nifty\\appsettings.Development.json",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\nifty\\appsettings.Development.json",
+              "RelativeToolTip": "nifty\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-25T16:59:02.388Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SmartApiTests.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Tests\\SmartApiTests.cs",
+              "RelativeDocumentMoniker": "backend\\NiftyPrediction.Tests\\SmartApiTests.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Tests\\SmartApiTests.cs",
+              "RelativeToolTip": "backend\\NiftyPrediction.Tests\\SmartApiTests.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAnwDsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T16:58:38.53Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SmartApiWebSocketConnection.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\SmartApiWebSocketConnection.cs",
+              "RelativeDocumentMoniker": "backend\\NiftyPrediction.Infrastructure\\SmartApiWebSocketConnection.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\SmartApiWebSocketConnection.cs",
+              "RelativeToolTip": "backend\\NiftyPrediction.Infrastructure\\SmartApiWebSocketConnection.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAA4wCMAAABgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T16:58:35.049Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SmartApiHistoricalCandleClient.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\SmartApiHistoricalCandleClient.cs",
+              "RelativeDocumentMoniker": "backend\\NiftyPrediction.Infrastructure\\SmartApiHistoricalCandleClient.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\SmartApiHistoricalCandleClient.cs",
+              "RelativeToolTip": "backend\\NiftyPrediction.Infrastructure\\SmartApiHistoricalCandleClient.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAiwIwAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T16:58:29.255Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MarketDataContracts.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Application\\MarketDataContracts.cs",
+              "RelativeDocumentMoniker": "backend\\NiftyPrediction.Application\\MarketDataContracts.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Application\\MarketDataContracts.cs",
+              "RelativeToolTip": "backend\\NiftyPrediction.Application\\MarketDataContracts.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T16:57:14.817Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MarketCandlesController.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\nifty\\Controllers\\MarketCandlesController.cs",
+              "RelativeDocumentMoniker": "nifty\\Controllers\\MarketCandlesController.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\nifty\\Controllers\\MarketCandlesController.cs",
+              "RelativeToolTip": "nifty\\Controllers\\MarketCandlesController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T01:20:36.216Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SmartApiAuthenticationService.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\SmartApiAuthenticationService.cs",
+              "RelativeDocumentMoniker": "backend\\NiftyPrediction.Infrastructure\\SmartApiAuthenticationService.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\SmartApiAuthenticationService.cs",
+              "RelativeToolTip": "backend\\NiftyPrediction.Infrastructure\\SmartApiAuthenticationService.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAA4wHIAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T01:16:53.84Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SmartApiBinaryTickParser.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\SmartApiBinaryTickParser.cs",
+              "RelativeDocumentMoniker": "backend\\NiftyPrediction.Infrastructure\\SmartApiBinaryTickParser.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\SmartApiBinaryTickParser.cs",
+              "RelativeToolTip": "backend\\NiftyPrediction.Infrastructure\\SmartApiBinaryTickParser.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T01:16:37.237Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "NiftyController.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\nifty\\Controllers\\NiftyController.cs",
+              "RelativeDocumentMoniker": "nifty\\Controllers\\NiftyController.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\nifty\\Controllers\\NiftyController.cs",
+              "RelativeToolTip": "nifty\\Controllers\\NiftyController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-24T16:26:47.872Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "NseMcpApi.csproj",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\nifty\\NseMcpApi.csproj",
+              "RelativeDocumentMoniker": "nifty\\NseMcpApi.csproj",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\nifty\\NseMcpApi.csproj",
+              "RelativeToolTip": "nifty\\NseMcpApi.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-24T16:24:47.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\nifty\\Program.cs",
+              "RelativeDocumentMoniker": "nifty\\Program.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\nifty\\Program.cs",
+              "RelativeToolTip": "nifty\\Program.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABsAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-24T16:26:06.035Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "NseMcpClient.cs",
+              "DocumentMoniker": "D:\\Project\\nifty\\nifty\\nifty\\NseMcpClient.cs",
+              "RelativeDocumentMoniker": "nifty\\NseMcpClient.cs",
+              "ToolTip": "D:\\Project\\nifty\\nifty\\nifty\\NseMcpClient.cs",
+              "RelativeToolTip": "nifty\\NseMcpClient.cs",
+              "ViewState": "AgIAAM0AAAAAAAAAAAAhwDoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-24T16:25:37.814Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "ContainingType": "NiftyController",
+    "Method": "GetHistory",
+    "RelativePath": "api/Nifty/history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "NiftyController",
+    "Method": "GetTools",
+    "RelativePath": "api/Nifty/tools",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,56 @@
+using Microsoft.EntityFrameworkCore;
+using NiftyPrediction.Application;
+using NiftyPrediction.Infrastructure;
+using NseMcpApi.Hubs;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+builder.Services.AddSignalR();
+builder.Services.AddSingleton<IMarketRealtimePublisher, SignalRMarketRealtimePublisher>();
+builder.Services.AddSingleton<IMarketWebSocketConnectionFactory, ClientWebSocketConnectionFactory>();
+
+builder.Services.AddHttpClient<NseMcpClient>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(60);
+});
+
+builder.Services.AddOptions<SmartApiOptions>().BindConfiguration(SmartApiOptions.SectionName);
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddHttpClient<SmartApiAuthenticationService>();
+builder.Services.AddSingleton<ISmartApiSessionProvider>(sp => sp.GetRequiredService<SmartApiAuthenticationService>());
+builder.Services.AddHttpClient<SmartApiInstrumentResolver>();
+builder.Services.AddTransient<IInstrumentResolver>(sp => sp.GetRequiredService<SmartApiInstrumentResolver>());
+builder.Services.AddSingleton<IHistoricalRequestRateLimiter, HistoricalRequestRateLimiter>();
+builder.Services.AddSingleton<IRetryDelay, ExponentialBackoffDelay>();
+builder.Services.AddHttpClient<SmartApiHistoricalCandleClient>();
+builder.Services.AddScoped<IHistoricalCandleSource>(sp => sp.GetRequiredService<SmartApiHistoricalCandleClient>());
+
+var marketConnection = builder.Configuration.GetConnectionString("MarketData");
+if (!string.IsNullOrWhiteSpace(marketConnection))
+{
+    builder.Services.AddDbContext<NiftyPrediction.Infrastructure.MarketDataDbContext>(options =>
+        options.UseSqlServer(marketConnection));
+    builder.Services.AddScoped<NiftyPrediction.Application.IMarketCandleRepository,
+        NiftyPrediction.Infrastructure.EfMarketCandleRepository>();
+    builder.Services.AddScoped<IMarketCollectionStatusStore, EfMarketCollectionStatusStore>();
+    builder.Services.AddScoped<HistoricalCandleBackfillService>();
+    builder.Services.AddScoped<ILiveCollectorStatusStore, EfLiveCollectorStatusStore>();
+    builder.Services.AddSingleton<LiveCandlePersistence>();
+    builder.Services.AddHostedService<SmartApiLiveCollectorService>();
+}
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+app.MapHub<MarketHub>("/hubs/market");
+
+app.Run();
