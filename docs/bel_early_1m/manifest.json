@@ -1,0 +1,58 @@
+{
+  "version": "BEL-EARLY-1M-V1",
+  "features": [
+    "return1m",
+    "return3m",
+    "return5m",
+    "ema9",
+    "ema20",
+    "rsi",
+    "atr",
+    "rangeExpansion",
+    "vwapDistance",
+    "vwapSlope",
+    "relativeVolume",
+    "fiveMinuteSellingPressure",
+    "body",
+    "upperWick",
+    "lowerWick",
+    "macd",
+    "signal",
+    "histogram",
+    "supportGap",
+    "resistanceGap",
+    "nifty",
+    "banknifty",
+    "pse",
+    "minute"
+  ],
+  "labels": {
+    "decline": 0.003,
+    "multiple": 2.0,
+    "horizon": 5
+  },
+  "source_hash": "b3f05e1f25f5ba9a41856abc0465ca6d58f26881558ef45dd91a50c30cdde61e",
+  "model": {
+    "A": {
+      "hash": "c7b3c449731a6de98495a45a9a7a22f2279fc3b4b5d78235dfa41be13de8cc88",
+      "train_end": "2026-11-18",
+      "horizon": 3,
+      "nominee": null,
+      "threshold": null,
+      "positive": 71,
+      "samples": 30548,
+      "sessions": 121
+    },
+    "B": {
+      "hash": "d7c8c78b45387b853839dfb0e3672bdbb5f5c33ffd90f46b9a0ca9bb1fa58fff",
+      "train_end": "2026-11-18",
+      "horizon": 5,
+      "nominee": null,
+      "threshold": null,
+      "positive": 3989,
+      "samples": 30306,
+      "sessions": 121
+    }
+  },
+  "input_rows": 30911
+}

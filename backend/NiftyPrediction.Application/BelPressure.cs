@@ -64,7 +64,12 @@ public sealed class BelPressureService(IMarketCandleRepository repository, NseCa
         if (!calendar.IsTradingDay(day) || day.Year < 2000 || day > NseCalendar.Date(clock.GetUtcNow())) return [];
         var open = NseCalendar.Open(day);
         var end = open.AddMinutes(370);
-        var bars = await repository.GetAsync("BEL", CandleInterval.FiveMinutes, open, end, ct);
+        return await SessionThroughAsync(open,end,await IndexesAsync(open,end,ct),ct);
+    }
+
+    internal async Task<Dictionary<DateTimeOffset,IReadOnlyDictionary<string,string>>> IndexesAsync(
+        DateTimeOffset open, DateTimeOffset end, CancellationToken ct)
+    {
         var indexes = new Dictionary<string,Dictionary<DateTimeOffset,MarketCandle>>();
         foreach (var symbol in new[] { "NIFTY", "BANKNIFTY", "PSE" })
         {
@@ -72,6 +77,19 @@ public sealed class BelPressureService(IMarketCandleRepository repository, NseCa
             indexes[symbol] = rows.GroupBy(x=>x.StartUtc).Where(g=>g.Count()==1)
                 .ToDictionary(g=>g.Key,g=>g.Single());
         }
+        var result = new Dictionary<DateTimeOffset,IReadOnlyDictionary<string,string>>();
+        for (var t=open; t<=end; t=t.AddMinutes(5))
+            result[t] = indexes.ToDictionary(x=>x.Key,x=>
+                x.Value.TryGetValue(t,out var c) && Valid(c,x.Key,t)
+                    ? c.Close > c.Open ? "Bullish" : c.Close < c.Open ? "Bearish" : "Flat"
+                    : "Unavailable");
+        return result;
+    }
+
+    internal async Task<IReadOnlyList<BelPressureDto>> SessionThroughAsync(DateTimeOffset open, DateTimeOffset end,
+        Dictionary<DateTimeOffset,IReadOnlyDictionary<string,string>> indexes, CancellationToken ct)
+    {
+        var bars = await repository.GetAsync("BEL", CandleInterval.FiveMinutes, open, end, ct);
         var prefix = new List<MarketCandle>();
         var results = new List<BelPressureDto>();
         foreach (var bar in bars)
@@ -80,10 +98,7 @@ public sealed class BelPressureService(IMarketCandleRepository repository, NseCa
                 bar.Volume is null or < 0 || bar.Volume % 1 != 0) break;
             prefix.Add(bar);
             if (prefix.Count < 22) continue;
-            var market = indexes.ToDictionary(x=>x.Key,x=>
-                x.Value.TryGetValue(bar.StartUtc,out var c) && Valid(c,x.Key,bar.StartUtc)
-                    ? c.Close > c.Open ? "Bullish" : c.Close < c.Open ? "Bearish" : "Flat"
-                    : "Unavailable");
+            var market = indexes[bar.StartUtc];
             try { results.Add(BelPressureEngine.Calculate(prefix,market,options)); }
             catch (ArgumentException) { /* Undefined rolling volume for this prefix. */ }
         }
@@ -100,13 +115,13 @@ public sealed class BelPressureService(IMarketCandleRepository repository, NseCa
 // Receives a validated session prefix. The last two bars are the candidate and its retest.
 internal static class BelPressureEngine
 {
-    private sealed record Snapshot(decimal Vwap, decimal Fast, decimal Slow, decimal Rsi,
-        decimal RelativeVolume, decimal Support, decimal Resistance);
+    internal sealed record Snapshot(decimal Vwap, decimal Fast, decimal Slow, decimal Rsi,
+        decimal RelativeVolume, decimal Support, decimal Resistance, decimal Atr, decimal? RangeExpansion);
 
-    private static (Snapshot Prior, Snapshot Current) Indicators(IReadOnlyList<MarketCandle> bars)
+    internal static IEnumerable<Snapshot?> Snapshots(IReadOnlyList<MarketCandle> bars)
     {
         decimal amount = 0, shares = 0, fast = bars[0].Close, slow = fast, gain = 0, loss = 0;
-        Snapshot? prior = null;
+        decimal atr = 0;
         for (int i=0; i<bars.Count; i++)
         {
             var b = bars[i];
@@ -122,20 +137,20 @@ internal static class BelPressureEngine
                 gain += (Math.Max(change,0)-gain)/(i == 1 ? 1 : 14);
                 loss += (Math.Max(-change,0)-loss)/(i == 1 ? 1 : 14);
             }
-            if (i < bars.Count-2) continue;
+            var tr = i == 0 ? b.High-b.Low :
+                Math.Max(b.High,bars[i-1].Close)-Math.Min(b.Low,bars[i-1].Close);
+            decimal? expansion = atr > 0 ? tr/atr : null;
+            atr += (tr-atr)/(i == 0 ? 1 : 14);
+            if (i < 20) { yield return null; continue; }
             var average = bars.Skip(i-20).Take(20).Average(x=>x.Volume!.Value);
-            if (average <= 0 || shares <= 0)
-                throw new ArgumentException("VWAP or relative volume undefined for zero traded volume.");
+            if (average <= 0 || shares <= 0) { yield return null; continue; }
             var levels = bars.Skip(i-10).Take(10);
-            var snapshot = new Snapshot(amount/shares,fast,slow,gain+loss == 0 ? 50 : 100*gain/(gain+loss),
-                volume/average,levels.Min(x=>x.Low),levels.Max(x=>x.High));
-            if (prior != null) return (prior,snapshot);
-            prior = snapshot;
+            yield return new Snapshot(amount/shares,fast,slow,gain+loss == 0 ? 50 : 100*gain/(gain+loss),
+                volume/average,levels.Min(x=>x.Low),levels.Max(x=>x.High),atr,expansion);
         }
-        throw new ArgumentException("Insufficient bars.");
     }
 
-    private sealed class Score
+    internal sealed class Score
     {
         public int Value { get; private set; }
         public List<string> Reasons { get; } = [];
@@ -150,7 +165,9 @@ internal static class BelPressureEngine
     public static BelPressureDto Calculate(IReadOnlyList<MarketCandle> bars,
         IReadOnlyDictionary<string,string> market, BelPressureOptions options)
     {
-        var (prior, now) = Indicators(bars);
+        var snapshots = Snapshots(bars).TakeLast(2).ToArray();
+        if (snapshots.Length < 2 || snapshots[0] is not { } prior || snapshots[1] is not { } now)
+            throw new ArgumentException("Insufficient bars or undefined volume indicators.");
         var c = bars[^1];
         var buy = new Score();
         var sell = new Score();

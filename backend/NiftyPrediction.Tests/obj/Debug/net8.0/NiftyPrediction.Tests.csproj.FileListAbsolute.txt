@@ -156,3 +156,4 @@ D:\Project\nifty\nifty\backend\NiftyPrediction.Tests\obj\Debug\net8.0\refint\Nif
 D:\Project\nifty\nifty\backend\NiftyPrediction.Tests\obj\Debug\net8.0\NiftyPrediction.Tests.pdb
 D:\Project\nifty\nifty\backend\NiftyPrediction.Tests\obj\Debug\net8.0\NiftyPrediction.Tests.genruntimeconfig.cache
 D:\Project\nifty\nifty\backend\NiftyPrediction.Tests\obj\Debug\net8.0\ref\NiftyPrediction.Tests.dll
+D:\Project\nifty\nifty\backend\NiftyPrediction.Tests\obj\Debug\net8.0\NiftyPrediction.Tests.sourcelink.json

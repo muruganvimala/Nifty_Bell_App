@@ -25,6 +25,7 @@
     <ProjectReference Include="..\NiftyPrediction.Domain\NiftyPrediction.Domain.csproj" />
     <ProjectReference Include="..\NiftyPrediction.Application\NiftyPrediction.Application.csproj" />
     <ProjectReference Include="..\NiftyPrediction.Infrastructure\NiftyPrediction.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\nifty\NseMcpApi.csproj" />
   </ItemGroup>
 
 </Project>

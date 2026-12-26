@@ -17,3 +17,4 @@ D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Debug\net8.0\r
 D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Debug\net8.0\NiftyPrediction.Infrastructure.pdb
 D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Debug\net8.0\NiftyPrediction.Infrastructure.genruntimeconfig.cache
 D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Debug\net8.0\ref\NiftyPrediction.Infrastructure.dll
+D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Debug\net8.0\NiftyPrediction.Infrastructure.sourcelink.json

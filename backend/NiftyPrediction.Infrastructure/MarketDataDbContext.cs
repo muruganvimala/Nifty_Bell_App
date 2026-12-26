@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 using NiftyPrediction.Domain;
 
 namespace NiftyPrediction.Infrastructure;
@@ -6,12 +7,32 @@ namespace NiftyPrediction.Infrastructure;
 public sealed class MarketDataDbContext(DbContextOptions<MarketDataDbContext> options) : DbContext(options)
 {
     public DbSet<MarketCandle> Candles => Set<MarketCandle>();
+    public DbSet<BelPaperSignal> BelPaperSignals => Set<BelPaperSignal>();
     public DbSet<PredictionHistory> Predictions => Set<PredictionHistory>();
     public DbSet<MarketCollectionStatus> CollectionStatuses => Set<MarketCollectionStatus>();
     public DbSet<MarketLiveCollectorStatus> LiveCollectorStatuses => Set<MarketLiveCollectorStatus>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        var journal = modelBuilder.Entity<BelPaperSignal>();
+        journal.Property(x=>x.Symbol).HasMaxLength(16);
+        journal.Property(x=>x.ModelVersion).HasMaxLength(64);
+        journal.Property(x=>x.SignalType).HasMaxLength(32);
+        journal.Property(x=>x.Status).HasMaxLength(16);
+        journal.Property(x=>x.EntryPrice).HasPrecision(20,8);
+        journal.Property(x=>x.MaxAdverse).HasPrecision(20,12);
+        journal.Property(x=>x.MaxFavorable).HasPrecision(20,12);
+        journal.Property(x=>x.Revision).IsConcurrencyToken();
+        journal.HasIndex(x=>new { x.TimestampUtc,x.Symbol,x.ModelVersion,x.SignalType }).IsUnique();
+        journal.HasIndex(x=>new { x.FinishedUtc,x.TimestampUtc });
+        journal.Property(x=>x.Inputs).HasConversion(
+            x=>JsonSerializer.Serialize(x,JsonSerializerOptions.Default),
+            x=>JsonSerializer.Deserialize<PaperInputs>(x,JsonSerializerOptions.Default)!);
+        foreach(var name in new[]{nameof(BelPaperSignal.After3),nameof(BelPaperSignal.After5),nameof(BelPaperSignal.After10)})
+            journal.Property<PaperMark?>(name).HasConversion(
+                x=>JsonSerializer.Serialize(x,JsonSerializerOptions.Default),
+                x=>JsonSerializer.Deserialize<PaperMark>(x,JsonSerializerOptions.Default));
+
         var prediction = modelBuilder.Entity<PredictionHistory>();
         prediction.ToTable("PredictionHistory");
         prediction.Property(x => x.Symbol).HasMaxLength(32);

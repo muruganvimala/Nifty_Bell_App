@@ -22,6 +22,86 @@ namespace NiftyPrediction.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("NiftyPrediction.Domain.BelPaperSignal", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("After10")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("After3")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("After5")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("EntryPrice")
+                        .HasPrecision(20, 8)
+                        .HasColumnType("decimal(20,8)");
+
+                    b.Property<DateTimeOffset?>("EntryUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("FinishedUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Inputs")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("MaxAdverse")
+                        .HasPrecision(20, 12)
+                        .HasColumnType("decimal(20,12)");
+
+                    b.Property<decimal>("MaxFavorable")
+                        .HasPrecision(20, 12)
+                        .HasColumnType("decimal(20,12)");
+
+                    b.Property<string>("ModelVersion")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("Reason")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("RecordedUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("Revision")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.Property<string>("SignalType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<string>("Symbol")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<DateTimeOffset>("TimestampUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FinishedUtc", "TimestampUtc");
+
+                    b.HasIndex("TimestampUtc", "Symbol", "ModelVersion", "SignalType")
+                        .IsUnique();
+
+                    b.ToTable("BelPaperSignals");
+                });
+
             modelBuilder.Entity("NiftyPrediction.Domain.MarketCandle", b =>
                 {
                     b.Property<long>("Id")

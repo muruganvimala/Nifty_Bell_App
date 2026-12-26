@@ -147,3 +147,4 @@ D:\Project\nifty\nifty\nifty\obj\Debug\net8.0\refint\NseMcpApi.dll
 D:\Project\nifty\nifty\nifty\obj\Debug\net8.0\NseMcpApi.pdb
 D:\Project\nifty\nifty\nifty\obj\Debug\net8.0\NseMcpApi.genruntimeconfig.cache
 D:\Project\nifty\nifty\nifty\obj\Debug\net8.0\ref\NseMcpApi.dll
+D:\Project\nifty\nifty\nifty\obj\Debug\net8.0\NseMcpApi.sourcelink.json

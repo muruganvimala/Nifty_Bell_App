@@ -9,6 +9,27 @@ namespace NseMcpApi.Controllers;
 [Route("api/prediction/bel")]
 public sealed class BelPredictionController : ControllerBase
 {
+    [HttpPost("early-warning/ml")]
+    public async Task<IActionResult> MinuteModel(BelMinuteRequest request, [FromServices] IBelMinuteModel model,
+        CancellationToken ct)
+    {
+        if (request.Symbol!="BEL" || request.Target is not ("A" or "B") || request.AsOfUtc==default)
+            return BadRequest("BEL, asOfUtc and optional target A or B required.");
+        try { return Ok(await model.PredictAsync(request,ct)); }
+        catch (ArgumentException ex) { return UnprocessableEntity(new { error=ex.Message }); }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { return StatusCode(504,"Minute inference timeout."); }
+        catch (Exception ex) when (ex is HttpRequestException or InvalidDataException or System.Text.Json.JsonException)
+        { return StatusCode(503,"Experimental minute inference unavailable or incompatible."); }
+    }
+
+    [HttpGet("early-warning")]
+    public async Task<IActionResult> EarlyWarning([FromQuery] DateTimeOffset asOfUtc,
+        [FromServices] BelEarlyWarningService service, CancellationToken ct)
+    {
+        try { return Ok(await service.SessionAsync(asOfUtc,ct)); }
+        catch (ArgumentException ex) { return BadRequest(new { error = ex.Message }); }
+    }
+
     [HttpGet("history")]
     public async Task<IActionResult> History(DateOnly tradingDate, [FromServices] MarketDataDbContext db,
         CancellationToken ct)

@@ -9,3 +9,4 @@ D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Debug\net8.0\NiftyPred
 D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Debug\net8.0\refint\NiftyPrediction.Domain.dll
 D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Debug\net8.0\NiftyPrediction.Domain.pdb
 D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Debug\net8.0\ref\NiftyPrediction.Domain.dll
+D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Debug\net8.0\NiftyPrediction.Domain.sourcelink.json

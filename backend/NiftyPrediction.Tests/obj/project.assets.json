@@ -2699,6 +2699,23 @@
         "runtime": {
           "bin/placeholder/NiftyPrediction.Infrastructure.dll": {}
         }
+      },
+      "NseMcpApi/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "NiftyPrediction.Application": "1.0.0",
+          "NiftyPrediction.Infrastructure": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/NseMcpApi.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/NseMcpApi.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       }
     }
   },
@@ -8069,6 +8086,11 @@
       "type": "project",
       "path": "../NiftyPrediction.Infrastructure/NiftyPrediction.Infrastructure.csproj",
       "msbuildProject": "../NiftyPrediction.Infrastructure/NiftyPrediction.Infrastructure.csproj"
+    },
+    "NseMcpApi/1.0.0": {
+      "type": "project",
+      "path": "../../nifty/NseMcpApi.csproj",
+      "msbuildProject": "../../nifty/NseMcpApi.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -8078,6 +8100,7 @@
       "NiftyPrediction.Application >= 1.0.0",
       "NiftyPrediction.Domain >= 1.0.0",
       "NiftyPrediction.Infrastructure >= 1.0.0",
+      "NseMcpApi >= 1.0.0",
       "coverlet.collector >= 6.0.0",
       "xunit >= 2.5.3",
       "xunit.runner.visualstudio >= 2.5.3"
@@ -8113,7 +8136,6 @@
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "projectReferences": {
             "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Application\\NiftyPrediction.Application.csproj": {
@@ -8124,6 +8146,9 @@
             },
             "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj": {
               "projectPath": "D:\\Project\\nifty\\nifty\\backend\\NiftyPrediction.Infrastructure\\NiftyPrediction.Infrastructure.csproj"
+            },
+            "D:\\Project\\nifty\\nifty\\nifty\\NseMcpApi.csproj": {
+              "projectPath": "D:\\Project\\nifty\\nifty\\nifty\\NseMcpApi.csproj"
             }
           }
         }
@@ -8134,7 +8159,7 @@
         ]
       },
       "restoreAuditProperties": {
-        "enableAudit": "true",
+        "enableAudit": "false",
         "auditLevel": "low",
         "auditMode": "direct"
       },
@@ -8142,7 +8167,6 @@
     },
     "frameworks": {
       "net8.0": {
-        "framework": "net8.0",
         "targetAlias": "net8.0",
         "dependencies": {
           "Microsoft.EntityFrameworkCore.InMemory": {

@@ -5,8 +5,15 @@ using NiftyPrediction.Domain;
 
 namespace NiftyPrediction.Infrastructure;
 
-public sealed class EfPredictionHistoryStore(MarketDataDbContext db) : IPredictionHistoryStore
+public sealed class EfPredictionHistoryStore(MarketDataDbContext db) : IPredictionHistoryStore, IBelRiskReader
 {
+    public async Task<IReadOnlyList<PredictionHistory>> ReadRiskAsync(DateTimeOffset open,
+        DateTimeOffset cutoff, CancellationToken ct) =>
+        await db.Predictions.AsNoTracking().Where(x => x.Symbol == "BEL" &&
+            x.ModelVersion.StartsWith("BEL-RISK-") && x.InputCandleTimeUtc >= open &&
+            x.InputCandleTimeUtc <= cutoff.AddMinutes(-5) && x.PredictionTimeUtc <= cutoff)
+            .ToListAsync(ct);
+
     public async Task<bool> TryInsertAsync(PredictionHistory prediction, CancellationToken token)
     {
         var existing = db.Predictions.Where(x => x.Symbol == prediction.Symbol &&

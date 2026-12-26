@@ -13,3 +13,4 @@ D:\Project\nifty\nifty\backend\NiftyPrediction.Application\obj\Debug\net8.0\Nift
 D:\Project\nifty\nifty\backend\NiftyPrediction.Application\obj\Debug\net8.0\refint\NiftyPrediction.Application.dll
 D:\Project\nifty\nifty\backend\NiftyPrediction.Application\obj\Debug\net8.0\NiftyPrediction.Application.pdb
 D:\Project\nifty\nifty\backend\NiftyPrediction.Application\obj\Debug\net8.0\ref\NiftyPrediction.Application.dll
+D:\Project\nifty\nifty\backend\NiftyPrediction.Application\obj\Debug\net8.0\NiftyPrediction.Application.sourcelink.json

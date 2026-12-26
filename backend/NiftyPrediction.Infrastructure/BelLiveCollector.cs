@@ -144,7 +144,19 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 if (saved.Inserted == 0 || candle.Symbol != "BEL") continue;
                 try
                 {
-                    await services.GetRequiredService<IMarketRealtimePublisher>().PublishCandleAsync(candle, ct);
+                    try { await services.GetRequiredService<IMarketRealtimePublisher>().PublishCandleAsync(candle, ct); }
+                    catch(Exception) when(!ct.IsCancellationRequested) { log.LogWarning("BEL candle notification failed."); }
+                    if (candle.Interval == CandleInterval.OneMinute)
+                    {
+                        var series = await services.GetRequiredService<BelEarlyWarningService>()
+                            .SessionAsync(candle.EndTimeUtc, ct);
+                        if (series.LastOrDefault() is { } latest && latest.TimestampUtc == candle.StartUtc)
+                        {
+                            services.GetService<BelPaperQueue>()?.Submit(latest);
+                            await services.GetRequiredService<IBelWarningPublisher>().PublishWarningAsync(latest,ct);
+                        }
+                        continue;
+                    }
                     if (candle.Interval != CandleInterval.FiveMinutes) continue;
                     var pressure = await services.GetRequiredService<BelPressureService>().AnalyzeAsync(candle.EndTimeUtc, ct);
                     await services.GetRequiredService<IBelPressurePublisher>().PublishPressureAsync(pressure, ct);

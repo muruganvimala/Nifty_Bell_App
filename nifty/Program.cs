@@ -45,7 +45,26 @@ builder.Services.AddScoped<IHistoricalCandleSource>(sp => sp.GetRequiredService<
 var marketConnection = builder.Configuration.GetConnectionString("MarketData");
 if (!string.IsNullOrWhiteSpace(marketConnection))
 {
-    builder.Services.AddScoped<IPredictionHistoryStore, EfPredictionHistoryStore>();
+    builder.Services.AddScoped<EfPredictionHistoryStore>();
+    builder.Services.AddScoped<IPredictionHistoryStore>(sp=>sp.GetRequiredService<EfPredictionHistoryStore>());
+    builder.Services.AddScoped<IBelRiskReader>(sp=>sp.GetRequiredService<EfPredictionHistoryStore>());
+    var warning = builder.Configuration.GetSection("Bel:EarlyWarning").Get<BelEarlyWarningOptions>() ?? new();
+    warning.Validate();
+    builder.Services.AddSingleton(warning);
+    builder.Services.AddScoped<BelEarlyWarningService>();
+    builder.Services.AddScoped<BelPaperJournal>();
+    builder.Services.AddSingleton<IBelPaperPublisher>(sp=>sp.GetRequiredService<SignalRMarketRealtimePublisher>());
+    if (builder.Configuration.GetValue("Bel:PaperTradingEnabled", false))
+    {
+        builder.Services.AddSingleton<BelPaperQueue>();
+        builder.Services.AddHostedService<BelPaperWorker>();
+    }
+    builder.Services.AddHttpClient<IBelMinuteModel, BelMinuteModel>(client =>
+    {
+        client.BaseAddress = new Uri(builder.Configuration["MLInference:BelMinuteBaseUrl"] ?? "http://127.0.0.1:8190/");
+        client.Timeout = TimeSpan.FromSeconds(30);
+    });
+    builder.Services.AddSingleton<IBelWarningPublisher>(sp=>sp.GetRequiredService<SignalRMarketRealtimePublisher>());
     builder.Services.AddScoped<PredictionRecorder>();
     builder.Services.AddSingleton<IBelPublisher>(sp => sp.GetRequiredService<SignalRMarketRealtimePublisher>());
     builder.Services.AddScoped<BelRecorder>();

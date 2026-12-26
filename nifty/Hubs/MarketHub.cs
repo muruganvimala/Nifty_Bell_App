@@ -16,8 +16,14 @@ public sealed class MarketHub : Hub
     public Task UnsubscribeNifty() => Groups.RemoveFromGroupAsync(Context.ConnectionId, NiftyGroup);
 }
 
-public sealed class SignalRMarketRealtimePublisher(IHubContext<MarketHub> hub) : IMarketRealtimePublisher, IPredictionPublisher, IBelPublisher, IBelPressurePublisher
+public sealed class SignalRMarketRealtimePublisher(IHubContext<MarketHub> hub) : IMarketRealtimePublisher, IPredictionPublisher, IBelPublisher, IBelPressurePublisher, IBelWarningPublisher, IBelPaperPublisher
 {
+    public Task PublishPaperAsync(BelPaperSignal signal, bool created, CancellationToken ct) =>
+        hub.Clients.Group(MarketHub.BelGroup).SendAsync(created ? "BelPaperSignalCreated" : "BelPaperSignalEvaluated", signal, ct);
+
+    public Task PublishWarningAsync(BelEarlyWarning warning, CancellationToken ct) =>
+        hub.Clients.Group(MarketHub.BelGroup).SendAsync("BelEarlyWarningUpdated", warning, ct);
+
     public Task PublishPressureAsync(BelPressureDto pressure, CancellationToken ct) =>
         hub.Clients.Group(MarketHub.BelGroup).SendAsync("BelPressureUpdated", pressure, ct);
 
