@@ -154,7 +154,15 @@ public sealed class DiagnosticRow : ArchiveRow
 
 public sealed record ArchiveInput(MarketDepthSnapshot? Book, OrderBookImbalanceResult? Obi,
     FlowView? Flow, LiquidityDetectionResult? Liquidity, double? Coverage, EventChange[] Events,
-    DateTimeOffset Available, string? Reason=null,long Count=1,DerivativeRecord? Derivative=null);
+    DateTimeOffset Available, string? Reason=null,long Count=1,DerivativeRecord? Derivative=null,RegimeRecord? Regime=null);
+public sealed record RegimeRecord(string Dataset,DateTimeOffset Exchange,DateTimeOffset Received,string Quality,
+    string Source,string Segment,object Payload,string? Reason);
+public sealed class RegimeRow:ArchiveRow
+{
+    public string Dataset {get;set;}="";
+    public string Source {get;set;}="";
+    public string Payload {get;set;}="";
+}
 
 public sealed record DerivativeRecord(string Dataset,DerivativeQuote? Quote,DateOnly? Expiry,object Value,
     string Quality,string? Reason,string Segment);

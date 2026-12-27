@@ -53,7 +53,13 @@ public sealed record OptionsFeatures(BelOptionChainSnapshot Chain,OptionPosition
 public sealed record BelDerivativesDiagnostics(long Accepted,long Rejected,long Dropped,int QueueDepth,
     int PeakQueue,int Planned,long ArchiveDrops,string? LastReason);
 public sealed record MicroContext(DateTimeOffset ExchangeTimestampUtc,DateTimeOffset AvailableAtUtc,
-    decimal? Obi5,OrderFlowSnapshot? Flow,LiquidityDetectionResult? Liquidity);
+    decimal? Obi5,OrderFlowSnapshot? Flow,LiquidityDetectionResult? Liquidity)
+{
+    public OrderBookImbalanceResult? Book {get;init;}
+    public MarketDepthRollingStatistics[]? DepthWindows {get;init;}
+    public OrderFlowRollingStatistics[]? FlowWindows {get;init;}
+    public LiquidityRollingStatistics[]? LiquidityWindows {get;init;}
+}
 public sealed record Divergence(DateTimeOffset DetectedUtc,int WindowMinutes,string[] Conditions,
     string[] Conflicts,MicroContext? Context,string Source);
 public sealed record DerivativeView(DateTimeOffset DecisionUtc,DerivativeQuote? Spot,BelDerivativesFeatures Futures,

@@ -59,7 +59,7 @@ public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveRead
         bool InRange(long time)=>!(ArchiveMapping.Time(time)<request.FromTime || ArchiveMapping.Time(time)>request.ToTime);
         long rows=0,snapshots=0,comparisons=0,transitions=0,segments=0,bad=0;
         ReplaySummary Summary()=>new(rows,snapshots,comparisons,transitions,segments,bad,sw.Elapsed.TotalSeconds);
-        if(request.ValidateOnly || !parts.ContainsKey("market_depth") || ParquetFiles.Types.GetValueOrDefault(request.Dataset)==typeof(DerivativeRow) || request.Dataset=="diagnostics")
+        if(request.ValidateOnly || !parts.ContainsKey("market_depth") || request.Dataset!="all" && ParquetFiles.VersionFor(request.Dataset)!=ArchiveMapping.Version || request.Dataset=="diagnostics")
         {
             foreach(var s in parts.Where(p=>Selected(p.Key)))
                 await foreach(var r in Rows(s.Value,ct)) if(InRange(r.TimestampUtc)) rows++;
@@ -78,7 +78,7 @@ public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveRead
             new LiquidityStatistics(liqOptions),new LiquidityEvents(liqOptions,settings),clock);
         var status=new BelDepthStatus("BEL","RECEIVING",MarketDepthQuality.VALID,"",0,0,0,0,0,0,0,
             MarketDepthQuality.VALID,new Dictionary<string,long>(),0);
-        var streams=parts.Where(p=>Selected(p.Key) && ParquetFiles.Types[p.Key]!=typeof(DerivativeRow) && p.Key is not ("market_depth" or "diagnostics"))
+        var streams=parts.Where(p=>Selected(p.Key) && ParquetFiles.VersionFor(p.Key)==ArchiveMapping.Version && p.Key is not ("market_depth" or "diagnostics"))
             .ToDictionary(p=>p.Key,p=>Rows(p.Value,ct).GetAsyncEnumerator(ct));
         string? segment=null,previous=null;
         DateTimeOffset? last=null;

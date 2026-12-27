@@ -51,7 +51,7 @@ public sealed class BelRegimeTransitionService(MarketRegimeOptions o)
     public (RegimeState State,RegimeTransition[] Changes) Observe(DateTimeOffset t,RegimeState candidate,string[] evidence)
     {
         if(t<=last) throw new ArgumentException("Non-monotonic regime observation.");
-        if(t-last!=TimeSpan.FromMinutes(1)) tracks.Clear();
+        if(t-last!=TimeSpan.FromMinutes(1)) {tracks.Clear();State=RegimeState.Unknown;}
         last=t;
         List<RegimeTransition> changes=[];
         string Step(string dimension,string next)

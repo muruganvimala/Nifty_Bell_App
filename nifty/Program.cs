@@ -17,7 +17,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("bel-v2",new() { Title="BEL V2 research depth and derivatives", Version="v2" });
+    c.SwaggerDoc("bel-v2",new() { Title="BEL V2 research, movements and recovery", Version="v2" });
     c.DocInclusionPredicate((_,api)=>api.RelativePath?.StartsWith("api/bel/v2/",StringComparison.Ordinal)==true);
     c.SupportNonNullableReferenceTypes();
 });
@@ -117,6 +117,26 @@ if(derivatives.Enabled)
     builder.Services.AddHostedService(s=>s.GetRequiredService<BelDerivativesService>());
     if(derivatives.EnableSignalR) builder.Services.AddHostedService<BelDerivativesPublisher>();
 }
+var recovery=builder.Configuration.GetSection("BelV2:Recovery").Get<RecoveryOptions>()??new();
+recovery.Validate();
+builder.Services.AddSingleton(recovery);
+builder.Services.AddSingleton<BelBaseFormationService>();
+builder.Services.AddSingleton<BelRecoveryPublisher>();
+var movements=builder.Configuration.GetSection("BelV2:Movements").Get<MovementOptions>()??new();
+movements.Validate();
+builder.Services.AddSingleton(movements);
+builder.Services.AddSingleton<BelSuddenFallCalculator>();
+builder.Services.AddSingleton<BelSuddenRiseCalculator>();
+builder.Services.AddScoped<BelMovementService>();
+builder.Services.AddSingleton<BelMovementPublisher>();
+var regime=builder.Configuration.GetSection("BelV2:MarketRegime").Get<MarketRegimeOptions>()??new();
+regime.Validate();
+builder.Services.AddSingleton(regime);
+builder.Services.AddSingleton<BelMarketRegimeCalculator>();
+builder.Services.AddScoped<BelMarketRegimeService>();
+builder.Services.AddSingleton<BelRegimePublisher>();
+if(profile.Live && regime.Enabled && regime.Live)
+    builder.Services.AddHostedService(sp=>sp.GetRequiredService<BelRegimePublisher>());
 builder.Services.AddHttpClient<BelUniverse>();
 builder.Services.AddTransient<IInstrumentResolver>(sp => sp.GetRequiredService<SmartApiInstrumentResolver>());
 builder.Services.AddSingleton<IHistoricalRequestRateLimiter, HistoricalRequestRateLimiter>();
@@ -215,7 +235,7 @@ app.MapGet("/api/bel/v2/system/status",(ObservationMonitor monitor)=>monitor.Sta
 if(app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(c=>c.SwaggerEndpoint("/swagger/bel-v2/swagger.json","BEL V2 research depth and derivatives"));
+    app.UseSwaggerUI(c=>c.SwaggerEndpoint("/swagger/bel-v2/swagger.json","BEL V2 research, movements and recovery"));
 }
 
 // Configure the HTTP request pipeline.

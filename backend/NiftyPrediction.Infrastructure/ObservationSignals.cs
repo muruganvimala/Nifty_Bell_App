@@ -32,6 +32,8 @@ public record FeedReading(string Connection,DateTimeOffset? LastValidTickUtc,lon
     double ConnectedSeconds,bool Fresh);
 public sealed class ObservationSignals
 {
+    public event Action<DateTimeOffset>? BelMinute;
+    public void Finalized(DateTimeOffset at)=>BelMinute?.Invoke(at);
     public readonly FeedPulse Nifty=new(),Bel=new();
     public long PredictionFailures,Skipped,Completed;
     public long FuturesPackets,OptionsPackets,OiPackets,IvPackets;

@@ -216,6 +216,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 var services = scope.ServiceProvider;
                 var saved = await services.GetRequiredService<IMarketCandleRepository>().UpsertAsync([candle], ct);
                 if (saved.Inserted == 0 || candle.Symbol != "BEL") continue;
+                if(candle.Interval==CandleInterval.OneMinute && candle.IsFinal) signals?.Finalized(candle.EndTimeUtc);
                 try
                 {
                     try { await services.GetRequiredService<IMarketRealtimePublisher>().PublishCandleAsync(candle, ct); }

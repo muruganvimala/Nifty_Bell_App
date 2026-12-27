@@ -1,0 +1,10 @@
+# Phase 9 | prospective checklist
+
+**LIVE_VALIDATION_PENDING · DATA_COLLECTION_REQUIRED.** No genuine depth or derivatives archive was available. SQL replay cannot establish actual alert delivery latency. The five-minute and minute models, failed Phase 7 gate, paper decisions and NO_TRADE remain unchanged.
+
+- After separate authorization, use the Phase 6A LiveObservation profile with the existing live regime and movement gates. BelV2:Recovery defaults Enabled true and Live, SignalR and Archive false. Both recovery and upstream archive gates are needed for capture. Check /api/bel/v2/recovery/status and upstream status. Set no execution permissions.
+- Verify finalized minutes, gaps, stale receipt rejection, session rollover and timeout behavior. Record exchange time, availability, actual decision and notification arrival. Memory retains at most 375 rows. A restart loses the tracker. Audit repeated event IDs and drops after restarts.
+- Compare BelRecoveryChanged and BelBaseFormationChanged on the existing MarketHub BEL group to the archive. Confirm a single notification per change, no repeated observations and no impact on existing scheduling. Measure the added worker and notification latency under load.
+- Validate recovery_features and recovery_events with BEL-RECOVERY-1. Isolated synthetic .NET Parquet writing, manifests, readback and Python PyArrow checks passed. Confirm real segment continuity and arrival clocks independently.
+- Inspect bid replenishment, positive normalized flow, buying absorption candidates and fresh futures short covering against synchronized exchange observations. Missing and stale evidence must remain unavailable. Test partial feeds, reconnects, expiry and rollovers. Quote evidence cannot establish participant identity.
+- Freeze settings for fresh prospective sessions. Reconcile unique alerts, onset leads, failure and base labels against subsequent completed bars and matched baselines. Offline evidence does not qualify deployment. Phase 10 can use these interfaces when separately authorized. ML training stays reserved for Phase 12.

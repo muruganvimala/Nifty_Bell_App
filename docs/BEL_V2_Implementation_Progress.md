@@ -1,6 +1,6 @@
 # BEL Advanced Prediction V2 · Permanent progress tracker
 
-**2026-12-27 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Live validation pending through 6A.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
+**2026-12-28 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Phases 7, 8 and 9 OFFLINE_VERIFIED. Live validation pending through 9.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
 
 [Audit and diagrams](BEL_V2_Architecture_Audit.md) · [Roadmap and exit criteria](BEL_V2_Development_Roadmap.md) · [Provider capabilities](BEL_V2_Provider_Capabilities.md)
 
@@ -15,9 +15,9 @@
 | 5A | Compressed Parquet archival and replay | OFFLINE_VERIFIED | 3, 4, 5 | [Implementation and files](BEL_V2_Phase05A_ParquetArchive.md) | 243 .NET, 432 Python, 163 subtests, [physical replay](BEL_V2_Phase05A_StorageBenchmark.md) | No migration, EF consistent | LIVE_VALIDATION_PENDING | Verify rights, real timestamps, load, crash recovery and retention | 2026-12-27 |
 | 6 | BEL futures and options | OFFLINE_VERIFIED | 3, 5A, NFO entitlement for live | [Code, evidence and inventory](BEL_V2_Phase06_Derivatives.md) | 256/256 .NET, 434 Python plus 163 subtests, 47 HTTP probes | No migration, six retained | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED. Verify account, OI clock, IV, contract rolls and rights | 2026-12-27 |
 | 6A | Session launcher and automatic observation | OFFLINE_VERIFIED | 3-6, per-source authorization | [Launcher and inventory](BEL_V2_Phase06A_StartupGuide.md) | 264 .NET, 434 Python + 163 subtests, 32 Angular, 38 V2 GETs | Six unchanged, snapshot passed | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED. Confirm rights, monitor memory and reconcile first session | 2026-12-27 |
-| 7 | Market regime classification | PENDING | 3, 4, optional 6 | — | — | No V2 state | V1 grouping only | Validate causal states and unknown fallback | 2026-12-26 |
-| 8 | Sudden fall and rise V2 | PENDING | 4, 5, 7 | — | — | No V2 decisions | Unverified | Freeze independent labels, horizons and lead-time metrics | 2026-12-26 |
-| 9 | Recovery and base formation | PENDING | 7, 8 | — | — | No recovery state | Unverified | Specify base, reclaim and failure transitions | 2026-12-26 |
+| 7 | Market regime classification | OFFLINE_VERIFIED | 3-6A optional advanced evidence | [Implementation and files](BEL_V2_Phase07_MarketRegime.md) | .NET 273, Python 439 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for independent sessions and advanced groups | 2026-12-28 |
+| 8 | Sudden fall and rise V2 | OFFLINE_VERIFIED | 4, 5, 7 and optional 6 | [Implementation](BEL_V2_Phase08_SuddenMovement.md) | .NET 278, Python 444 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for real advanced evidence and independent validation | 2026-12-28 |
+| 9 | Recovery and base formation | OFFLINE_VERIFIED | 7, 8 | [Implementation](BEL_V2_Phase09_Recovery.md) | .NET 283, Python 448 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for advanced evidence and prospective lead | 2026-12-28 |
 | 10 | Fake breakout and trap detection | PENDING | 3, 4, 5, 7 | — | Prior candle tests only | No V2 evidence store | Unverified | Evaluate confirmed traps without backdating | 2026-12-26 |
 | 11 | Feature engineering and storage | PENDING | 3–10, retention approval | — | V1 parity only | Storage design open | Unverified | Version schemas, causal joins and immutable partitions | 2026-12-26 |
 | 12 | Advanced ML model experiments | PENDING | 8–11, new sessions | — | Prior WF01 research only | No changes planned yet | Unverified | Frozen comparisons, ablations and unseen evaluation | 2026-12-26 |
@@ -48,3 +48,15 @@ Open after Phase 6A: [live gates and retention review](BEL_V2_Phase06A_LiveValid
 | 2026-12-27 | 5A | Six datasets, disabled archive, read-only diagnostics and offline replay | [Results](BEL_V2_Phase05A_ParquetArchive.md). Live checks and SEC-05 remain pending. Phase 6 not started. |
 | 2026-12-27 | 6 | Disabled derivatives research, five Parquet datasets, 11 GET routes and optional hub events | [Live gates](BEL_V2_Phase06_LiveValidation.md). SEC-05 remains open. Phase 7 pending. |
 | 2026-12-27 | 6A | Historical and Replay startup, ownership, report, synthetic soak and SEC-05 verified | [Evidence](BEL_V2_Phase06A_HealthMonitoring.md). No real connection. Phase 7 pending. |
+
+## 2026-12-28 Phase 7 research checkpoint
+
+[Historical evaluation](BEL_V2_Phase07_HistoricalEvaluation.md) covered 19,364 minutes. The paired trend check reduced fall recall and direction accuracy. Keep the filter disabled and preserve NO_TRADE. [Live checks](BEL_V2_Phase07_LiveValidation.md) remain pending. Phase 8 has not started.
+
+## 2026-12-28 Phase 8 checkpoint
+
+[Historical evaluation](BEL_V2_Phase08_HistoricalEvaluation.md) found 6 of 102 falls and 10 of 132 rises early at five minutes and 0.30% close. Preserve NO_TRADE. [Observation checks](BEL_V2_Phase08_LiveValidation.md) remain pending. Phase 9 has not started.
+
+## 2026-12-28 Phase 9 checkpoint
+
+[Evaluation](BEL_V2_Phase09_HistoricalEvaluation.md) found 5 ten-minute hits from 158 alerts, including 4 strictly early. Keep NO_TRADE. [Live validation](BEL_V2_Phase09_LiveValidation.md) remains pending. Phase 10 has not started.

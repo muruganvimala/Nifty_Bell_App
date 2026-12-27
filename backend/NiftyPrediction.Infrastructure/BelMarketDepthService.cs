@@ -154,11 +154,11 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
         finally { _queue.Writer.TryComplete(); Disconnected(); }
     }
 
-    public MicroContext? CaptureContext()
+    public MicroContext? CaptureContext(bool windows=false)
     {
         lock(_sync)
         {
-            var depth=Read(false);
+            var depth=Read(windows);
             if(depth.Snapshot is not {} b) return null;
             var ofi=flow==null?null:ReadFlow().Latest;
             var liq=liquidity==null?null:ReadLiquidity().Latest;
@@ -167,7 +167,15 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
             return new(t,now,depth.Imbalance?.Obi5,
                 ofi?.ExchangeTimestampUtc==t && ofi.SequenceNumber==b.SequenceNumber?ofi:null,
                 liq?.Snapshot.ExchangeTimestampUtc==t && liq.Snapshot.SequenceNumber==b.SequenceNumber &&
-                liq.Snapshot.AvailableAtUtc<=now?liq:null);
+                liq.Snapshot.AvailableAtUtc<=now?liq:null)
+            {
+                Book=windows?depth.Imbalance:null,
+                DepthWindows=windows?depth.Statistics.Where(x=>x.Coverage>=.9 && x.ValidObservationCount>=2).ToArray():null,
+                FlowWindows=windows && ofi?.ExchangeTimestampUtc==t?ReadFlow().Statistics
+                    .Where(x=>x.DataQuality==OrderFlowQuality.VALID && x.Coverage>=.9).ToArray():null,
+                LiquidityWindows=windows && liq?.Snapshot.ExchangeTimestampUtc==t?ReadLiquidity().Statistics
+                    .Where(x=>x.DataQuality==LiquidityQuality.VALID && x.Coverage>=.9).ToArray():null
+            };
         }
     }
 

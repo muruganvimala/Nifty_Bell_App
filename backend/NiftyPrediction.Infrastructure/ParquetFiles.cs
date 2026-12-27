@@ -10,8 +10,15 @@ namespace NiftyPrediction.Infrastructure;
 
 public sealed class ParquetFiles(ArchiveOptions options) : IParquetArchiveWriter,IParquetArchiveReader
 {
+    public static string VersionFor(string dataset)=>dataset is "recovery_features" or "recovery_events"?RecoveryRow.Version:
+        dataset.StartsWith("sudden_movement_")?MovementRow.Version:Types[dataset]==typeof(RegimeRow)?BelMarketRegimeResult.Version:
+        Types[dataset]==typeof(DerivativeRow)?DerivativeQuote.Version:ArchiveMapping.Version;
     public static readonly Dictionary<string,Type> Types=new()
     {
+        {"recovery_features",typeof(RegimeRow)},{"recovery_events",typeof(RegimeRow)},
+        {"sudden_movement_features",typeof(RegimeRow)},{"sudden_movement_events",typeof(RegimeRow)},
+        {"sudden_movement_diagnostics",typeof(RegimeRow)},
+        {"market_regime_features",typeof(RegimeRow)},{"market_regime_transitions",typeof(RegimeRow)},
         {"futures_quotes",typeof(DerivativeRow)},{"option_quotes",typeof(DerivativeRow)},
         {"futures_features",typeof(DerivativeRow)},{"options_features",typeof(DerivativeRow)},
         {"derivatives_diagnostics",typeof(DerivativeRow)},
@@ -62,6 +69,7 @@ public sealed class ParquetFiles(ArchiveOptions options) : IParquetArchiveWriter
         {
             switch(rows[0])
             {
+                case RegimeRow: await ParquetSerializer.SerializeAsync(rows.Cast<RegimeRow>(),stream,codec,null,ct); break;
                 case DerivativeRow: await ParquetSerializer.SerializeAsync(rows.Cast<DerivativeRow>(),stream,codec,null,ct); break;
                 case DepthRow: await ParquetSerializer.SerializeAsync(rows.Cast<DepthRow>(),stream,codec,null,ct); break;
                 case BookRow: await ParquetSerializer.SerializeAsync(rows.Cast<BookRow>(),stream,codec,null,ct); break;
@@ -86,7 +94,7 @@ public sealed class ParquetFiles(ArchiveOptions options) : IParquetArchiveWriter
     {
         var path=Safe(directory,part.FileName);
         if (new FileInfo(path).Length!=part.FileSize || await Digest(path,ct)!=part.SHA256 ||
-            manifest.SchemaVersion!=1 || manifest.ArchiveVersion!=1 || manifest.FeatureVersion!=(Types[manifest.Dataset]==typeof(DerivativeRow)?DerivativeQuote.Version:ArchiveMapping.Version))
+            manifest.SchemaVersion!=1 || manifest.ArchiveVersion!=1 || manifest.FeatureVersion!=VersionFor(manifest.Dataset))
             throw new InvalidDataException("Archive integrity mismatch.");
         var type=Types[manifest.Dataset];
         await Verify(path,type,part.Rows,ct);
@@ -94,6 +102,7 @@ public sealed class ParquetFiles(ArchiveOptions options) : IParquetArchiveWriter
             (await ParquetSerializer.DeserializeAsync<T>(path,null,null,ct)).Data.ToArray();
         ArchiveRow[] rows=manifest.Dataset switch
         {
+            _ when type==typeof(RegimeRow)=>await Load<RegimeRow>(),
             _ when type==typeof(DerivativeRow)=>await Load<DerivativeRow>(),
             "market_depth"=>await Load<DepthRow>(),
             "order_book"=>await Load<BookRow>(),
@@ -106,7 +115,7 @@ public sealed class ParquetFiles(ArchiveOptions options) : IParquetArchiveWriter
         if(rows.LongLength!=part.Rows || rows.Any(r=>r.TradingDate!=manifest.TradingDate ||
             r.CaptureMode!=manifest.CaptureMode || r.IsSynthetic!=(manifest.CaptureMode=="synthetic") ||
             r.Symbol!="BEL" || r.SessionId!=manifest.SessionId || r.SchemaVersion!=1 ||
-            r is DerivativeRow d && d.Dataset!=manifest.Dataset || r is not DepthRow && r.FeatureVersion!=manifest.FeatureVersion ||
+            r is RegimeRow g && g.Dataset!=manifest.Dataset || r is DerivativeRow d && d.Dataset!=manifest.Dataset || r is not DepthRow && r.FeatureVersion!=manifest.FeatureVersion ||
             r.AvailableAtUtc<r.ReceivedTimestampUtc || r.ReceivedTimestampUtc<r.ExchangeTimestampUtc))
             throw new InvalidDataException("Partition mismatch.");
         return rows;

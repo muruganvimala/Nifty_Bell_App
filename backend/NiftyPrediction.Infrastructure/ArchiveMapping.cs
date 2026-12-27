@@ -19,7 +19,7 @@ public static class ArchiveMapping
 
     public static string Dataset(ArchiveRow row)=>row switch
     {
-        DerivativeRow d=>d.Dataset,DepthRow=>"market_depth",BookRow=>"order_book",FlowRow=>"order_flow",
+        RegimeRow r=>r.Dataset,DerivativeRow d=>d.Dataset,DepthRow=>"market_depth",BookRow=>"order_book",FlowRow=>"order_flow",
         LiquidityRow=>"liquidity",EventRow=>"events",DiagnosticRow=>"diagnostics",
         _=>throw new InvalidDataException()
     };
@@ -27,6 +27,19 @@ public static class ArchiveMapping
     public static IEnumerable<ArchiveRow> Rows(ArchivePacket packet,ArchiveOptions o,string session)
     {
         var input=packet.Input;
+        if(input.Regime is {} regime)
+        {
+            yield return new RegimeRow {
+                Dataset=regime.Dataset,Symbol="BEL",SessionId=session,SnapshotId=packet.Id,Source=regime.Source,
+                ContinuitySegmentId=regime.Segment,SchemaVersion=1,FeatureVersion=ParquetFiles.VersionFor(regime.Dataset),
+                TradingDate=NseCalendar.Date(regime.Exchange).ToString("yyyy-MM-dd",CultureInfo.InvariantCulture),
+                TimestampUtc=Stamp(regime.Exchange),ExchangeTimestampUtc=Stamp(regime.Exchange),
+                ReceivedTimestampUtc=Stamp(regime.Received),AvailableAtUtc=Stamp(input.Available),
+                CaptureMode=o.CaptureMode,IsSynthetic=o.CaptureMode=="synthetic",DataQuality=regime.Quality,
+                MissingDataReason=regime.Reason,Payload=System.Text.Json.JsonSerializer.Serialize(regime.Payload)
+            };
+            yield break;
+        }
         if(input.Derivative is {} d)
         {
             var q=d.Quote;

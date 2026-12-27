@@ -16,7 +16,7 @@ public sealed class ParquetArchiveBackgroundWorker(ArchiveOptions options,BelMar
     {
         if (_sessions.TryGetValue((day,dataset),out var m)) return m;
         m=new(){TradingDate=day,Dataset=dataset,SessionId=queue.SessionId,
-            FeatureVersion=ParquetFiles.Types[dataset]==typeof(DerivativeRow)?DerivativeQuote.Version:ArchiveMapping.Version,
+            FeatureVersion=ParquetFiles.VersionFor(dataset),
             CaptureMode=options.CaptureMode,CompressionType=options.Compression};
         manifests.Save(manifests.DirectoryFor(m),m);
         _sessions.Add((day,dataset),m);
@@ -51,8 +51,8 @@ public sealed class ParquetArchiveBackgroundWorker(ArchiveOptions options,BelMar
                 foreach (string dataset in ParquetFiles.Types.Keys)
                 {
                     if (!Include(dataset)) continue;
-                    bool derivative=ParquetFiles.Types[dataset]==typeof(DerivativeRow);
-                    if(derivative ? !day.Any(x=>ArchiveMapping.Dataset(x)==dataset) : day.All(x=>x is DerivativeRow)) continue;
+                    bool derivative=ParquetFiles.VersionFor(dataset)!=ArchiveMapping.Version;
+                    if(derivative ? !day.Any(x=>ArchiveMapping.Dataset(x)==dataset) : day.All(x=>x is DerivativeRow or RegimeRow)) continue;
                     var m=Manifest(day.Key,dataset);
                     foreach(var d in derivative?Array.Empty<DiagnosticRow>():diagnostics)
                     {
