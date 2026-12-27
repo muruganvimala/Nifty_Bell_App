@@ -5,7 +5,7 @@ using NiftyPrediction.Domain;
 namespace NiftyPrediction.Infrastructure;
 
 // One instance per resolved BEL subscription. Called by the single channel reader.
-public sealed class SmartApiMarketDepthParser(string token, NseCalendar calendar, MarketDepthOptions options)
+public sealed class SmartApiMarketDepthParser(string token, NseCalendar calendar, MarketDepthOptions options,byte exchange=1)
 {
     public const int PacketLength=379;
     public const byte Mode=3;
@@ -33,7 +33,7 @@ public sealed class SmartApiMarketDepthParser(string token, NseCalendar calendar
     {
         snapshot=null;
         gap=false;
-        if(p.Length!=PacketLength || p[0]!=Mode || p[1]!=1 || !Match(p[2..27]) || received.Offset!=TimeSpan.Zero)
+        if(p.Length!=PacketLength || p[0]!=Mode || p[1]!=exchange || !Match(p[2..27]) || received.Offset!=TimeSpan.Zero)
             return MarketDepthQuality.INVALID;
         var seq=Int64(p,27);
         var ms=Int64(p,35);
@@ -75,7 +75,7 @@ public sealed class SmartApiMarketDepthParser(string token, NseCalendar calendar
             (time-_last.Value).TotalMilliseconds>options.StaleAfterMilliseconds);
         _sequence=number;
         _last=time;
-        snapshot=new("BEL","NSE",token,time,received,number,price/100m,lastQty,(decimal)buy,(decimal)sell,
+        snapshot=new("BEL",exchange==2?"NFO":"NSE",token,time,received,number,price/100m,lastQty,(decimal)buy,(decimal)sell,
             volume,bids.AsReadOnly(),asks.AsReadOnly(),quality,"SmartAPI.SnapQuote");
         return quality;
     }

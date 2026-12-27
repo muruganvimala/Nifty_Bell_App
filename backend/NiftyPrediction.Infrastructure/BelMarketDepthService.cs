@@ -16,7 +16,9 @@ public sealed class InMemoryMarketDepthSnapshotStore : IMarketDepthSnapshotStore
 
 public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar calendar,TimeProvider clock,
     IMarketDepthSnapshotStore store,IOrderBookImbalanceCalculator calculator,
-    BelMarketDepthStatisticsService statistics) : BackgroundService, IBelMarketDepthService
+    BelMarketDepthStatisticsService statistics, IBelOrderFlowService? flow=null,
+    IBelLiquidityDetectionService? liquidity=null,IMarketDataArchive? archive=null)
+    : BackgroundService, IBelMarketDepthService, IOrderFlowReader, ILiquidityReader
 {
     private readonly record struct Frame(int Epoch,long Loss,byte[] Bytes,DateTimeOffset Received);
     private readonly Channel<Frame> _queue=Channel.CreateBounded<Frame>(
@@ -30,9 +32,20 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
     private long _lost,_seenLoss,_gaps,_connections,_errors;
     private DateTimeOffset? _lastExchange,_lastReceived;
     public bool Enabled=>options.Enabled;
-
-    private void Clear(MarketDepthQuality quality)
+    private void Capture(string? reason,MarketDepthSnapshot? book=null,long count=1)
     {
+        if (archive?.Enabled!=true) return;
+        var f=book==null?null:flow?.Read(Read(false).Status);
+        var l=book==null?null:liquidity?.Current;
+        archive.TryAppend(new(book,book==null?null:_result,f,l,liquidity?.Coverage,
+            liquidity?.DrainChanges()??[],clock.GetUtcNow(),reason,count));
+    }
+
+    private void Clear(MarketDepthQuality quality,string? reason=null,long count=1)
+    {
+        flow?.Reset(reason??quality.ToString());
+        liquidity?.Reset(reason??quality.ToString());
+        Capture(reason=="CONNECTED" && _connections>1?"RECONNECT":reason??quality.ToString(),null,count);
         store.Clear("BEL");
         _result=null;
         _quality=quality;
@@ -49,7 +62,7 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
             _parser=new(token,calendar,options);
             _lastExchange=_lastReceived=null;
             _seenLoss=Interlocked.Read(ref _lost);
-            Clear(MarketDepthQuality.UNAVAILABLE);
+            Clear(MarketDepthQuality.UNAVAILABLE,"CONNECTED");
         }
     }
 
@@ -60,7 +73,7 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
             Interlocked.Increment(ref _epoch);
             _parser=null;
             _lastExchange=_lastReceived=null;
-            Clear(MarketDepthQuality.UNAVAILABLE);
+            Clear(MarketDepthQuality.UNAVAILABLE,"DISCONNECTED");
         }
     }
 
@@ -88,9 +101,10 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
                     {
                         if(item.Loss!=_seenLoss)
                         {
+                            var lost=item.Loss-_seenLoss;
                             _seenLoss=item.Loss;
                             _gaps++;
-                            Clear(MarketDepthQuality.UNAVAILABLE);
+                            Clear(MarketDepthQuality.UNAVAILABLE,"QUEUE_OVERFLOW",lost);
                         }
                         var quality=_parser.Parse(item.Bytes,item.Received,out var snapshot,out var gap);
                         if(snapshot!=null && (clock.GetUtcNow()-snapshot.ExchangeTimestampUtc).TotalMilliseconds>
@@ -101,7 +115,8 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
                         }
                         _last=quality;
                         _counts[(int)quality]++;
-                        if(quality is MarketDepthQuality.DUPLICATE or MarketDepthQuality.OUT_OF_ORDER) continue;
+                        if(quality is MarketDepthQuality.DUPLICATE or MarketDepthQuality.OUT_OF_ORDER)
+                        { Capture(quality.ToString()); continue; }
                         if(snapshot==null)
                         {
                             if(quality==MarketDepthQuality.INVALID) _errors++;
@@ -111,6 +126,9 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
                         if(gap || (item.Received-_lastReceived)?.TotalMilliseconds>options.StaleAfterMilliseconds)
                         {
                             statistics.Reset();
+                            flow?.Reset("DEPTH_GAP");
+                            liquidity?.Reset("DEPTH_GAP");
+                            Capture("DEPTH_GAP");
                             _gaps++;
                         }
                         var result=calculator.Calculate(snapshot);
@@ -120,6 +138,9 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
                         _lastReceived=snapshot.ReceivedTimestampUtc;
                         _quality=quality;
                         _result=result;
+                        flow?.Accept(snapshot);
+                        if (liquidity?.Enabled==true) liquidity.Accept(snapshot,result,flow?.Current);
+                        Capture(quality==MarketDepthQuality.PARTIAL?"PARTIAL":null,snapshot);
                     }
                     catch(Exception)
                     {
@@ -131,6 +152,35 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
             }
         }
         finally { _queue.Writer.TryComplete(); Disconnected(); }
+    }
+
+    public MicroContext? CaptureContext()
+    {
+        lock(_sync)
+        {
+            var depth=Read(false);
+            if(depth.Snapshot is not {} b) return null;
+            var ofi=flow==null?null:ReadFlow().Latest;
+            var liq=liquidity==null?null:ReadLiquidity().Latest;
+            var t=b.ExchangeTimestampUtc;
+            var now=clock.GetUtcNow();
+            return new(t,now,depth.Imbalance?.Obi5,
+                ofi?.ExchangeTimestampUtc==t && ofi.SequenceNumber==b.SequenceNumber?ofi:null,
+                liq?.Snapshot.ExchangeTimestampUtc==t && liq.Snapshot.SequenceNumber==b.SequenceNumber &&
+                liq.Snapshot.AvailableAtUtc<=now?liq:null);
+        }
+    }
+
+    public LiquidityView ReadLiquidity()
+    {
+        lock (_sync)
+            return (liquidity ?? throw new InvalidOperationException("Missing liquidity service.")).Read(Read(false).Status);
+    }
+
+    public FlowView ReadFlow()
+    {
+        lock (_sync)
+            return (flow ?? throw new InvalidOperationException("Missing OFI service.")).Read(Read(false).Status);
     }
 
     public BelDepthView Read(bool includeStatistics=true)

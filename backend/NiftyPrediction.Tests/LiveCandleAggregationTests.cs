@@ -132,7 +132,7 @@ public sealed class LiveCandleAggregationTests
         Assert.False(early.MissingDataDetected);
         Assert.DoesNotContain(early.FinalizedCandles, c => c.Interval == CandleInterval.FiveMinutes);
         var final = processor.FinalizeDue(Ist(24, 9, 20, 2));
-        var bar = Assert.Single(final.FinalizedCandles.Where(c => c.Interval == CandleInterval.FiveMinutes));
+        var bar = Assert.Single(final.FinalizedCandles,c => c.Interval == CandleInterval.FiveMinutes);
         Assert.Equal(expected, bar.DataQuality);
         Assert.Null(bar.Volume);
         Assert.True(bar.IsFinal);

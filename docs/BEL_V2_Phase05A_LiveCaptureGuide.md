@@ -1,0 +1,9 @@
+# BEL 5A · Live capture prerequisites
+
+**LIVE_VALIDATION_PENDING**. No collection or capture authorized by this guide. Keep Archive.Enabled, MarketDepth.Enabled, OrderFlow.Enabled, Liquidity.Enabled, both live collector flags and automatic deletion false. The Development paper flag remains true and disconnected from archival replay.
+
+- Obtain explicit approval, account entitlement, exchange/vendor retention and research rights. Complete [depth](BEL_V2_Phase03_LiveValidation.md), [OFI](BEL_V2_Phase04_LiveValidation.md) and [liquidity](BEL_V2_Phase05_LiveValidation.md) reconciliations. Validate the exchange's actual sequence scope, tie handling, volume and rank semantics.
+- Provision a dedicated local filesystem outside both repositories with restrictive permissions, adequate free space, backup and alerting. Avoid shared writable paths, link traversal, network shares and cloud-sync folders. Set the root in deployment configuration. Review data retention manually. No automatic deletion is supported.
+- Measure clock synchronization, disk bandwidth, drain time, GC pressure, high water and throughput using representative authorized data. Startup recovery checks existing parts and can delay archival. Start with sufficient queue headroom. Size the host shutdown deadline consistently with the drain deadline.
+- After separate authorization, supervise a short session and reconcile capture counts, all six datasets and terminal manifests. Monitor stale intervals, drops, partial writes, continuity, incomplete sessions and lag. Stop if coverage degrades. Preserve originals for investigation. Check point-in-time joins against an independent timestamp sample, confirm no volume duplication and verify no effects on predictions, orders or journals.
+- Restore disabled settings and record the date and observed results. No synthetic archive belongs in a live partition. Phase 6 is pending.

@@ -10,7 +10,7 @@ using NseMcpApi.Hubs;
 
 namespace NiftyPrediction.Tests;
 
-public sealed class BelDepthTests
+public sealed partial class BelDepthTests
 {
     private static readonly DateTimeOffset T=NseCalendar.Open(new(2026,12,21)).AddHours(1);
     private static readonly MarketDepthOptions Defaults=new();

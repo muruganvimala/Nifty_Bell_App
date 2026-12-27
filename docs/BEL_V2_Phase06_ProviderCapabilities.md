@@ -1,0 +1,19 @@
+# Phase 6 · Provider evidence, 27 December 2026 IST
+
+DOCUMENTED_SUPPORTED refers to a provider interface or a published instrument. ACCOUNT_VERIFIED requires a separate authorized account test. No item reached ACCOUNT_VERIFIED. UNVERIFIED means that entitlement, semantics or availability need measurement. UNAVAILABLE means this pipeline has no dependable input for that field. Only public documentation, source and the public master were consulted.
+
+| Capability | Evidence | Research decision |
+|---|---|---|
+| NSE BEL equity and NFO stock derivatives | DOCUMENTED_SUPPORTED. [Public master](https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json), Last-Modified 27 Dec 2026 02:30:06 GMT. 1 cash, 3 FUTSTK and 142 OPTSTK rows | Listings only. Account access, trade activity and data quality UNVERIFIED. |
+| Expiries and contract identity | DOCUMENTED_SUPPORTED. [Instruments](https://smartapi.angelone.in/docs/Instruments) | Use dated rows and actual strikes. Recheck master freshness and circulars for corporate actions. |
+| Quotes, volume and bid/ask depth | DOCUMENTED_SUPPORTED. [Official WebSocket SDK](https://github.com/angel-one/smartapi-python/blob/main/SmartApi/smartWebSocketV2.py), NSE_FO 2. Modes 1 LTP, 2 Quote and 3 Snap Quote. Depth-only mode 4 is excluded. | Use Mode 3 with five levels for NFO. Availability of each leg, units and clock precision UNVERIFIED. Mode 2 remains authoritative for BEL candles. |
+| Futures and option OI | DOCUMENTED_SUPPORTED. Absolute OI in Snap Quote, opnInterest in [FULL REST quotes](https://smartapi.angelone.in/docs/MarketData). | Ignore unreliable percentage field. OI publication time independent of packet time UNVERIFIED. Derive changes from dated observations. |
+| Historical OI and contracts | [Official REST SDK](https://github.com/angel-one/smartapi-python/blob/main/SmartApi/smartConnect.py) getOIData, [history](https://smartapi.angelone.in/docs/Exceptions) | Active contracts have a documented path. BEL account history depth, expired series, historical depth and expired tick archives UNVERIFIED. No historical OI ingestion or expired-token reconstruction. |
+| IV, delta, gamma, theta and vega | DOCUMENTED_SUPPORTED through optionGreek by underlying and expiry. [Response structure](https://smartapi.angelone.in/docs/ResponseStructure) | BEL coverage, IV units and trustworthy exchange timestamps UNVERIFIED. Live inputs UNAVAILABLE until independently timestamped. |
+| Complete native chain | UNAVAILABLE as a verified API. [Provider discussion](https://smartapi.angelone.in/smartapi/forum/topic/4364/option-chain-live-data) | Assemble quotes per contract. No assumption of complete market coverage. |
+
+## Limits and retention
+
+[Socket guidance](https://smartapi.angelone.in/smartapi/forum/topic/4460/websocket-error-attempting-to-resubscribe-reconnect/2?lang=en-GB) describes three concurrent connections per client and 1,000 token-mode subscriptions per connection. Reserve headroom across other applications. [Rate limits](https://smartapi.angelone.in/docs/RateLimit) and [FULL quote documentation](https://smartapi.angelone.in/docs/MarketData) should be rechecked before account trials. Budget at most 50 symbols per FULL request, one request/s for FULL and one/s for Greeks pending confirmation. Dedicated historical OI quota and subscription-change burst limits remain UNVERIFIED. This module makes zero quote, Greek or historical REST polls. Existing historical rate limits remain unchanged.
+
+[NSE data policy](https://www.nseindia.com/static/market-data/nse-data-policy) and the account's agreements govern storage, access and redistribution. A public download does not establish retention rights. No permissible retention period was established. Keep archival disabled until written scope, retention, deletion, security and redistribution controls are reviewed. No automated deletion was added.

@@ -1,6 +1,6 @@
 # BEL Advanced Prediction V2 · Permanent progress tracker
 
-**2026-12-27 IST. Phases 1, 2A and 2B completed. Phase 3 OFFLINE_VERIFIED. Live validation pending. Phase 4 has not started.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
+**2026-12-27 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Live validation pending through 6A.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
 
 [Audit and diagrams](BEL_V2_Architecture_Audit.md) · [Roadmap and exit criteria](BEL_V2_Development_Roadmap.md) · [Provider capabilities](BEL_V2_Provider_Capabilities.md)
 
@@ -10,9 +10,11 @@
 | 2A | SQL compatibility and migration review | COMPLETED | 1 | BelPaperJournal.cs, BelPaperController.cs, BelPaperMetrics.cs, BelSqlCompatibilityTests.cs, [reports and tracker](BEL_V2_Phase02A_SQL_Compatibility.md) | 127/127 .NET including 4 SQL cases, snapshot and parser checks passed | Forward syntax parsed only, 5 applied and 1 pending | Read-only SQL and HTTP 503 verified, no live collection | Physical journal verification belongs to 2B | 2026-12-26 |
 | 2B | Paper journal SQL rehearsal and migration | COMPLETED | 2A, explicit approval | BelPaperJournal.cs, BelPaperController.cs, BelPaperRehearsalTests.cs, appsettings.Development.json, [reports](BEL_V2_Phase02B_Migration_Report.md) | 128/128 .NET, 15 HTTP cases per database | 20261226125046_AddBelPaperSignals applied, 6 total, 0 pending | SQL and HTTP verified, no live feed | Retain rehearsal and backup. Live supervision deferred | 2026-12-26 |
 | 3 | Market depth and order-book imbalance | OFFLINE_VERIFIED | 2B, authorized mode 3 for live validation | [Depth code, API, tests and documents](BEL_V2_Phase03_OrderBook.md) | 166/166 .NET, 5 depth GETs and Swagger passed | No migration, EF snapshot matches | LIVE_VALIDATION_PENDING | Verify entitlements, real packet mapping, timing, drops, recovery and volume parity | 2026-12-27 |
-| 4 | Order-flow imbalance | PENDING | 3 | — | — | No flow store | Unverified | Build causal queue-change proxies and gap resets | 2026-12-26 |
-| 5 | Liquidity disappearance and absorption | PENDING | 3, 4 | — | — | No event store | Unverified | Define and validate observable labels and ambiguity rules | 2026-12-26 |
-| 6 | BEL futures and options | PENDING | 2, 3, NFO access | — | — | No NFO archive | Entitlement unknown | Verify dated contracts, OI, chain completeness and rolls | 2026-12-26 |
+| 4 | Order-flow imbalance | OFFLINE_VERIFIED | 3, continuous full books | [Code, contracts and files](BEL_V2_Phase04_OrderFlow.md) | 196/196 .NET, six GETs, [synthetic rates](BEL_V2_Phase04_Performance.md) | No migration, EF consistent | LIVE_VALIDATION_PENDING | Validate depth, resets, OFI reconciliation and sustained load | 2026-12-27 |
+| 5 | Liquidity disappearance and absorption | OFFLINE_VERIFIED | 3, 4 | [Implementation and files](BEL_V2_Phase05_Liquidity.md) | 223/223 .NET, nine GETs, [301-second replay](BEL_V2_Phase05_Performance.md) | No migration, EF consistent | LIVE_VALIDATION_PENDING | Verify full-session liquidity, event timing and coverage | 2026-12-27 |
+| 5A | Compressed Parquet archival and replay | OFFLINE_VERIFIED | 3, 4, 5 | [Implementation and files](BEL_V2_Phase05A_ParquetArchive.md) | 243 .NET, 432 Python, 163 subtests, [physical replay](BEL_V2_Phase05A_StorageBenchmark.md) | No migration, EF consistent | LIVE_VALIDATION_PENDING | Verify rights, real timestamps, load, crash recovery and retention | 2026-12-27 |
+| 6 | BEL futures and options | OFFLINE_VERIFIED | 3, 5A, NFO entitlement for live | [Code, evidence and inventory](BEL_V2_Phase06_Derivatives.md) | 256/256 .NET, 434 Python plus 163 subtests, 47 HTTP probes | No migration, six retained | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED. Verify account, OI clock, IV, contract rolls and rights | 2026-12-27 |
+| 6A | Session launcher and automatic observation | OFFLINE_VERIFIED | 3-6, per-source authorization | [Launcher and inventory](BEL_V2_Phase06A_StartupGuide.md) | 264 .NET, 434 Python + 163 subtests, 32 Angular, 38 V2 GETs | Six unchanged, snapshot passed | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED. Confirm rights, monitor memory and reconcile first session | 2026-12-27 |
 | 7 | Market regime classification | PENDING | 3, 4, optional 6 | — | — | No V2 state | V1 grouping only | Validate causal states and unknown fallback | 2026-12-26 |
 | 8 | Sudden fall and rise V2 | PENDING | 4, 5, 7 | — | — | No V2 decisions | Unverified | Freeze independent labels, horizons and lead-time metrics | 2026-12-26 |
 | 9 | Recovery and base formation | PENDING | 7, 8 | — | — | No recovery state | Unverified | Specify base, reclaim and failure transitions | 2026-12-26 |
@@ -24,6 +26,8 @@
 | 15 | Startup automation and live validation | PENDING | 2–14, explicit validation approval | — | — | Verify approved schema | Not started | Health checks, shutdown, recovery and paper-only supervision | 2026-12-26 |
 
 ## Baseline and evidence standards
+
+Open after Phase 6A: [live gates and retention review](BEL_V2_Phase06A_LiveValidationChecklist.md) for depth, OFI, liquidity, NFO and storage. [SEC-05](BEL_V2_Phase06A_HealthMonitoring.md#sec-05) remediated in the test dependency graph on 2026-12-27.
 
 - Phase 2A ran the .NET Release suite with 127 passing tests and zero skipped. [Details and rerun commands](BEL_V2_Phase02A_SQL_Compatibility.md). Earlier Python 429 tests plus 163 subtests and Angular 32 tests and build remain [historical evidence](BEL_Paper_Trading_Evaluation.md).
 - [Phase 1 evidence](BEL_V2_Architecture_Audit.md) records the initial schema, coverage, model hashes and original pagination failure. Phase 2A replaced the unsupported query. [Phase 2B SQL and HTTP evidence](BEL_V2_Phase02B_SQL_Integration.md) verifies the physical journal. Live collection remains unverified.
@@ -39,3 +43,8 @@
 | 2026-12-26 | 2A | Replaced OFFSET/FETCH, streamed summaries, added SQL tests and [upgrade guidance](BEL_V2_SQL_Server_Upgrade_Recommendation.md) | Read-only projections passed. All four physical-table routes returned sanitized 503. Stop before 2B. |
 | 2026-12-26 | 2B | [Backup and restore](BEL_V2_Phase02B_Backup_Recovery.md), rehearsal, authorized journal migration, Development worker enabled | Original table digests unchanged. Main journal empty. Phase 3 pending. |
 | 2026-12-27 | 3 | Disabled depth ingestion, OBI, rolling statistics, API and throttled hub infrastructure verified offline | [Live checklist](BEL_V2_Phase03_LiveValidation.md). Synthetic packets only. Phase 4 pending. |
+| 2026-12-27 | 4 | Ordered snapshot OFI disabled by default. No model or schema changes. | [Offline evidence](BEL_V2_Phase04_OrderFlow.md). Both depth and flow await authorized live validation. Phase 5 pending. |
+| 2026-12-27 | 5 | Aligned quote liquidity engine, bounded windows and events disabled by default | [Evidence](BEL_V2_Phase05_Liquidity.md). Phase 6 pending. |
+| 2026-12-27 | 5A | Six datasets, disabled archive, read-only diagnostics and offline replay | [Results](BEL_V2_Phase05A_ParquetArchive.md). Live checks and SEC-05 remain pending. Phase 6 not started. |
+| 2026-12-27 | 6 | Disabled derivatives research, five Parquet datasets, 11 GET routes and optional hub events | [Live gates](BEL_V2_Phase06_LiveValidation.md). SEC-05 remains open. Phase 7 pending. |
+| 2026-12-27 | 6A | Historical and Replay startup, ownership, report, synthetic soak and SEC-05 verified | [Evidence](BEL_V2_Phase06A_HealthMonitoring.md). No real connection. Phase 7 pending. |

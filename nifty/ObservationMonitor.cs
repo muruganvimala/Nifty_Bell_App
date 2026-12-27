@@ -1,0 +1,175 @@
+using System.Diagnostics;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using NiftyPrediction.Application;
+using NiftyPrediction.Domain;
+using NiftyPrediction.Infrastructure;
+
+namespace NseMcpApi;
+
+public sealed class ObservationMonitor(ObservationProfile profile,ObservationSignals signals,NseCalendar calendar,
+    IServiceScopeFactory scopes,TimeProvider clock,IHostApplicationLifetime lifetime,BelMarketDepthService depth,
+    BelDerivativesService derivatives,BelMarketDataArchiveService archive,ArchiveOptions archiveOptions,
+    ILogger<ObservationMonitor> logger):BackgroundService
+{
+    private volatile object status=new {State="STARTING"};
+    public object Status=>status;
+    private readonly DateTimeOffset started=clock.GetUtcNow();
+    private readonly HttpClient http=new(new SocketsHttpHandler{AllowAutoRedirect=false,UseProxy=false}){Timeout=TimeSpan.FromSeconds(3)};
+    private TimeSpan cpu;
+    private DateTimeOffset previous;
+    private ObservationCoverage[] coverage=[];
+    private long failures;
+    private DateTimeOffset? lastCheck;
+    private ArchiveStorage? storage;
+    private object? lastPython;
+    private async Task<bool> Probe(int port,CancellationToken ct)
+    {
+        for(int attempt=0;attempt<3;attempt++)
+        {
+            try
+            {
+                using var response=await http.GetAsync($"http://127.0.0.1:{port}/health",ct);
+                if(response.IsSuccessStatusCode)
+                {
+                    using var doc=JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+                    var root=doc.RootElement;
+                    if(root.GetProperty("status").GetString()=="ok" &&
+                       (port==8000?root.GetProperty("modelHash").GetString()?.Length==64:
+                        root.GetProperty("service").GetString()==(port==8188?"BEL5":"BEL1"))) return true;
+                }
+            }
+            catch(Exception) when(!ct.IsCancellationRequested) {}
+            if(attempt<2) await Task.Delay(250<<attempt,ct);
+        }
+        return false;
+    }
+    public static string Classify(bool healthy,bool live,bool session,bool fresh)=>
+        !healthy?"DEGRADED":!live?"HEALTHY":!session?"MARKET_CLOSED":fresh?"HEALTHY":"DEGRADED";
+
+    private async Task Refresh(CancellationToken ct,bool finish=false)
+    {
+        var now=clock.GetUtcNow();
+        var day=profile.Live?profile.Day:NseCalendar.Date(now);
+        var open=NseCalendar.Open(day);
+        var close=open.AddMinutes(375);
+        var regular=calendar.IsTradingDay(day);
+        var session=regular && now>=open && now<close;
+        bool sql=false;
+        MarketCandle[] bars=[];
+        PredictionHistory[] models=[];
+        BelPaperSignal[] paper=[];
+        var probes=finish?null:Task.WhenAll(new[]{8000,8188,8190}.Select(p=>Probe(p,ct)));
+        try
+        {
+            using var scope=scopes.CreateScope();
+            var db=scope.ServiceProvider.GetService<MarketDataDbContext>();
+            if(db!=null)
+            {
+                if(db.Database.IsRelational()) db.Database.SetCommandTimeout(5);
+                sql=await db.Database.CanConnectAsync(ct);
+                if(sql && regular && profile.Live)
+                {
+                    bars=await db.Candles.AsNoTracking().Where(c=>c.StartUtc>=open && c.StartUtc<close &&
+                        c.StartUtc<now).ToArrayAsync(ct);
+                    coverage=ObservationReport.Coverage(day,now,bars);
+                    if(finish)
+                    {
+                        models=await db.Predictions.AsNoTracking().Where(p=>p.InputCandleTimeUtc>=open &&
+                            p.InputCandleTimeUtc<close && p.PredictionTimeUtc>=started && p.PredictionTimeUtc<=now).ToArrayAsync(ct);
+                        paper=await db.BelPaperSignals.AsNoTracking().Where(p=>p.TimestampUtc>open && p.TimestampUtc<=close &&
+                            p.RecordedUtc>=started && p.RecordedUtc<=now).ToArrayAsync(ct);
+                    }
+                }
+            }
+        }
+        catch(Exception) when(!ct.IsCancellationRequested) {sql=false;failures++;}
+        var health=archive.Health();
+        if(archive.Enabled && (finish || lastCheck==null || now-lastCheck>=TimeSpan.FromMinutes(1)))
+        {
+            try { storage=archive.Storage();lastCheck=now; }
+            catch(Exception) {failures++;storage=null;}
+        }
+        var book=depth.Read(false).Status;
+        var flow=depth.ReadFlow().Status;
+        var liquidity=depth.ReadLiquidity().Status;
+        var v=derivatives.Latest;
+        var n=signals.Nifty.Read(now);
+        var b=signals.Bel.Read(now);
+        var python=probes==null?null:await probes;
+        if(python!=null) lastPython=new {Nifty=python[0],Bel5=python[1],Bel1=python[2]};
+        var stats=derivatives.Stats;
+        bool future=v?.Futures.Current?.Quality.FreshOI==true;
+        bool options=v?.Options.FirstOrDefault()?.Chain is {} chain && chain.FreshLegs>0 && chain.FreshLegs==chain.Contracts.Length;
+        bool fresh=n.Fresh && b.Fresh && (!profile.Depth || book.CollectorStatus=="RECEIVING" && flow.FeatureAvailable &&
+            liquidity.CollectorStatus=="RECEIVING") && (!profile.Futures || future) && (!profile.Options || options) &&
+            coverage.All(c=>c.MissingStartsUtc.All(t=>t.AddMinutes(c.Minutes).AddSeconds(15)>now));
+        bool ok=sql && python?.All(x=>x)!=false && (!archive.Enabled || storage!=null &&
+            health.WriterStatus!="DEGRADED" && storage.AvailableBytes>archiveOptions.MinimumFreeDiskGB*1073741824L) &&
+            n.Drops+b.Drops+book.Dropped+stats.Dropped+stats.ArchiveDrops+signals.PredictionFailures+failures==0;
+        using var process=Process.GetCurrentProcess();
+        var time=process.TotalProcessorTime;
+        double? utilization=previous==default || now<=previous?null:
+            100*(time-cpu).TotalSeconds/(now-previous).TotalSeconds/Environment.ProcessorCount;
+        previous=now;cpu=time;
+        var partial=started>open || now<close || !sql || coverage.Any(x=>x.MissingStartsUtc.Length>0);
+        status=new {
+            State=finish?"STOPPED":Classify(ok,profile.Live,session,fresh),profile.Mode,Day=day,StartedUtc=started,
+            CheckedUtc=now,SessionOpenUtc=open,SessionCloseUtc=close,PartialSession=profile.Live && partial,
+            Sql=sql?"HEALTHY":"UNAVAILABLE",Python=lastPython,
+            Authentication=n.Connection=="CONNECTED" || b.Connection=="CONNECTED"?"SESSION_OBTAINED":"UNAVAILABLE",
+            Nifty=n,Bel=b,SignalR=new {Mapped=true,Clients=NseMcpApi.Hubs.MarketHub.Connections},
+            Depth=book,ObiSnapshots=book.Accepted,Ofi=flow,Liquidity=liquidity,Derivatives=new {stats,profile.Futures,profile.Options,
+                FutureFresh=future,OptionsFresh=options,FutureUtc=v?.Futures.Current?.Quote.ExchangeTimestampUtc,
+                Chain=v?.Options.Select(x=>new {x.Chain.Expiry,x.Chain.FreshLegs,x.Chain.ExpectedLegs,x.Chain.Coverage}),
+                signals.FuturesPackets,signals.OptionsPackets,signals.OiPackets,signals.IvPackets},
+            Archive=health,Storage=storage,
+            FreeDiskBytes=new DriveInfo(Path.GetPathRoot(Path.GetFullPath(profile.Reports))!).AvailableFreeSpace,CpuPercent=utilization,MemoryBytes=process.WorkingSet64,PeakBytes=process.PeakWorkingSet64,
+            Coverage=coverage,signals.PredictionFailures,signals.Skipped,signals.Completed,MonitorFailures=failures,
+            ResearchOnly=true
+        };
+        if(!finish) return;
+        ArchiveSession[] files=[];
+        bool manifestsAvailable=true;
+        try
+        {
+            if(archive.Enabled) files=archive.Sessions().Where(x=>x.Date==day.ToString("yyyy-MM-dd") &&
+                x.SessionId==archive.SessionId).ToArray();
+        }
+        catch(Exception) {manifestsAvailable=false;}
+        var report=new {System=status,ArchiveSession=files,ManifestsAvailable=manifestsAvailable,SqlComplete=sql,Predictions=sql?(int?)(models.Length+
+            paper.Count(p=>p.Inputs.TargetAProbability!=null)+paper.Count(p=>p.Inputs.TargetBProbability!=null)):null,
+            NoTrade=sql?(int?)paper.Count(p=>p.Status=="NO_TRADE"):null,
+            Observations=paper.Length,Outcomes=sql?ObservationReport.Evaluate(day,now,bars,paper,models):null,
+            ModelCoverage=models.GroupBy(x=>x.ModelVersion).Select(g=>new {Version=g.Key,Count=g.Count()}),
+            Warning="Research only. Movement labels are retrospective. No profitability inference."};
+        Directory.CreateDirectory(profile.Reports);
+        var file=Path.Combine(profile.Reports,$"BEL-{day:yyyyMMdd}-{now:yyyyMMddTHHmmssfffZ}-{Guid.NewGuid():N}.json");
+        await File.WriteAllTextAsync(file+".tmp",JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}),ct);
+        File.Move(file+".tmp",file);
+    }
+    protected override async Task ExecuteAsync(CancellationToken ct)
+    {
+        await Task.Yield();
+        while(!ct.IsCancellationRequested)
+        {
+            if(File.Exists(profile.StopFile) || profile.Live && clock.GetUtcNow()>=NseCalendar.Open(profile.Day).AddMinutes(377))
+            {lifetime.StopApplication();return;}
+            try {await Refresh(ct);}
+            catch(Exception) when(!ct.IsCancellationRequested)
+            {
+                failures++;
+                status=new {State="DEGRADED",profile.Mode,Reason="Monitoring unavailable"};
+            }
+            await Task.Delay(TimeSpan.FromSeconds(5),clock,ct);
+        }
+    }
+    public override async Task StopAsync(CancellationToken ct)
+    {
+        await base.StopAsync(ct);
+        if(profile.Live)
+            try {await Refresh(ct,true);}
+            catch(Exception) {logger.LogError("Daily report unavailable. Verify SQL and report directory.");}
+        http.Dispose();
+    }
+}

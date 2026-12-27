@@ -1,0 +1,12 @@
+# Phase 6 · Live validation gate
+
+**LIVE_VALIDATION_PENDING · DATA_COLLECTION_REQUIRED**. No live collection or account test occurred. This checklist requires separate authorization.
+
+1. Establish NFO entitlement, packet modes, data-use terms and approved archive path, retention period and deletion procedure. Review SEC-05. Validate calendar, synchronized UTC clocks, other application subscriptions and headroom.
+2. Keep orders disabled. The main derivatives switch alone cannot launch a collector. Confirm BEL live and hosted collector gates deliberately in a supervised future trial. Leave SignalR, storage and Greek ingestion off initially. Measure fresh cash-only baseline first.
+3. Check public master versions against an independent terminal. Validate BEL cash, front and next expiry, strike scaling, tick and lot, holiday handling and adjusted instruments. Monitor refresh failures and stale subscription acknowledgements. Compare one future first, then a matched pair, then expand coverage.
+4. Check 379-byte packets, NSE_FO, exchange time and last-trade units, sequence ordering, bid/ask levels, spreads, cumulative volume, OI, zero values and independent publication cadence against authorized FULL quotes. Confirm whether OI is repeated when unchanged. Measure clock skew and packet delay. Suppress unsupported fields.
+5. Verify provider Greek fields only where a trusted observation clock is available. Validate IV units, expiry matching and liquidity screens. Keep null otherwise. Check PCR identity lists before and after an ATM shift, option expiry and contract replacement.
+6. Exercise reconnect, correlated and uncorrelated errors, disconnect, stale master, throttling and day rollover. Verify restored subscriptions and no duplicate candles. Compare candle, depth, OFI and liquidity coverage with baseline. Check cache warm-up and loss diagnostics. Reject affected research segments.
+7. Only after retention approval, use isolated live partitions. Monitor queue peaks, CPU, latency distribution, disk, compression, missing ranges, checksum reads and recovery over full sessions. Stop collection for persistent drops, uncertain identity, stale inputs or interference with existing data. Disable derivative gates and restart under supervision to revert.
+8. Collect independent sessions spanning rolls and liquidity conditions before testing predictive value. Phase 7 requires a separate request. No production decision, profit claim or change to model thresholds follows from these tests.

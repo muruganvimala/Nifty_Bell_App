@@ -1,3 +1,4 @@
+using NseMcpApi;
 using Microsoft.EntityFrameworkCore;
 using NiftyPrediction.Application;
 using NiftyPrediction.Infrastructure;
@@ -5,14 +6,19 @@ using NseMcpApi.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+var profile=ObservationProfile.Bind(builder.Configuration,DateTimeOffset.UtcNow);
+builder.Services.AddSingleton(profile);
+builder.Services.AddSingleton(new ObservationSignals{Session=profile.Live?profile.Day:null});
+builder.Services.AddSingleton<ObservationMonitor>();
+builder.Services.AddHostedService(s=>s.GetRequiredService<ObservationMonitor>());
+builder.Services.Configure<HostOptions>(o=>o.ShutdownTimeout=TimeSpan.FromMinutes(7));
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("bel-v2",new() { Title="BEL V2 research depth", Version="v2" });
-    c.DocInclusionPredicate((_,api)=>api.RelativePath?.StartsWith("api/bel/v2/order-book",StringComparison.Ordinal)==true);
+    c.SwaggerDoc("bel-v2",new() { Title="BEL V2 research depth and derivatives", Version="v2" });
+    c.DocInclusionPredicate((_,api)=>api.RelativePath?.StartsWith("api/bel/v2/",StringComparison.Ordinal)==true);
     c.SupportNonNullableReferenceTypes();
 });
 builder.Services.AddSignalR();
@@ -50,6 +56,45 @@ builder.Services.AddSingleton<IMarketDepthSnapshotStore,InMemoryMarketDepthSnaps
 builder.Services.AddSingleton<IOrderBookImbalanceCalculator,OrderBookImbalanceCalculator>();
 builder.Services.AddSingleton<BelMarketDepthStatisticsService>();
 builder.Services.AddSingleton<BelMarketDepthService>();
+var archive=builder.Configuration.GetSection(ArchiveOptions.Section).Get<ArchiveOptions>()??new();
+archive.Validate(api:true);
+builder.Services.AddSingleton(archive);
+builder.Services.AddSingleton<ArchiveManifests>();
+builder.Services.AddSingleton<IArchiveManifestService>(s=>s.GetRequiredService<ArchiveManifests>());
+builder.Services.AddSingleton<ParquetFiles>();
+builder.Services.AddSingleton<IParquetArchiveWriter>(s=>s.GetRequiredService<ParquetFiles>());
+builder.Services.AddSingleton<IParquetArchiveReader>(s=>s.GetRequiredService<ParquetFiles>());
+builder.Services.AddSingleton<BelMarketDataArchiveService>();
+builder.Services.AddSingleton<IMarketDataArchive>(s=>s.GetRequiredService<BelMarketDataArchiveService>());
+builder.Services.AddSingleton<IMarketDepthArchive>(s=>s.GetRequiredService<BelMarketDataArchiveService>());
+builder.Services.AddSingleton<IArchiveHealthService>(s=>s.GetRequiredService<BelMarketDataArchiveService>());
+builder.Services.AddSingleton<ArchiveRecoveryService>();
+if (archive.Enabled) builder.Services.AddHostedService<ParquetArchiveBackgroundWorker>();
+var flowSection=builder.Configuration.GetSection(OrderFlowOptions.Section);
+var flowOptions=flowSection.Get<OrderFlowOptions>() ?? new();
+flowOptions.Weights=flowSection.GetSection("Weights").Get<decimal[]>() ?? flowOptions.Weights;
+flowOptions.RollingWindowsSeconds=flowSection.GetSection("RollingWindowsSeconds").Get<int[]>() ?? flowOptions.RollingWindowsSeconds;
+flowOptions.Validate();
+builder.Services.AddSingleton(flowOptions);
+builder.Services.AddSingleton<IOrderFlowImbalanceCalculator,OrderFlowImbalanceCalculator>();
+builder.Services.AddSingleton<IOrderFlowStatisticsService,OrderFlowStatisticsService>();
+builder.Services.AddSingleton<BelOrderFlowAccelerationService>();
+builder.Services.AddSingleton<IBelOrderFlowService,BelOrderFlowService>();
+builder.Services.AddSingleton<IOrderFlowReader>(sp=>sp.GetRequiredService<BelMarketDepthService>());
+var liquiditySection=builder.Configuration.GetSection(LiquidityOptions.Section);
+var liquidity=liquiditySection.Get<LiquidityOptions>() ?? new();
+liquidity.RollingWindowsSeconds=liquiditySection.GetSection("RollingWindowsSeconds").Get<int[]>() ?? liquidity.RollingWindowsSeconds;
+liquidity.Validate();
+builder.Services.AddSingleton(liquidity);
+builder.Services.AddSingleton<ILiquidityCalculator,LiquidityCalculator>();
+builder.Services.AddSingleton<ILiquidityStatisticsService,LiquidityStatistics>();
+builder.Services.AddSingleton<ILiquidityEventDetector,LiquidityEvents>();
+builder.Services.AddSingleton<IBelLiquidityDetectionService,BelLiquidityDetectionService>();
+builder.Services.AddSingleton<ILiquidityReader>(sp=>sp.GetRequiredService<BelMarketDepthService>());
+if (liquidity.Enabled && liquidity.EnableSignalR && flowOptions.Enabled && depthOptions.Enabled)
+    builder.Services.AddHostedService<BelLiquidityPublisher>();
+if (flowOptions.Enabled && flowOptions.EnableSignalR && depthOptions.Enabled)
+    builder.Services.AddHostedService<BelOrderFlowPublisher>();
 builder.Services.AddSingleton<IBelMarketDepthService>(sp=>sp.GetRequiredService<BelMarketDepthService>());
 if(depthOptions.Enabled)
 {
@@ -59,6 +104,19 @@ if(depthOptions.Enabled)
 builder.Services.AddHttpClient<SmartApiAuthenticationService>();
 builder.Services.AddSingleton<ISmartApiSessionProvider>(sp => sp.GetRequiredService<SmartApiAuthenticationService>());
 builder.Services.AddHttpClient<SmartApiInstrumentResolver>();
+var derivatives=builder.Configuration.GetSection("BelV2:Derivatives").Get<DerivativeOptions>()??new();
+derivatives.Validate();
+builder.Services.AddSingleton(derivatives);
+builder.Services.AddSingleton<IBelDerivativeInstrumentResolver,BelDerivativeInstrumentResolver>();
+builder.Services.AddSingleton<IBelFuturesService,BelFuturesService>();
+builder.Services.AddSingleton<IBelOptionsChainService,BelOptionsChainService>();
+builder.Services.AddSingleton<BelProviderGreeks>();
+builder.Services.AddSingleton<BelDerivativesService>();
+if(derivatives.Enabled)
+{
+    builder.Services.AddHostedService(s=>s.GetRequiredService<BelDerivativesService>());
+    if(derivatives.EnableSignalR) builder.Services.AddHostedService<BelDerivativesPublisher>();
+}
 builder.Services.AddHttpClient<BelUniverse>();
 builder.Services.AddTransient<IInstrumentResolver>(sp => sp.GetRequiredService<SmartApiInstrumentResolver>());
 builder.Services.AddSingleton<IHistoricalRequestRateLimiter, HistoricalRequestRateLimiter>();
@@ -78,7 +136,7 @@ if (!string.IsNullOrWhiteSpace(marketConnection))
     builder.Services.AddScoped<BelEarlyWarningService>();
     builder.Services.AddScoped<BelPaperJournal>();
     builder.Services.AddSingleton<IBelPaperPublisher>(sp=>sp.GetRequiredService<SignalRMarketRealtimePublisher>());
-    if (builder.Configuration.GetValue("Bel:PaperTradingEnabled", false))
+    if (profile.Live && builder.Configuration.GetValue("Bel:PaperTradingEnabled", false))
     {
         builder.Services.AddSingleton<BelPaperQueue>();
         builder.Services.AddHostedService<BelPaperWorker>();
@@ -89,6 +147,11 @@ if (!string.IsNullOrWhiteSpace(marketConnection))
         client.Timeout = TimeSpan.FromSeconds(30);
     });
     builder.Services.AddSingleton<IBelWarningPublisher>(sp=>sp.GetRequiredService<SignalRMarketRealtimePublisher>());
+    if(profile.Live)
+    {
+        builder.Services.AddSingleton<BelObservationSchedule>();
+        builder.Services.AddHostedService(s=>s.GetRequiredService<BelObservationSchedule>());
+    }
     builder.Services.AddScoped<PredictionRecorder>();
     builder.Services.AddSingleton<IBelPublisher>(sp => sp.GetRequiredService<SignalRMarketRealtimePublisher>());
     builder.Services.AddScoped<BelRecorder>();
@@ -127,10 +190,32 @@ if (!string.IsNullOrWhiteSpace(marketConnection))
 }
 
 var app = builder.Build();
+if(builder.Configuration.GetValue<bool>("Observation:BindingOnly"))
+{
+    var smart=app.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<SmartApiOptions>>().Value;
+    if(!profile.Live || !smart.LiveCollectorEnabled || profile.Depth!=depthOptions.Enabled ||
+       profile.Depth!=flowOptions.Enabled || profile.Depth!=liquidity.Enabled ||
+       profile.Archive!=archive.Enabled || derivatives.Enabled!=(profile.Futures||profile.Options) ||
+       derivatives.EnableGreeks) throw new InvalidOperationException("Observation binding mismatch");
+    Console.WriteLine($"Binding only. Depth={profile.Depth}, NFO={derivatives.Enabled}, archive={archive.Enabled}, reserved={6+(derivatives.Enabled?derivatives.MaximumLegs:0)}. No host started.");
+    return;
+}
+if(profile.Live || builder.Configuration.GetValue<bool>("Observation:CheckOnly"))
+{
+    try { await profile.VerifyAsync(app.Services); }
+    catch(Exception ex)
+    {
+        Console.Error.WriteLine("Preflight failed. Verify SQL, secrets, session, storage and provider configuration. "+ex.GetType().Name);
+        Environment.ExitCode=2;
+        return;
+    }
+    if(builder.Configuration.GetValue<bool>("Observation:CheckOnly")) return;
+}
+app.MapGet("/api/bel/v2/system/status",(ObservationMonitor monitor)=>monitor.Status);
 if(app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(c=>c.SwaggerEndpoint("/swagger/bel-v2/swagger.json","BEL V2 research depth"));
+    app.UseSwaggerUI(c=>c.SwaggerEndpoint("/swagger/bel-v2/swagger.json","BEL V2 research depth and derivatives"));
 }
 
 // Configure the HTTP request pipeline.

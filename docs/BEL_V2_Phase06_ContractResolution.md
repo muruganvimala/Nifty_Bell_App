@@ -1,0 +1,13 @@
+# Phase 6 · BEL contract identity and subscriptions
+
+BelUniverse retains its existing cash and index checks. Its successful master download feeds BelDerivativeInstrumentResolver when enabled. Only exact BEL NSE equity and NFO FUTSTK/OPTSTK rows qualify. The cache expires after 60 minutes by default or at an IST date change. The stream timer refreshes an unavailable master at most once per minute outside the receive loop. A new connection reloads the shared universe. Invalidate explicitly on changes. Malformed contract mappings fail closed independently of a valid cash universe.
+
+A 27 December public sample showed BEL29DEC26415CE with strike 41500.000000 and BEL25JAN27490CE with 49000.000000. Divide by 100 to match the printed strike. Interpret 5.000000 tick units as ₹0.05 using the NSE price scale, subject to independent live tick-grid verification. Lot 1425 in sample derivatives is observational. Neither lot nor strike increment is a code constant. The resolver checks the dated symbol suffix, numeric token, lot and tick, collapses identical rows and rejects conflicting keyed identities. Unsupported adjusted naming requires review. Changed token, date, lot, strike, side or tick gives a new time-series key.
+
+Discard expired, holiday and weekend expiries using the configured NSE calendar. Take the earliest two eligible futures and enumerate distinct listed stock option dates. No weekday-based monthly expiry calculation. Rollover happens on master reselection, with expiry-day status before close. Never splice across contracts. Reconcile holidays, unscheduled closures, adjusted contracts, calendar revisions and unexpected gaps before live use.
+
+## Budget
+
+The existing stream sends at most five NSE Mode 2 subscriptions including NIFTY or reserves NIFTY separately, plus one optional cash Mode 3. Add two Mode 3 futures and up to 22 Mode 3 option legs for 30 reserved subscriptions overall. With the next option expiry the upper bound is 52. A local budget of 100 includes the six reservations. No new WebSocket or authentication service.
+
+Select ATM by minimum absolute spot distance, lower strike on ties. Use actual sorted strikes, up to five either side. Hold the center through one strike of movement and recenter beyond that distance. The true ATM label still follows the nearest strike. Recompute desired subscriptions every five seconds by default. Send removals before additions, throttle by timer, restore on reconnect. Missing eligible spot removes option demand. A correlated provider error suspends the derivatives branch until reconnect. Planned usage is separate from provider acknowledgements. Do not infer successful subscription from the plan.

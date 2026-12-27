@@ -115,7 +115,7 @@ public sealed class BelPaperRehearsalTests
             Assert.Null(r.Inputs.TargetBProbability);
             Assert.Equal("NO_TRADE",r.Status);
         });
-        var won=Assert.Single(rows.Where(r=>r.Status=="WON"));
+        var won=Assert.Single(rows,r=>r.Status=="WON");
         Assert.Equal(price,won.EntryPrice);
         Assert.Equal(.81,won.Inputs.TargetBProbability);
         Assert.Equal(t.AddMinutes(3),won.After3!.TimestampUtc);
@@ -126,7 +126,7 @@ public sealed class BelPaperRehearsalTests
         Assert.Equal(1-414.35m/price,won.After10.Return);
         Assert.Equal(decimal.Round(414.8m/price-1,12),won.MaxAdverse);
         Assert.Equal(decimal.Round(1-414.2m/price,12),won.MaxFavorable);
-        var expired=Assert.Single(rows.Where(r=>r.Status=="EXPIRED"));
+        var expired=Assert.Single(rows,r=>r.Status=="EXPIRED");
         Assert.Equal("Missing or duplicate minute",expired.Reason);
         Assert.Null(expired.After3);
         Assert.Null(expired.After10);

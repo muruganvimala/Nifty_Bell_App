@@ -25,6 +25,7 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
     private readonly SmartApiOptions _options;
     private readonly TimeProvider _clock;
     private readonly ILogger<SmartApiLiveCollectorService> _logger;
+    private readonly ObservationSignals? signals;
     private readonly object _statusLock = new();
     private string _state = "Starting";
     private DateTimeOffset? _lastOneMinuteUtc;
@@ -46,8 +47,9 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
         NseCalendar calendar,
         IOptions<SmartApiOptions> options,
         TimeProvider clock,
-        ILogger<SmartApiLiveCollectorService> logger)
+        ILogger<SmartApiLiveCollectorService> logger, ObservationSignals? signals=null)
     {
+        this.signals=signals;
         _scopeFactory = scopeFactory;
         _schedule = schedule;
         _tickProcessor = new(new OneMinuteAggregator(calendar: calendar), new FiveMinuteAggregator());
@@ -88,6 +90,7 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
         }
         finally
         {
+            signals?.Nifty.State("STOPPED",_clock.GetUtcNow());
             SetState("Stopping", null);
             try { await Task.WhenAll(finalizerTask, statusTask); }
             catch (OperationCanceledException) { }
@@ -121,16 +124,28 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
         {
             try
             {
+                if(signals?.InWindow(_clock.GetUtcNow())==false)
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(5),_clock,cancellationToken);
+                    continue;
+                }
+                signals?.Nifty.State("AUTHENTICATING",_clock.GetUtcNow());
                 SetState("Connecting", null);
                 var session = await _sessions.GetValidSessionAsync(cancellationToken);
                 var instrument = await _instruments.ResolveAsync("NIFTY", cancellationToken);
                 await using var socket = _sockets.Create(session, _options.ClientCode, _options.ApiKey);
                 await socket.ConnectAsync(cancellationToken);
                 await socket.SendTextAsync(SmartApiWebSocketProtocol.BuildNiftyLtpSubscription(instrument.Token), cancellationToken);
+                signals?.Nifty.State("CONNECTED",_clock.GetUtcNow());
                 SetState("Connected", null);
                 lock (_statusLock) _hasConnected = true;
                 delaySeconds = 1;
                 using var connectionCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                if(signals?.Session is {} sessionDate)
+                {
+                    var remaining=NseCalendar.Open(sessionDate).AddMinutes(375).AddSeconds(5)-_clock.GetUtcNow();
+                    connectionCancellation.CancelAfter(remaining>TimeSpan.Zero?remaining:TimeSpan.Zero);
+                }
                 var lastPongTicks = _clock.GetUtcNow().UtcTicks;
                 var receiveTask = ReceiveLoopAsync(socket, instrument.Token,
                     value => Interlocked.Exchange(ref lastPongTicks, value.UtcTicks), connectionCancellation.Token);
@@ -150,6 +165,7 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { break; }
             catch (Exception exception)
             {
+                signals?.Nifty.State("RECONNECTING",_clock.GetUtcNow());
                 var hadConnection = false;
                 lock (_statusLock)
                 {
@@ -194,6 +210,7 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
                 var tick = SmartApiBinaryTickParser.Parse(frame.Payload, token);
                 if (tick is null) continue;
                 var result = _tickProcessor.Process(tick, _clock.GetUtcNow());
+                if(result.Tick.Accepted) signals?.Nifty.Tick(tick.TimestampUtc);
                 if (result.Tick.Error is not null)
                 {
                     lock (_statusLock) _processingErrors++;
@@ -250,6 +267,7 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
     private void EnqueueCandle(MarketCandle candle)
     {
         if (_pendingCandles.Writer.TryWrite(candle)) return;
+        signals?.Nifty.Drop();
         lock (_statusLock)
         {
             _processingErrors++;

@@ -9,7 +9,7 @@ public sealed class MarketDepthOptions
     public int Levels { get; set; } = 5;
     public int StaleAfterMilliseconds { get; set; } = 3000;
     public int ChannelCapacity { get; set; } = 10000;
-    public int MaxObservations { get; set; } = 30000;
+    public int MaxObservations { get; set; } = 310000;
     public bool EnableRawArchive { get; set; }
     public bool EnableSignalR { get; set; }
     public int PublishIntervalMilliseconds { get; set; } = 1000;
@@ -23,7 +23,7 @@ public sealed class MarketDepthOptions
     public void Validate()
     {
         if (Levels!=5 || StaleAfterMilliseconds is <1 or >60000 || ChannelCapacity is <1 or >100000 ||
-            MaxObservations is <2 or >250000 || PublishIntervalMilliseconds is <100 or >60000 ||
+            MaxObservations is <2 or >500000 || PublishIntervalMilliseconds is <100 or >60000 ||
             StrongSellThreshold < -1 || StrongSellThreshold>=SellThreshold || SellThreshold>=0 ||
             BuyThreshold<=0 || BuyThreshold>=StrongBuyThreshold || StrongBuyThreshold>1 ||
             Weights is not {Length:5} || Weights.Any(x=>x is <=0 or >100) ||
@@ -32,7 +32,7 @@ public sealed class MarketDepthOptions
             RollingWindowsSeconds.Distinct().Count()!=RollingWindowsSeconds.Length)
             throw new InvalidOperationException("Invalid BelV2 market depth configuration.");
         if (EnableRawArchive)
-            throw new InvalidOperationException("Raw archive requires a validated storage provider. Keep it disabled.");
+            throw new InvalidOperationException("EnableRawArchive is retired. Use BelV2:Archive instead.");
     }
 }
 

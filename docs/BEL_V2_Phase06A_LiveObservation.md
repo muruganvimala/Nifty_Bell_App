@@ -1,0 +1,20 @@
+# Phase 6A · Session controls
+
+Only the explicit LiveObservation profile permits hosted SmartAPI collectors. It requires dated confirmation of an ordinary session and persistent SQL and report authorization. Process-specific settings are restored in the parent PowerShell environment after startup. Historical and Replay override inherited live flags, archive, Greeks and research publishers off. They also avoid running the paper settlement worker. The existing Development paper setting is unchanged. No order service is registered by this work.
+
+| Selection | Data enabled in the approved live session |
+|---|---|
+| PersistenceApproved and RegularSession | Existing NIFTY LTP and BEL Quote streams, index context, SQL bars, predictions, journal and local daily report |
+| Depth | Cash Snap Quote, OBI, OFI, liquidity and their throttled SignalR publishers |
+| Futures | Front and next eligible futures on the BEL socket |
+| Options | Front expiry, ATM and up to five strikes on either side with both option sides |
+| ArchiveApproved | Store the selected, authorized research feeds through the Phase 5A writer. Omit unless every selected dataset is cleared. |
+| StopAllAtClose | Launch a hidden owner-aware cleanup watcher for the other services after API exit |
+
+Authorization is an operator assertion, never evidence of account capability. If permission is missing for any source, omit its switch. No automatic Greek polling. Unknown IV remains null. Do not grant SQL persistence solely because the broker permits viewing quotes. [NSE data policy](https://www.nseindia.com/static/market-data/nse-data-policy) and the applicable provider agreement govern retention and sharing. No automatic deletion. Archive preflight rejects link traversal, tests temporary write access and requires at least 5 GiB or the configured higher minimum. Provision D:\MarketDataArchive separately with restrictive permissions before approved use.
+
+[SmartAPI WebSocket documentation](https://smartapi.angelone.in/docs/WebSocket2) and [the Phase 6 review](BEL_V2_Phase06_ProviderCapabilities.md) describe 1,000 token-mode subscriptions per connection and three concurrent sockets per client. The application reuses two sockets. Its default upper bound with all switches is 30 reservations, including optional depth, current and next futures and 22 option legs. Check other applications manually. Only Mode 2 contributes BEL candle volume. Mode 3 observations feed independent research and never fill missing candle volume.
+
+The API uses the existing Asia/Kolkata calendar and configured holidays. A confirmed day expires after one session. Both collectors wait until at most two minutes before open. Regular bars start from 09:15 inclusive to 15:30 exclusive. Finalization has a two-second arrival grace. Connections close around 15:30:05. The API begins graceful shutdown at or after 15:32 IST, allowing settlement and archive drain. A partial start never synthesizes missed data. Do not authorize special sessions or a date outside the configured holiday year. Validate against the [cash circular](https://archives.nseindia.com/content/circulars/CMTR71775.pdf) and [F&O circular](https://nsearchives.nseindia.com/content/circulars/FAOP71777.pdf) and any subsequent notices.
+
+The existing NIFTY scheduler remains separate. BEL uses a 32-item bounded work channel after successful candle insertion. Reject non-final, stale, invalid or duplicate work. Five-minute boundaries allow three seconds for independently persisted indexes. The existing pressure service publishes research context and the validated direction and sudden-fall service writes the existing unique PredictionHistory pair after warm-up. One-minute completed observations feed the existing early-warning service and BelPaperWorker for targets A/B. Inference uses candle completion cutoffs, and a saved risk must already have existed at the warning cutoff. No historical correction is used to fill a missing signal. SQL capture includes recorded time, inputs, model hashes and decisions. Unqualified targets with null thresholds continue to abstain. No new model, label, threshold or migration.

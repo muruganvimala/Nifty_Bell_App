@@ -1,10 +1,10 @@
 # BEL V2 development roadmap
 
-2026-12-27 · Phases 1, 2A and 2B completed. Phase 3 OFFLINE_VERIFIED / LIVE_VALIDATION_PENDING. [Architecture and evidence](BEL_V2_Architecture_Audit.md) · [Provider review](BEL_V2_Provider_Capabilities.md) · [Authoritative progress tracker](BEL_V2_Implementation_Progress.md)
+2026-12-27 · Phases 1, 2A and 2B completed. Phases 3–5 and 5A plus Phases 6 and 6A OFFLINE_VERIFIED / LIVE_VALIDATION_PENDING. [Architecture and evidence](BEL_V2_Architecture_Audit.md) · [Provider review](BEL_V2_Provider_Capabilities.md) · [Authoritative progress tracker](BEL_V2_Implementation_Progress.md)
 
 ## Phase 2 outcome and retained migration checklist
 
-**Stop before Phase 4.** [Phase 3 offline results](BEL_V2_Phase03_OrderBook.md) require [live validation](BEL_V2_Phase03_LiveValidation.md) before using real depth. [Phase 2A](BEL_V2_Phase02A_SQL_Compatibility.md) fixed paging. [Phase 2B](BEL_V2_Phase02B_Migration_Report.md) verified backup recovery, physical SQL behavior and HTTP responses, applied only AddBelPaperSignals and enabled the Development journal. Do not reapply the migration. The checklist below records the original gates for reference.
+**Stop before Phase 7.** [Derivatives offline results](BEL_V2_Phase06_Derivatives.md) require [authorized live validation](BEL_V2_Phase06_LiveValidation.md). [Physical archival and replay](BEL_V2_Phase05A_ParquetArchive.md) verified offline. [Liquidity](BEL_V2_Phase05_Liquidity.md) requires [live validation](BEL_V2_Phase05_LiveValidation.md). [OFI](BEL_V2_Phase04_OrderFlow.md) awaits [live validation](BEL_V2_Phase04_LiveValidation.md). [Phase 3 offline results](BEL_V2_Phase03_OrderBook.md) require [live validation](BEL_V2_Phase03_LiveValidation.md) before using real depth. [Phase 2A](BEL_V2_Phase02A_SQL_Compatibility.md) fixed paging. [Phase 2B](BEL_V2_Phase02B_Migration_Report.md) verified backup recovery, physical SQL behavior and HTTP responses, applied only AddBelPaperSignals and enabled the Development journal. Do not reapply the migration. The checklist below records the original gates for reference.
 
 1. In a separately approved maintenance phase, confirm runtime and design-time target identity independently. Verify the five previous migration IDs, the one pending journal migration, baseline counts, protected model hashes and a recoverable backup. Stop on drift or a LocalDB target.
 2. Recheck [the existing forward script](AddBelPaperSignals.sql). Do not generate a duplicate. The TOP and ROW_NUMBER fix preserves skip/take. Test actual journal reads, writes and revision handling separately. See [supported server options](BEL_V2_SQL_Server_Upgrade_Recommendation.md).
@@ -20,7 +20,7 @@
 | Joint market context | Only 36 complete common sessions across BEL 1m and 5m plus the three 5m indexes. Recount after recovery and qualify training slices. | Phases 7 and 11 |
 | BEL automatic five-minute scheduler | Produce contemporaneous risk scores with explicit generation timestamps and duplicate protection. No retrospective confirmation. | Phases 8 and 15 |
 | Five-level WebSocket depth | Verify mode 3 rights, side and scale, loss detection and replay. | Phase 3 |
-| Separate Parquet storage | Confirm retention rights, partitioning, checksums, compression and data budget before sustained raw capture. | Phases 3 and 11 |
+| Separate Parquet storage | Phase 5A implemented. Confirm rights and real storage budget before sustained capture. | Phases 3, 5A and 11 |
 | SQL Server TLS compatibility | Review x64 SP2 servicing, client protocols, certificate validation and secure transport against the proposed supported target. | Infrastructure review before network rollout |
 
 ## Capability and acceptance plan
@@ -33,9 +33,11 @@
 | 2A | **Completed** · SQL 2008-compatible paging and read-only validation | See the compatibility report. |
 | 2B | **Completed** · Journal migration and Development configuration | [128 tests and SQL integration evidence](BEL_V2_Phase02B_SQL_Integration.md). Main journal empty. Keep live collection off pending separate authorization. |
 | 3 | **OFFLINE_VERIFIED** · [Snap Quote mapping](BEL_V2_Phase03_BinaryPacketMapping.md), bounded ingestion, OBI, API, hub and [storage design](BEL_V2_Phase03_StorageDesign.md) | LIVE_VALIDATION_PENDING. Verify actual access, mapping, recovery and volume parity. No raw recording or live socket enabled. |
-| 4 | **Missing** · BEL cumulative volume delta is unsigned | Compute signed changes in displayed queues with explicit price-level transitions, separate from estimated trade direction. Require coherent snapshot sequences. Reset after gaps. Test equal size, price moves and stale feeds. |
-| 5 | **Missing** · Candle pressure is a proxy | Define liquidity removal, refill and absorption hypotheses using predeclared trailing windows, price response and persistence. Reject stale data. Test cancellations versus trades as ambiguous cases. No claims about participant identity or intent. |
-| 6 | **Missing** · Current master filter is NSE cash and indexes only | Verify BEL NFO eligibility and entitlements. Archive dated contract maps, expiry, strike, option side, lot and price scale. Validate basis, OI deltas and strike coverage across rolls. Keep unavailable derivatives separate. |
+| 4 | **OFFLINE_VERIFIED** · [Snapshot OFI](BEL_V2_Phase04_Formulas.md), matched prices, acceleration, rolling statistics, REST and hub | LIVE_VALIDATION_PENDING. [Verify continuity, reference calculations, capacity and volume parity](BEL_V2_Phase04_LiveValidation.md). No signed trade attribution. |
+| 5 | **OFFLINE_VERIFIED** · [Quote liquidity](BEL_V2_Phase05_Formulas.md), [events](BEL_V2_Phase05_EventLifecycle.md), REST and hub | LIVE_VALIDATION_PENDING. Validate actual timing, retention, false positives and cutoffs. No aggressor attribution. |
+| 5A | **OFFLINE_VERIFIED** · [Parquet archive](BEL_V2_Phase05A_ParquetArchive.md), [replay](BEL_V2_Phase05A_ReplayGuide.md) and exact retention increase | LIVE_VALIDATION_PENDING. Verify real feed rights, coverage, disk reserve and recovery before capture. |
+| 6 | **OFFLINE_VERIFIED** [Research pipeline](BEL_V2_Phase06_Derivatives.md) | Verify NFO rights, timestamp semantics, contract coverage, partial PCR, rollover, volume and archive growth on approved data. No live entitlement established. |
+| 6A | **OFFLINE_VERIFIED** [Session automation](BEL_V2_Phase06A_LiveObservation.md) | Complete [operator checklist](BEL_V2_Phase06A_LiveValidationChecklist.md) with authorization. Review archive memory, entitlements, real timestamp quality and daily research evidence. |
 | 7 | **Partial** · Three-index majority and time buckets in paper reports | Build causal trend, volatility and liquidity states with a defined unknown state. Fit cutoffs on prior sessions only. Verify session transitions, stale index inputs and state stability. |
 | 8 | **Partial** · Fall and rise rule scores, directional five-minute and downside models | Specify separate rise and fall labels, horizon, alert lead time and abstention logic before fitting. Benchmark against frozen V1. Never route minute features to five-minute models. |
 | 9 | **Missing** · Data-gap recovery exists, price recovery does not | Define drawdown, stabilization, base, reclaim, invalidation and timeout transitions. Confirm only with closed observations available by decision time. Test second declines and interrupted sessions. |
@@ -47,6 +49,8 @@
 | 15 | **Partial** · Hosted collectors, heartbeat and NIFTY scheduling | Add supervised startup with safe flags, readiness checks and clock synchronization. Verify contemporaneous BEL risk scheduling, queue lag, recovery, persistence and notification latency. Require separate authorization for live market data. No orders. |
 
 ## Research controls and stop conditions
+
+Open after Phase 6A: [live gates and retention review](BEL_V2_Phase06A_LiveValidationChecklist.md) for depth, OFI, liquidity, NFO and storage. [SEC-05](BEL_V2_Phase06A_HealthMonitoring.md#sec-05) remediated in the test dependency graph on 2026-12-27.
 
 - Keep original models, schemas and raw datasets immutable. Existing SQL history has no book evidence. Never generate synthetic depth to claim historical predictive power.
 - Check the [provider matrix](BEL_V2_Provider_Capabilities.md) before specifying features. If depth or derivative rights are unavailable, defer dependent phases or approve a separately labeled reduced feature set. Never treat missing data as neutral flow.

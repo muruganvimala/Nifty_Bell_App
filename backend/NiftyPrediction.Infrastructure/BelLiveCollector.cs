@@ -45,13 +45,17 @@ public sealed class BelQuoteDecoder(IReadOnlyDictionary<string,string> symbols, 
 
 public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvider sessions,
     IMarketWebSocketConnectionFactory factory, IOptions<SmartApiOptions> options, NseCalendar calendar,
-    IServiceScopeFactory scopes, ILogger<BelLiveCollector> log, IBelMarketDepthService depth) : BackgroundService
+    IServiceScopeFactory scopes, ILogger<BelLiveCollector> log, IBelMarketDepthService depth,
+    BelDerivativesService? derivatives=null,DerivativeOptions? settings=null,
+    BelObservationSchedule? schedule=null,ObservationSignals? signals=null) : BackgroundService
 {
     private readonly Channel<MarketCandle> _queue = Channel.CreateBounded<MarketCandle>(1024);
 
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
-        var save = PersistAsync(ct);
+        using var persistence=new CancellationTokenSource();
+        var save = PersistAsync(persistence.Token);
+        int pause=1;
         try
         {
             while (!ct.IsCancellationRequested)
@@ -59,17 +63,23 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 var now = DateTimeOffset.UtcNow;
                 var day = NseCalendar.Date(now);
                 var open = NseCalendar.Open(day);
-                if (calendar.IsTradingDay(day) && now >= open.AddMinutes(-2) && now < open.AddMinutes(375))
+                if (signals?.InWindow(now)!=false && calendar.IsTradingDay(day) && now >= open.AddMinutes(-2) && now < open.AddMinutes(375))
                 {
-                    try { await StreamAsync(open.AddMinutes(375).AddSeconds(5), ct); }
+                    try { signals?.Bel.State("AUTHENTICATING",now);await StreamAsync(open.AddMinutes(375).AddSeconds(5), ct);pause=1; }
                     catch (Exception ex) when (!ct.IsCancellationRequested)
-                    { log.LogWarning("BEL stream interrupted ({Type}). Check session gaps.", ex.GetType().Name); }
-                    finally { if (depth.Enabled) depth.Disconnected(); }
+                    { pause=Math.Min(60,pause*2); log.LogWarning("BEL stream interrupted ({Type}). Check session gaps.", ex.GetType().Name); }
+                    finally { signals?.Bel.State("DISCONNECTED",DateTimeOffset.UtcNow); if (depth.Enabled) depth.Disconnected(); derivatives?.Disconnect(); }
                 }
-                await Task.Delay(TimeSpan.FromSeconds(15), ct);
+                await Task.Delay(TimeSpan.FromSeconds(now<open.AddMinutes(-2)?15:pause), ct);
             }
         }
-        finally { _queue.Writer.TryComplete(); await save; }
+        finally
+        {
+            _queue.Writer.TryComplete();
+            persistence.CancelAfter(TimeSpan.FromSeconds(30));
+            try { await save; }
+            catch(OperationCanceledException) { signals?.Bel.Drop(); }
+        }
     }
 
     private async Task StreamAsync(DateTimeOffset end, CancellationToken stop)
@@ -96,6 +106,10 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
             await socket.SendTextAsync(SmartApiWebSocketProtocol.BuildBelDepthSubscription(token,depthId),stop);
             depth.Connected(token);
         }
+        var research=derivatives?.Enabled==true?derivatives:null;
+        var plan=research!=null && settings!=null?new DerivativeSubscriptions(settings):null;
+        var rejected=false;
+        signals?.Bel.State("CONNECTED",DateTimeOffset.UtcNow);
         long lastFrame=Environment.TickCount64;
         var decoder = new BelQuoteDecoder(symbols, DateTimeOffset.UtcNow);
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(stop);
@@ -105,7 +119,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
             if (result.MissingDataDetected) log.LogWarning("BEL stream has incomplete coverage.");
             foreach (var bar in result.FinalizedCandles)
                 if ((bar.Symbol == "BEL" || bar.Interval == CandleInterval.FiveMinutes) && !_queue.Writer.TryWrite(bar))
-                    log.LogError("BEL persistence queue full. Missing {Symbol} at {Start}", bar.Symbol, bar.StartUtc);
+                    { signals?.Bel.Drop();log.LogError("BEL persistence queue full. Missing {Symbol} at {Start}", bar.Symbol, bar.StartUtc); }
         }
         async Task Receive()
         {
@@ -119,6 +133,12 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                     var message=Encoding.UTF8.GetString(frame.Payload);
                     if (message.Contains("error", StringComparison.OrdinalIgnoreCase))
                     {
+                        if(research!=null && message.Contains("d6",StringComparison.Ordinal))
+                        {
+                            Volatile.Write(ref rejected,true);
+                            research.Disconnect("SUBSCRIPTION_REJECTED");
+                            continue;
+                        }
                         if(depthId!=null && message.Contains(depthId,StringComparison.Ordinal))
                         {
                             depth.Disconnected();
@@ -130,19 +150,34 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                     continue;
                 }
                 var now = DateTimeOffset.UtcNow;
+                if(frame.Payload.Length>1 && frame.Payload[1]==2)
+                {
+                    if(!Volatile.Read(ref rejected)) research?.Submit(frame.Payload,null,now);
+                    continue;
+                }
                 if(depth.Enabled && frame.Payload.Length>0 && frame.Payload[0]==SmartApiMarketDepthParser.Mode)
                 {
                     depth.TrySubmit(frame.Payload,now);
                     continue;
                 }
                 if (decoder.Decode(frame.Payload, now) is { } tick)
+                {
+                    if(tick.Symbol=="BEL") signals?.Bel.Tick(tick.TimestampUtc);
+                    if(tick.Symbol=="BEL" && !Volatile.Read(ref rejected)) research?.Submit(null,tick,now);
                     Queue(processors[tick.Symbol].Process(tick, now));
+                }
             }
         }
         async Task Timer()
         {
             using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
             var seconds = 0;
+            Task? refresh=null;
+            async Task Refresh()
+            {
+                try { await master.ResolveAsync(ct); }
+                catch(Exception) { log.LogWarning("BEL master refresh unavailable."); }
+            }
             while (await timer.WaitForNextTickAsync(ct))
             {
                 var now = DateTimeOffset.UtcNow;
@@ -151,6 +186,17 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 if (depth.Enabled && Environment.TickCount64-Interlocked.Read(ref lastFrame)>30000)
                     throw new TimeoutException("BEL socket heartbeat timeout.");
                 if (++seconds % 10 == 0) await socket.SendTextAsync("ping", ct);
+                if(research!=null && plan!=null && !Volatile.Read(ref rejected) && seconds%research.Throttle==0)
+                {
+                    var universe=research.Contracts;
+                    if(universe==null && seconds%60==0 && (refresh==null || refresh.IsCompleted))
+                        refresh=Refresh();
+                    var changes=plan.Changes(universe,research.SpotForPlan,
+                        symbols.Count+(depth.Enabled?1:0)+(cfg.LiveCollectorEnabled?1:0));
+                    research.Monitor(plan.Active);
+                    research.Planned=plan.Usage;
+                    foreach(var change in changes) await socket.SendTextAsync(change,ct);
+                }
             }
         }
         var tasks = new[] { Receive(), Timer() };
@@ -174,6 +220,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 {
                     try { await services.GetRequiredService<IMarketRealtimePublisher>().PublishCandleAsync(candle, ct); }
                     catch(Exception) when(!ct.IsCancellationRequested) { log.LogWarning("BEL candle notification failed."); }
+                    if(schedule!=null) {schedule.Submit(candle);continue;}
                     if (candle.Interval == CandleInterval.OneMinute)
                     {
                         var series = await services.GetRequiredService<BelEarlyWarningService>()

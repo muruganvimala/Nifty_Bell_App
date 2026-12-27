@@ -4,13 +4,19 @@ using NiftyPrediction.Application;
 
 namespace NiftyPrediction.Infrastructure;
 
-public sealed class BelUniverse(HttpClient http, IOptions<SmartApiOptions> options)
+public sealed class BelUniverse(HttpClient http, IOptions<SmartApiOptions> options,IBelDerivativeInstrumentResolver? resolver=null,DerivativeOptions? derivatives=null)
 {
     public async Task<ResolvedInstrument[]> ResolveAsync(CancellationToken ct)
     {
         await using var data = await http.GetStreamAsync(options.Value.InstrumentMasterUrl, ct);
         using var master = await JsonDocument.ParseAsync(data, cancellationToken: ct);
-        return Resolve(master.RootElement);
+        var cash=Resolve(master.RootElement);
+        if(derivatives?.Enabled==true && resolver!=null)
+        {
+            try { resolver.Load(master.RootElement,DateTimeOffset.UtcNow); }
+            catch(InvalidDataException) { resolver.Invalidate(); }
+        }
+        return cash;
     }
 
     public static ResolvedInstrument[] Resolve(JsonElement master)

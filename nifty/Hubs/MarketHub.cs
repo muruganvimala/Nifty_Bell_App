@@ -6,6 +6,19 @@ namespace NseMcpApi.Hubs;
 
 public sealed class MarketHub : Hub
 {
+    private static int connections;
+    public static int Connections=>Volatile.Read(ref connections);
+    public override Task OnConnectedAsync()
+    {
+        Interlocked.Increment(ref connections);
+        return base.OnConnectedAsync();
+    }
+    public override Task OnDisconnectedAsync(Exception? exception)
+    {
+        Interlocked.Decrement(ref connections);
+        return base.OnDisconnectedAsync(exception);
+    }
+
     public const string BelGroup = "market:BEL";
     public Task SubscribeBel() => Groups.AddToGroupAsync(Context.ConnectionId, BelGroup);
     public Task UnsubscribeBel() => Groups.RemoveFromGroupAsync(Context.ConnectionId, BelGroup);
