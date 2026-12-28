@@ -56,6 +56,8 @@ public sealed class HistoricalCandleBackfillService(
         var symbol = request.Symbol.Trim().ToUpperInvariant();
         if (symbol != "NIFTY") throw new ArgumentException("Only the NIFTY 50 index is currently supported.");
         ValidateInterval(request.Interval);
+        if(!NseCalendar.VerifiedRange(request.FromDate,request.ToDate))
+            throw new ArgumentException("Unverified NSE schedule.");
         var jobLock = JobLocks.GetOrAdd($"{symbol}:{request.Interval}", _ => new SemaphoreSlim(1, 1));
         await jobLock.WaitAsync(cancellationToken);
         try
@@ -123,8 +125,8 @@ public sealed class HistoricalCandleBackfillService(
 
     private static (DateTimeOffset From, DateTimeOffset To) ToProviderRange(DateOnly from, DateOnly to)
     {
-        var fromLocal = new DateTimeOffset(from.ToDateTime(new TimeOnly(9, 15)), IndiaTimeZone.GetUtcOffset(from.ToDateTime(new TimeOnly(9, 15))));
-        var toLocal = new DateTimeOffset(to.ToDateTime(new TimeOnly(15, 30)), IndiaTimeZone.GetUtcOffset(to.ToDateTime(new TimeOnly(15, 30))));
+        var fromLocal=TimeZoneInfo.ConvertTime(NseCalendar.Open(from),IndiaTimeZone);
+        var toLocal=TimeZoneInfo.ConvertTime(NseCalendar.Close(to,"NIFTY"),IndiaTimeZone);
         return (fromLocal, toLocal);
     }
 

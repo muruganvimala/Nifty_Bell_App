@@ -39,8 +39,8 @@ public sealed class BelPressureService(IMarketCandleRepository repository, NseCa
         var day = NseCalendar.Date(cutoff);
         var open = NseCalendar.Open(day);
         if (cutoff.Offset != TimeSpan.Zero || !calendar.IsTradingDay(day) || cutoff > clock.GetUtcNow() ||
-            cutoff < open.AddMinutes(110) || cutoff > open.AddMinutes(375))
-            throw new ArgumentException("Supply a completed trading session cutoff from 11:05 to 15:30 IST in UTC.");
+            cutoff < open.AddMinutes(110) || cutoff > NseCalendar.Close(day))
+            throw new ArgumentException("Supply a completed trading session cutoff from 110 minutes after open to continuous close in UTC.");
         int count = (int)(cutoff-open).TotalMinutes / 5;
         var latest = open.AddMinutes(5 * (count-1));
         var bars = await repository.GetAsync("BEL", CandleInterval.FiveMinutes, open, latest, ct);
@@ -63,7 +63,7 @@ public sealed class BelPressureService(IMarketCandleRepository repository, NseCa
     {
         if (!calendar.IsTradingDay(day) || day.Year < 2000 || day > NseCalendar.Date(clock.GetUtcNow())) return [];
         var open = NseCalendar.Open(day);
-        var end = open.AddMinutes(370);
+        var end = NseCalendar.Close(day).AddMinutes(-5);
         return await SessionThroughAsync(open,end,await IndexesAsync(open,end,ct),ct);
     }
 

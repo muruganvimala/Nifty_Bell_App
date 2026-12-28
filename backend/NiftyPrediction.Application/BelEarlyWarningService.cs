@@ -59,7 +59,7 @@ public sealed class BelEarlyWarningService(IMarketCandleRepository repository, B
         var day = NseCalendar.Date(cutoff);
         var open = NseCalendar.Open(day);
         if (!calendar.IsTradingDay(day)) return [];
-        var count = Math.Min(375,(int)(cutoff-open).TotalMinutes);
+        var count = Math.Min(NseCalendar.Minutes(day),(int)(cutoff-open).TotalMinutes);
         if (count < 22) return [];
         var rows = await repository.GetAsync("BEL", CandleInterval.OneMinute, open, open.AddMinutes(count-1),ct);
         var bars = new List<MarketCandle>();

@@ -56,7 +56,7 @@ public sealed class ObservationMonitor(ObservationProfile profile,ObservationSig
         var now=clock.GetUtcNow();
         var day=profile.Live?profile.Day:NseCalendar.Date(now);
         var open=NseCalendar.Open(day);
-        var close=open.AddMinutes(375);
+        var close=NseCalendar.FeedClose(day,profile.Futures || profile.Options);
         var regular=calendar.IsTradingDay(day);
         var session=regular && now>=open && now<close;
         bool sql=false;
@@ -158,7 +158,7 @@ public sealed class ObservationMonitor(ObservationProfile profile,ObservationSig
         await Task.Yield();
         while(!ct.IsCancellationRequested)
         {
-            if(File.Exists(profile.StopFile) || profile.Live && clock.GetUtcNow()>=NseCalendar.Open(profile.Day).AddMinutes(377))
+            if(File.Exists(profile.StopFile) || profile.Live && clock.GetUtcNow()>=NseCalendar.FeedClose(profile.Day,profile.Futures || profile.Options).AddMinutes(2))
             {lifetime.StopApplication();return;}
             try {await Refresh(ct);}
             catch(Exception) when(!ct.IsCancellationRequested)

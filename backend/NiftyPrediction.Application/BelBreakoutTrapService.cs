@@ -45,7 +45,7 @@ public sealed class BelBreakoutTrapService(TrapOptions options,MarketRegimeOptio
         last=t;
         var open=NseCalendar.Open(NseCalendar.Date(t));
         string? reason=now-t>TimeSpan.FromSeconds(regimes.FreshSeconds)?"STALE":
-            t<=open || t>open.AddMinutes(375)?"OUT_OF_SESSION":
+            t<=open || t>NseCalendar.Close(NseCalendar.Date(t))?"OUT_OF_SESSION":
             row.DataQuality!="VALID" || x?.Levels==null || x.PriorAtr<=0?row.MissingReason??"INVALID":null;
         List<TrapObservation> output=[];
         if(gap || reason!=null)
@@ -125,7 +125,7 @@ public sealed class BelBreakoutTrapService(TrapOptions options,MarketRegimeOptio
             confirmed=now;
         }
         else if(t-a.BreachUtc>=TimeSpan.FromMinutes(options.ExpiryMinutes) ||
-            t==NseCalendar.Open(NseCalendar.Date(t)).AddMinutes(375))
+            t==NseCalendar.Close(NseCalendar.Date(t)))
         {
             next="NO_BREAKOUT";reason="EXPIRED";invalid=now;
         }

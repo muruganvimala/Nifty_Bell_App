@@ -168,7 +168,7 @@ public sealed partial class BelDepthTests
         Assert.Equal(18.25m,cache.At(m.Options[0],T)!.ImpliedVolatility!.Value);
         var tape=new DerivativeTape(o,new());
         var i=m.Futures[0];
-        var friday=NseCalendar.Open(new(2026,12,18)).AddMinutes(375).AddSeconds(-1);
+        var friday=DateTimeOffset.Parse("2026-12-18T15:44:59+05:30");
         tape.Add(Q6(i,friday));tape.Restart(T);tape.Add(Q6(i,T,415,120000));
         var f=new BelFuturesFeatureCalculator(o).Snapshot(tape,i,T)!;
         Assert.Equal(20000,f.References["previousSession"].Change);

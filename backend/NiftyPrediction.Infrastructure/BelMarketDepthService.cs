@@ -198,7 +198,7 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
             var now=clock.GetUtcNow();
             var day=NseCalendar.Date(now);
             var open=NseCalendar.Open(day);
-            bool closed=!calendar.IsTradingDay(day) || now<open || now>=open.AddMinutes(375);
+            bool closed=!calendar.IsTradingDay(day) || now<open || now>=NseCalendar.Close(day);
             long dropped=Interlocked.Read(ref _lost);
             var snapshot=store.Latest("BEL");
             var age=(now-_lastExchange)?.TotalMilliseconds;

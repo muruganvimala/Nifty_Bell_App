@@ -39,7 +39,7 @@ public sealed class ObservationSignals
     public long FuturesPackets,OptionsPackets,OiPackets,IvPackets;
     public DateOnly? Session;
     public bool InWindow(DateTimeOffset now)=>Session==null ||
-        now>=NseCalendar.Open(Session.Value) && now<NseCalendar.Open(Session.Value).AddMinutes(375);
+        now>=NseCalendar.Open(Session.Value) && now<NseCalendar.Close(Session.Value,"NIFTY");
 }
 
 // Isolate SQL settlement, publication and model calls from both receive loops.
@@ -54,7 +54,7 @@ public sealed class BelObservationSchedule(NseCalendar calendar,TimeProvider clo
         var day=NseCalendar.Date(c.StartUtc);
         var open=NseCalendar.Open(day);
         if(c.Symbol!="BEL" || !c.IsFinal || !calendar.IsTradingDay(day) ||
-            c.StartUtc<open || c.EndTimeUtc>open.AddMinutes(375) || c.EndTimeUtc>now ||
+            c.StartUtc<open || c.EndTimeUtc>NseCalendar.Close(day) || c.EndTimeUtc>now ||
             now-c.EndTimeUtc>=TimeSpan.FromMinutes(1) || c.Volume is null or <0 || c.Low<=0 ||
             c.DataQuality is not (CandleDataQuality.Complete or CandleDataQuality.Observed) ||
             c.Interval==CandleInterval.FiveMinutes && c.DataQuality!=CandleDataQuality.Complete)

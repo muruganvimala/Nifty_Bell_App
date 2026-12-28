@@ -11,7 +11,7 @@ public sealed class BelMarketRegimeCalculator(MarketRegimeOptions o,NseCalendar 
         var day=NseCalendar.Date(cutoff);
         if(!calendar.IsTradingDay(day) || cutoff.Offset!=TimeSpan.Zero) return [];
         var open=NseCalendar.Open(day);
-        int count=Math.Clamp((int)(cutoff-open).TotalMinutes,0,375);
+        int count=Math.Clamp((int)(cutoff-open).TotalMinutes,0,NseCalendar.Minutes(day));
         var slots=source.Where(x=>x.Symbol=="BEL" && x.Interval==CandleInterval.OneMinute &&
             x.StartUtc>=open && x.EndTimeUtc<=cutoff).ToLookup(x=>x.StartUtc);
         List<MarketCandle> bars=[];

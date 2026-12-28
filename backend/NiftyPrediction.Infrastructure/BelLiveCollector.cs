@@ -28,7 +28,7 @@ public sealed class BelQuoteDecoder(IReadOnlyDictionary<string,string> symbols, 
         if (price <= 0 || ms <= 0 || ms > now.ToUnixTimeMilliseconds() || (symbol == "BEL" && total < 0)) return null;
         var time = DateTimeOffset.FromUnixTimeMilliseconds(ms);
         var open = NseCalendar.Open(NseCalendar.Date(now));
-        if (time < open || time >= open.AddMinutes(375)) return null;
+        if (time < open || time >= NseCalendar.Close(NseCalendar.Date(now),symbol)) return null;
         decimal? delta = null;
         if (_previous.TryGetValue(token, out var prev) && prev.Time >= open)
         {
@@ -63,9 +63,10 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 var now = DateTimeOffset.UtcNow;
                 var day = NseCalendar.Date(now);
                 var open = NseCalendar.Open(day);
-                if (signals?.InWindow(now)!=false && calendar.IsTradingDay(day) && now >= open.AddMinutes(-2) && now < open.AddMinutes(375))
+                var close=NseCalendar.FeedClose(day,derivatives?.Enabled==true);
+                if ((signals?.Session==null || signals.Session==day && now>=open) && calendar.IsTradingDay(day) && now >= open.AddMinutes(-2) && now < close)
                 {
-                    try { signals?.Bel.State("AUTHENTICATING",now);await StreamAsync(open.AddMinutes(375).AddSeconds(5), ct);pause=1; }
+                    try { signals?.Bel.State("AUTHENTICATING",now);await StreamAsync(close.AddSeconds(5), ct);pause=1; }
                     catch (Exception ex) when (!ct.IsCancellationRequested)
                     { pause=Math.Min(60,pause*2); log.LogWarning("BEL stream interrupted ({Type}). Check session gaps.", ex.GetType().Name); }
                     finally { signals?.Bel.State("DISCONNECTED",DateTimeOffset.UtcNow); if (depth.Enabled) depth.Disconnected(); derivatives?.Disconnect(); }

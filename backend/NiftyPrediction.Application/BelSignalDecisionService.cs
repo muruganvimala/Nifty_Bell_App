@@ -82,7 +82,7 @@ public sealed class BelSignalDecisionService(HttpClient http,TimeProvider time,M
         var day=NseCalendar.Date(t);
         var open=NseCalendar.Open(day);
         bool Stale()=>q.AsOfUtc is null && time.GetUtcNow()-t>TimeSpan.FromSeconds(regime.FreshSeconds);
-        if(t.Offset!=TimeSpan.Zero || t<=open || t>open.AddMinutes(375) || t.Ticks%TimeSpan.TicksPerMinute!=0 ||
+        if(t.Offset!=TimeSpan.Zero || t<=open || t>NseCalendar.Close(day) || t.Ticks%TimeSpan.TicksPerMinute!=0 ||
            t<new DateTimeOffset(2026,11,25,0,0,0,TimeSpan.Zero) || r.DecisionUtc>now || r.AvailableAtUtc<t ||
            r.AvailableAtUtc>r.DecisionUtc || r.CalculationUtc>r.DecisionUtc || Stale() ||
            (q.AsOfUtc is {} at ? at.Offset!=TimeSpan.Zero || at>now || r.DecisionUtc!=t || at<t ||

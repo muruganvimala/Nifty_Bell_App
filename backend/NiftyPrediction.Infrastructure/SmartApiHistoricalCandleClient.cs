@@ -188,8 +188,8 @@ public sealed class SmartApiHistoricalCandleClient(
             }
 
             var localTime = localTimestamp.TimeOfDay;
-            var sessionStart = new TimeSpan(9, 15, 0);
-            var sessionEnd = new TimeSpan(15, 30, 0);
+            var sessionStart = TimeZoneInfo.ConvertTime(NseCalendar.Open(localDate), IndiaTimeZone).TimeOfDay;
+            var sessionEnd = TimeZoneInfo.ConvertTime(NseCalendar.Close(localDate,symbol), IndiaTimeZone).TimeOfDay;
             if (!calendar.IsTradingDay(localDate) || localTime < sessionStart || localTime >= sessionEnd)
             {
                 outOfSession++;

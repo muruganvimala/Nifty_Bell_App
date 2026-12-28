@@ -17,6 +17,7 @@ public sealed class BelCollectionController : ControllerBase
         if (dates.FromDate > dates.ToDate || dates.ToDate >= NseCalendar.Date(DateTimeOffset.UtcNow)
             || dates.ToDate.DayNumber - dates.FromDate.DayNumber > 366 || dates.FromDate.Year < 2000)
             return BadRequest("Supply completed historical dates within one year.");
+        if (!NseCalendar.VerifiedRange(dates.FromDate,dates.ToDate)) return BadRequest("Unverified NSE schedule.");
         var results = new List<object>();
         var instruments = await master.ResolveAsync(ct);
         foreach (var instrument in instruments)
@@ -30,9 +31,14 @@ public sealed class BelCollectionController : ControllerBase
             {
                 foreach (var (first,last) in HistoricalCandleBackfillService.CreateChunks(dates.FromDate, dates.ToDate, interval))
                 {
+                    var sessions=Enumerable.Range(0,last.DayNumber-first.DayNumber+1)
+                        .Select(first.AddDays).Where(calendar.IsTradingDay).ToArray();
+                    if(sessions.Length==0) continue;
+                    if(sessions.Any(d=>NseCalendar.ContinuousEnd(d,instrument.Symbol)==null))
+                        return BadRequest("Unverified CAS eligibility.");
                     var india = TimeSpan.FromMinutes(330);
-                    var batch = await source.GetAsync(instrument, interval, NseCalendar.Open(first).ToOffset(india),
-                        NseCalendar.Open(last).AddMinutes(375).ToOffset(india), ct);
+                    var batch = await source.GetAsync(instrument, interval, NseCalendar.Open(sessions[0]).ToOffset(india),
+                        NseCalendar.Close(sessions[^1],instrument.Symbol).ToOffset(india), ct);
                     var result = await repository.UpsertAsync(batch, ct);
                     inserted += result.Inserted;
                     skipped += result.SkippedDuplicates;
@@ -41,7 +47,7 @@ public sealed class BelCollectionController : ControllerBase
                     {
                         if (!calendar.IsTradingDay(day)) continue;
                         var open = NseCalendar.Open(day);
-                        for (int m = 0; m < 375; m += (int)interval)
+                        for (int m = 0; m < NseCalendar.Minutes(day,instrument.Symbol); m += (int)interval)
                             if (!starts.Contains(open.AddMinutes(m))) missing++;
                     }
                 }

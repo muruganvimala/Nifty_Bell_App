@@ -129,7 +129,7 @@ public abstract class MovementTracker(MovementCalculator calculator)
             else state=id==null?"IDLE":"EXPIRED";
             if(state!="IDLE" && id==null){id=$"BEL-{s.Direction}-{t.UtcTicks}";start=now;}
         }
-        if(t==NseCalendar.Open(NseCalendar.Date(t)).AddMinutes(375) && state is "WARNING" or "WATCH")
+        if(t==NseCalendar.Close(NseCalendar.Date(t)) && state is "WARNING" or "WATCH")
             state="EXPIRED";
         var row=s with {EventId=id,EventState=state,Changed=state!=prior,WarningCreatedUtc=created,
             DetectedUtc=detected,ConfirmedUtc=confirmed};

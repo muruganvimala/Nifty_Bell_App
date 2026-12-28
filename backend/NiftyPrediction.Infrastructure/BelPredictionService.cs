@@ -14,7 +14,7 @@ public sealed class BelPredictionService(HttpClient http, IMarketCandleRepositor
         var day = NseCalendar.Date(cutoff);
         var open = NseCalendar.Open(day);
         if (!calendar.IsTradingDay(day) || cutoff.Offset != TimeSpan.Zero || cutoff > clock.GetUtcNow()
-            || cutoff < open.AddMinutes(5) || cutoff > open.AddMinutes(375))
+            || cutoff < open.AddMinutes(5) || cutoff > NseCalendar.Close(day))
             throw new ArgumentException("Supply a past UTC cutoff within a trading session.");
         var count = (int)(cutoff - open).TotalMinutes / 5;
         var latest = open.AddMinutes(5 * (count - 1));

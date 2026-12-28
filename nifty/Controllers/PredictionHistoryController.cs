@@ -51,7 +51,7 @@ public sealed class PredictionHistoryController(IServiceProvider services, TimeP
         var day = tradingDate ?? NseCalendar.Date(now);
         if (day > NseCalendar.Date(now) || day.Year < 1900) return BadRequest("Invalid trading date.");
         var open = NseCalendar.Open(day);
-        var bars = await repository.GetAsync("NIFTY", CandleInterval.FiveMinutes, open, open.AddMinutes(370), token);
+        var bars = await repository.GetAsync("NIFTY", CandleInterval.FiveMinutes, open, NseCalendar.Close(NseCalendar.Date(open),"NIFTY").AddMinutes(-5), token);
         return Ok(coverage.Check(day, bars, now));
     }
 }

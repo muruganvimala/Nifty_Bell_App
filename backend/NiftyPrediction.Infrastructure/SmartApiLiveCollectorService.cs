@@ -23,6 +23,7 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
     private readonly PredictionSchedule _schedule;
     private readonly Channel<MarketCandle> _pendingCandles;
     private readonly SmartApiOptions _options;
+    private readonly NseCalendar _calendar;
     private readonly TimeProvider _clock;
     private readonly ILogger<SmartApiLiveCollectorService> _logger;
     private readonly ObservationSignals? signals;
@@ -60,6 +61,7 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
         _persistence = persistence;
         _options = options.Value;
         _clock = clock;
+        _calendar = calendar;
         _logger = logger;
         _pendingCandles = Channel.CreateBounded<MarketCandle>(new BoundedChannelOptions(
             Math.Clamp(_options.LiveCandleChannelCapacity, 32, 50_000))
@@ -124,7 +126,10 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
         {
             try
             {
-                if(signals?.InWindow(_clock.GetUtcNow())==false)
+                var now=_clock.GetUtcNow();
+                var sessionDate=NseCalendar.Date(now);
+                if(!_calendar.IsTradingDay(sessionDate) || now<NseCalendar.Open(sessionDate)
+                    || now>=NseCalendar.Close(sessionDate,"NIFTY") || signals?.InWindow(now)==false)
                 {
                     await Task.Delay(TimeSpan.FromSeconds(5),_clock,cancellationToken);
                     continue;
@@ -141,9 +146,8 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
                 lock (_statusLock) _hasConnected = true;
                 delaySeconds = 1;
                 using var connectionCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                if(signals?.Session is {} sessionDate)
                 {
-                    var remaining=NseCalendar.Open(sessionDate).AddMinutes(375).AddSeconds(5)-_clock.GetUtcNow();
+                    var remaining=NseCalendar.Close(sessionDate,"NIFTY").AddSeconds(5)-_clock.GetUtcNow();
                     connectionCancellation.CancelAfter(remaining>TimeSpan.Zero?remaining:TimeSpan.Zero);
                 }
                 var lastPongTicks = _clock.GetUtcNow().UtcTicks;
@@ -163,6 +167,8 @@ public sealed class SmartApiLiveCollectorService : BackgroundService
                     throw new WebSocketException("SmartAPI WebSocket task ended unexpectedly.");
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { break; }
+            catch (OperationCanceledException) when (_clock.GetUtcNow()>=NseCalendar.Close(NseCalendar.Date(_clock.GetUtcNow()),"NIFTY"))
+            { signals?.Nifty.State("CLOSED",_clock.GetUtcNow()); }
             catch (Exception exception)
             {
                 signals?.Nifty.State("RECONNECTING",_clock.GetUtcNow());

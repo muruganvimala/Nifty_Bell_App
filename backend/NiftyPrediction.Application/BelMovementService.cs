@@ -21,13 +21,9 @@ public sealed class BelMovementService(IMarketCandleRepository repo,BelMarketReg
         var open=NseCalendar.Open(day);
         var rows=await repo.GetAsync("BEL",CandleInterval.OneMinute,open.AddDays(-14),open.AddMinutes(states.Length-1),ct);
         var bars=rows.Where(b=>b.StartUtc>=open).OrderBy(b=>b.StartUtc).ToArray();
-        var previous=day.AddDays(-1);
-        while(!calendar.IsTradingDay(previous) && previous>day.AddDays(-14)) previous=previous.AddDays(-1);
-        var prior=rows.Where(b=>b.StartUtc<open && ObservationReport.Eligible(b))
-            .GroupBy(b=>NseCalendar.Date(b.StartUtc)).Where(g=>calendar.IsTradingDay(g.Key) &&
-            g.Count()==375 && g.OrderBy(b=>b.StartUtc).Select((b,i)=>b.StartUtc==NseCalendar.Open(g.Key).AddMinutes(i)).All(v=>v))
-            .ToDictionary(g=>g.Key,g=>g.OrderBy(b=>b.StartUtc).ToArray());
-        var features=Calculate(states,bars,prior.GetValueOrDefault(previous),prior.Values.ToArray());
+        var prior=PriorSessions(rows,day,calendar);
+        var previous=calendar.Previous(day);
+        var features=Calculate(states,bars,previous is {} prev ? prior.GetValueOrDefault(prev) : null,prior.Values.ToArray());
         down??=new(fall);up??=new(rise);
         List<MovementRow> output=[];
         for(int i=current==null?0:states.Length-1;i<states.Length;i++)
@@ -80,6 +76,16 @@ public sealed class BelMovementService(IMarketCandleRepository repo,BelMarketReg
         return (a[(a.Length-1)/2]+a[a.Length/2])/2;
     }
 
+    public static Dictionary<DateOnly,MarketCandle[]> PriorSessions(IEnumerable<MarketCandle> rows,DateOnly day,NseCalendar calendar)
+    {
+        var open=NseCalendar.Open(day);
+        return rows.Where(b=>b.Symbol=="BEL" && b.Interval==CandleInterval.OneMinute && b.StartUtc.Offset==TimeSpan.Zero &&
+            b.StartUtc<open && NseCalendar.Contains(b.StartUtc,"BEL",1) && ObservationReport.Eligible(b))
+            .GroupBy(b=>NseCalendar.Date(b.StartUtc)).Where(g=>calendar.IsTradingDay(g.Key) &&
+            g.Count()==NseCalendar.Minutes(g.Key) && g.OrderBy(b=>b.StartUtc).Select((b,i)=>b.StartUtc==NseCalendar.Open(g.Key).AddMinutes(i)).All(v=>v))
+            .ToDictionary(g=>g.Key,g=>g.OrderBy(b=>b.StartUtc).ToArray());
+    }
+
     public static MovementInputs?[] Calculate(BelMarketRegimeResult[] states,MarketCandle[] bars,
         MarketCandle[]? previous,MarketCandle[][] references)
     {
@@ -120,7 +126,13 @@ public sealed class BelMovementService(IMarketCandleRepository repo,BelMarketReg
                 var opening=bars[..15];
                 int blockEnd=(i+1)/5*5;
                 var block=bars[(blockEnd-5)..blockEnd];
-                decimal? volume=references.Length>=2?references.Average(x=>x[i].Volume):null;
+                // Match exchange clock, even across different openings and different session lengths.
+                var sameClock=references.Select(history =>
+                {
+                    var slot=i+(int)(bars[0].StartUtc.TimeOfDay-history[0].StartUtc.TimeOfDay).TotalMinutes;
+                    return slot>=0 && slot<history.Length ? history[slot].Volume : null;
+                }).Where(v=>v.HasValue).ToArray();
+                decimal? volume=sameClock.Length>=2?sameClock.Average():null;
                 output[i]=new(f,p.Atr,s.Rsi,b.Close-b.Open,b.High-Math.Max(b.Open,b.Close),
                     Math.Min(b.Open,b.Close)-b.Low,b.High>b.Low?(b.Close-b.Low)/(b.High-b.Low):null,
                     streak,a,a*prev.Close/p.Atr,(b.Volume-prev.Volume)!.Value,

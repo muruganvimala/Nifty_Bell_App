@@ -15,7 +15,7 @@ public sealed class SessionCoverageMonitor(NseCalendar calendar)
         if (!calendar.IsTradingDay(day)) return new(day, "NonTradingDay", 0, []);
         var open = NseCalendar.Open(day);
         // Allow the live finalizer's arrival grace before reporting a missing bucket.
-        var expected = Math.Clamp((int)((now - OneMinuteAggregator.ArrivalGrace - open).TotalMinutes / 5), 0, 75);
+        var expected = Math.Clamp((int)((now - OneMinuteAggregator.ArrivalGrace - open).TotalMinutes / 5), 0, NseCalendar.Minutes(day,"NIFTY")/5);
         if (expected == 0) return new(day, "WaitingForClose", 0, []);
         var valid = candles.GroupBy(c => c.StartUtc)
             .Where(g => g.Count() == 1 && calendar.ValidBar(g.First(), now)).Select(g => g.Key).ToHashSet();

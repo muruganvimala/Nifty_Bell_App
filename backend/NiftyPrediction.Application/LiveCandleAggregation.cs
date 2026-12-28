@@ -62,9 +62,9 @@ public sealed class OneMinuteAggregator
             while (_eventOrder.Count > _dedupeCapacity) _eventIds.Remove(_eventOrder.Dequeue());
 
             var local = TimeZoneInfo.ConvertTime(tick.TimestampUtc, IndiaTimeZone);
-            var time = TimeOnly.FromDateTime(local.DateTime);
+            var day = DateOnly.FromDateTime(local.DateTime);
             if (local.Date != TimeZoneInfo.ConvertTime(nowUtc, IndiaTimeZone).Date ||
-                !_calendar.IsTradingDay(DateOnly.FromDateTime(local.DateTime)) || time < new TimeOnly(9, 15) || time >= new TimeOnly(15, 30))
+                !_calendar.IsTradingDay(day) || tick.TimestampUtc < NseCalendar.Open(day) || tick.TimestampUtc >= NseCalendar.Close(day,_symbol))
                 return new TickProcessingResult(false, false, false, true, null, finalized);
 
             var minute = new DateTime(local.Year, local.Month, local.Day, local.Hour, local.Minute, 0, DateTimeKind.Unspecified);

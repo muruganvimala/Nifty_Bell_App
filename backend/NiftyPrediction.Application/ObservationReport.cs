@@ -22,7 +22,7 @@ public static class ObservationReport
         foreach(int minutes in new[]{1,5})
         {
             if(minutes==1 && symbol is not ("BEL" or "NIFTY")) continue;
-            var expected=Enumerable.Range(0,Math.Clamp((int)(now-open).TotalMinutes,0,375)/minutes)
+            var expected=Enumerable.Range(0,Math.Clamp((int)(now-open).TotalMinutes,0,NseCalendar.Minutes(day,symbol))/minutes)
                 .Select(i=>open.AddMinutes(i*minutes)).ToArray();
             var map=rows.Where(c=>c.Symbol==symbol && (int)c.Interval==minutes).ToLookup(c=>c.StartUtc);
             var valid=expected.Where(t=>map[t].Count()==1 && Eligible(map[t].Single())).ToArray();
@@ -37,7 +37,7 @@ public static class ObservationReport
         BelPaperSignal[] signals,PredictionHistory[] predictions)
     {
         var open=NseCalendar.Open(day);
-        var close=open.AddMinutes(375);
+        var close=NseCalendar.Close(day);
         var results=new List<ResearchOutcome>();
         foreach(var (target,horizon,step) in new[]{("A",3,1),("B",5,1),("RULE_10M_0.3PCT",10,1),
             ("BEL_RISK",15,5),("BEL_DIRECTION",15,5)})

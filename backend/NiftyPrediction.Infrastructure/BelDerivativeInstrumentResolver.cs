@@ -34,7 +34,7 @@ public sealed class BelDerivativeInstrumentResolver(DerivativeOptions o,NseCalen
             {
                 if(!DateOnly.TryParseExact(F("expiry"),"ddMMMyyyy",ci,DateTimeStyles.None,out var day))
                     throw new InvalidDataException("Invalid BEL expiry.");
-                if(day<NseCalendar.Date(at) || !calendar.IsTradingDay(day) || at>=NseCalendar.Open(day).AddMinutes(375)) continue;
+                if(day<NseCalendar.Date(at) || !calendar.IsTradingDay(day) || at>=NseCalendar.FuturesClose(day)) continue;
                 expiry=day;
                 var prefix="BEL"+day.ToString("ddMMMyy",ci).ToUpperInvariant();
                 if(type=="FUTSTK" && symbol!=prefix+"FUT") throw new InvalidDataException("Unexpected futures identity.");

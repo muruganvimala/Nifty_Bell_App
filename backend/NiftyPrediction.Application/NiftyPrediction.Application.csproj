@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <EmbeddedResource Include="nse-sessions.json" LogicalName="nse-sessions.json" />
     <ProjectReference Include="..\NiftyPrediction.Domain\NiftyPrediction.Domain.csproj" />
   </ItemGroup>
 

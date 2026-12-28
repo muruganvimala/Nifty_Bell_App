@@ -17,7 +17,7 @@ public static class BelPaperRules
         var day=NseCalendar.Date(t);
         var open=NseCalendar.Open(day);
         if (w.Symbol!="BEL" || !calendar.IsTradingDay(day) || t.Offset!=TimeSpan.Zero ||
-            t<=open || t>open.AddMinutes(375) || t>now || w.TimestampUtc!=t.AddMinutes(-1) ||
+            t<=open || t>NseCalendar.Close(day) || t>now || w.TimestampUtc!=t.AddMinutes(-1) ||
             (t-open).Ticks%TimeSpan.TicksPerMinute!=0) return null;
 
         bool Valid(BelMinuteResult? result,string target) =>
@@ -45,7 +45,7 @@ public static class BelPaperRules
         string? reason=!valid || a==null || b==null ? "Incomplete context or model unavailable" :
             type!="SUDDEN_FALL_RISK" || !Agrees(a) || !Agrees(b) ? "No consensus" :
             now>=t.AddMinutes(1) ? "Late decision" :
-            t.AddMinutes(10)>open.AddMinutes(375) ? "Insufficient session remaining" : null;
+            t.AddMinutes(10)>NseCalendar.Close(day) ? "Insufficient session remaining" : null;
         return new BelPaperSignal { TimestampUtc=t, RecordedUtc=now, Inputs=inputs, SignalType=type,
             EntryUtc=reason==null?t:null, EntryPrice=reason==null?w.Price:null,
             Status=reason==null?"OPEN":"NO_TRADE", Reason=reason };
@@ -55,7 +55,7 @@ public static class BelPaperRules
     public static bool Evaluate(BelPaperSignal s,IEnumerable<MarketCandle> rows,DateTimeOffset now)
     {
         if(s.FinishedUtc!=null || now<=s.TimestampUtc) return false;
-        var close=NseCalendar.Open(NseCalendar.Date(s.TimestampUtc)).AddMinutes(375);
+        var close=NseCalendar.Close(NseCalendar.Date(s.TimestampUtc));
         var bars=rows.Where(c=>c.Symbol=="BEL" && c.Interval==CandleInterval.OneMinute &&
             c.StartUtc>=s.TimestampUtc && c.EndTimeUtc<=now && c.EndTimeUtc<=close).ToLookup(c=>c.StartUtc);
         var start=s.Inputs.Price;

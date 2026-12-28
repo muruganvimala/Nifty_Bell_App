@@ -67,7 +67,7 @@ public sealed class BelV2FeatureService(BelMovementService movements,RecoveryOpt
         var elapsed=t-open;
         bool historical=r.Source=="SQL_CLOSE_PROXY";
         BelFeatureRow Empty(string reason)=>new(t,r.AvailableAtUtc,decision,decision,r.Source,"UNAVAILABLE",reason,[],[],[],null,null,false,[]);
-        if(t.Offset!=TimeSpan.Zero || elapsed.Ticks%TimeSpan.TicksPerMinute!=0 || elapsed.TotalMinutes is <1 or >375 ||
+        if(t.Offset!=TimeSpan.Zero || elapsed.Ticks%TimeSpan.TicksPerMinute!=0 || elapsed.TotalMinutes <1 || t>NseCalendar.Close(day) ||
             decision<r.DecisionUtc || r.AvailableAtUtc>r.DecisionUtc || r.AvailableAtUtc<t ||
             (decision-t).TotalSeconds>freshness || (historical && decision!=t)) return Empty("CLOCK");
         if(r.DataQuality!="VALID" || r.Features is not {Levels: {} levels,Block: {} block} x)

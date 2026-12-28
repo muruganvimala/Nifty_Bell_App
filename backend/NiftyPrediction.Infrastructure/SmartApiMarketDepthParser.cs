@@ -44,7 +44,7 @@ public sealed class SmartApiMarketDepthParser(string token, NseCalendar calendar
         var time=DateTimeOffset.FromUnixTimeMilliseconds(ms);
         var day=NseCalendar.Date(received);
         var open=NseCalendar.Open(day);
-        if(!calendar.IsTradingDay(day) || received<open || received>=open.AddMinutes(375) || time<open)
+        if(!calendar.IsTradingDay(day) || received<open || received>=NseCalendar.Close(day) || time<open)
             return MarketDepthQuality.MARKET_CLOSED;
         if((received-time).TotalMilliseconds>options.StaleAfterMilliseconds) return MarketDepthQuality.STALE;
         if(_day!=day) { _sequence=null; _last=null; _day=day; }

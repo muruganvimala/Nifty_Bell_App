@@ -84,9 +84,8 @@ public sealed record ObservationProfile(string Mode,DateOnly Day,bool Depth,bool
             {"Pin",opts.Pin},{"TotpSecret",opts.TotpSecret}};
         bool configured=credentials.All(k=>!string.IsNullOrWhiteSpace(k.Value) && secrets["MarketData:AngelOne:"+k.Key]==k.Value);
         if(configured) _=TotpCodeGenerator.Generate(opts.TotpSecret,DateTimeOffset.UtcNow);
-        if(Live && (!(sp.GetRequiredService<IConfiguration>().GetSection("Nse:Holidays").Get<string[]>()??[])
-            .Any(x=>x.StartsWith(Day.Year+"-")) || !configured || !sp.GetRequiredService<NseCalendar>().IsTradingDay(Day) ||
-            DateTimeOffset.UtcNow>=NseCalendar.Open(Day).AddMinutes(375) ||
+        if(Live && (NseCalendar.Kind(Day) is "muhurat" or "budget" or "diwali25" || !configured || !sp.GetRequiredService<NseCalendar>().IsTradingDay(Day) ||
+            DateTimeOffset.UtcNow>=NseCalendar.Close(Day) ||
             opts.BaseUrl.TrimEnd('/')!="https://apiconnect.angelone.in" ||
             opts.WebSocketUrl!="wss://smartapisocket.angelone.in/smart-stream" ||
             opts.InstrumentMasterUrl is not ("https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json" or

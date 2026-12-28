@@ -72,9 +72,8 @@ public sealed class DerivativeTape(DerivativeOptions o,NseCalendar calendar)
     public void Restart(DateTimeOffset at)
     {
         var day=NseCalendar.Date(at);
-        var prev=day.AddDays(-1);
-        while(!calendar.IsTradingDay(prev)) prev=prev.AddDays(-1);
-        var close=NseCalendar.Open(prev).AddMinutes(375);
+        if(calendar.Previous(day) is not {} prev) { series.Clear(); return; }
+        var close=NseCalendar.FuturesClose(prev);
         foreach(var (key,s) in series.ToArray())
         {
             var last=s.Samples.LastOrDefault();
@@ -90,7 +89,7 @@ public sealed class DerivativeTape(DerivativeOptions o,NseCalendar calendar)
         var day=NseCalendar.Date(t);
         var open=NseCalendar.Open(day);
         if(t.Offset!=TimeSpan.Zero || t>q.ReceivedTimestampUtc || q.ReceivedTimestampUtc>q.AvailableAtUtc ||
-           q.LastTradeTimestampUtc>t || !calendar.IsTradingDay(day) || t<open || t>=open.AddMinutes(375) ||
+           q.LastTradeTimestampUtc>t || !calendar.IsTradingDay(day) || t<open || t>=NseCalendar.FuturesClose(day) ||
            q.Instrument.ExpiryDate<day || q.LastTradedPrice<=0 || q.OpenInterest<0 || q.TradedVolume<0 ||
            q.BidPrice>=q.AskPrice || q.BidQuantity<0 || q.AskQuantity<0) return "INVALID";
         if(!Quality(q,q.AvailableAtUtc).FreshQuote) return "STALE";
@@ -102,10 +101,9 @@ public sealed class DerivativeTape(DerivativeOptions o,NseCalendar calendar)
             if(t<last.ExchangeTimestampUtc || q.AvailableAtUtc<last.AvailableAtUtc) return "OUT_OF_ORDER";
             if(day!=NseCalendar.Date(last.ExchangeTimestampUtc))
             {
-                var prev=day.AddDays(-1);
-                while(!calendar.IsTradingDay(prev)) prev=prev.AddDays(-1);
-                var close=NseCalendar.Open(prev).AddMinutes(375);
-                s.Previous=last.AvailableAtUtc<=close && Quality(last,close).FreshOI?last:null;
+                var prev=calendar.Previous(day);
+                var close=prev.HasValue?NseCalendar.FuturesClose(prev.Value):DateTimeOffset.MinValue;
+                s.Previous=NseCalendar.Date(last.ExchangeTimestampUtc)==prev && last.AvailableAtUtc<=close && Quality(last,close).FreshOI?last:null;
                 a.Clear(); s.First=null;
             }
             else

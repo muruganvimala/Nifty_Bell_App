@@ -37,7 +37,7 @@ public sealed class BelPredictionController : ControllerBase
         if (tradingDate.Year < 2000 || tradingDate > NseCalendar.Date(DateTimeOffset.UtcNow))
             return BadRequest("Invalid trading date.");
         var open = NseCalendar.Open(tradingDate);
-        var end = open.AddMinutes(375);
+        var end = NseCalendar.Close(tradingDate);
         var rows = await db.Predictions.AsNoTracking().Where(p => p.Symbol == "BEL" &&
             p.InputCandleTimeUtc >= open && p.InputCandleTimeUtc < end &&
             (p.ModelVersion.StartsWith("BEL-DIRECTION-") || p.ModelVersion.StartsWith("BEL-RISK-")))

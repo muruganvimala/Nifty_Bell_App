@@ -15,8 +15,8 @@ public sealed class BelMinuteModel(HttpClient client, IMarketCandleRepository re
         var open=NseCalendar.Open(day);
         if (request.Symbol!="BEL" || request.Target is not ("A" or "B") ||
             cutoff.Offset!=TimeSpan.Zero || cutoff>clock.GetUtcNow() || !calendar.IsTradingDay(day) ||
-            cutoff<open.AddMinutes(110) || cutoff>open.AddMinutes(375))
-            throw new ArgumentException("Supply BEL, target A or B and a past UTC cutoff between 11:05 and 15:30 IST.");
+            cutoff<open.AddMinutes(110) || cutoff>NseCalendar.Close(day))
+            throw new ArgumentException("Supply BEL, target A or B and a past UTC cutoff between warm-up and continuous close.");
         var last=open.AddMinutes((int)(cutoff-open).TotalMinutes-1);
         var warning=(await warnings.SessionAsync(cutoff,ct)).LastOrDefault();
         if (warning==null || warning.TimestampUtc!=last || warning.FiveMinuteSellingPressure==null ||

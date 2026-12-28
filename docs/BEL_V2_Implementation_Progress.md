@@ -1,6 +1,6 @@
 # BEL Advanced Prediction V2 · Permanent progress tracker
 
-**2026-12-28 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Phases 7 through 14 OFFLINE_VERIFIED. Live validation pending through 14.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
+**2026-12-28 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Phases 7 through 14 OFFLINE_VERIFIED. Phase 15 OFFLINE_VERIFIED; live validation remains pending.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
 
 [Audit and diagrams](BEL_V2_Architecture_Audit.md) · [Roadmap and exit criteria](BEL_V2_Development_Roadmap.md) · [Provider capabilities](BEL_V2_Provider_Capabilities.md)
 
@@ -23,7 +23,7 @@
 | 12 | Advanced ML experiments | OFFLINE_VERIFIED | R01 | [Training and scoring](BEL_V2_Phase12_Training.md) | 466 Python + 163 subtests, 293 .NET | None | DATA_COLLECTION_REQUIRED | Freeze nominees, verify unseen sessions before qualification | 2026-12-28 |
 | 13 | Calibration and selective prediction | OFFLINE_VERIFIED | R01, WF01R | [CAL01, decision service and APIs](BEL_V2_Phase13_Qualification.md) | 473 Python + 163 subtests, 302 .NET | None | DATA_COLLECTION_REQUIRED | 30+ unseen sessions and event support, NO_TRADE | 2026-12-28 |
 | 14 | Angular market intelligence | OFFLINE_VERIFIED | 2, 11, 13 | [Dashboard, evidence, chart and screenshots](BEL_V2_Phase14_Dashboard.md) | Angular 37/37, production build and SQL Chrome replay | None | LIVE_VALIDATION_PENDING | Authorized feed, reconnect, quota and queues | 2026-12-28 |
-| 15 | Startup automation and live validation | PENDING | 2–14, explicit validation approval | — | — | Verify approved schema | Not started | Health checks, shutdown, recovery and paper-only supervision | 2026-12-26 |
+| 15 | Final integration and prospective research | OFFLINE_VERIFIED | 2–14 and explicit per-date approval | [Launcher, observer, evaluator, dashboard and guides](BEL_V2_Phase15_FinalIntegration.md) | .NET 303, Python 478 + 163 subtests, Angular 37, both builds, SQL, Chrome and hub reconnect | Six applied, unchanged | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED · 0/30 unseen days, entitlements, archive ACL, calendar, full-session verification and MODEL_QUALIFICATION_PENDING · NO_TRADE | 2026-12-28 |
 
 ## Baseline and evidence standards
 
@@ -75,4 +75,11 @@ Open after Phase 6A: [live gates and retention review](BEL_V2_Phase06A_LiveValid
 
 ## 2026-12-28 Phase 13 checkpoint
 
-[Calibration](BEL_V2_Phase13_Calibration.md) and [selection](BEL_V2_Phase13_Thresholds.md) yielded zero qualified decisions. [NO_TRADE](BEL_V2_Phase13_Qualification.md) remains mandatory. [Phase 14 dashboard](BEL_V2_Phase14_Dashboard.md) verified offline. Phase 15 pending.
+[Calibration](BEL_V2_Phase13_Calibration.md) and [selection](BEL_V2_Phase13_Thresholds.md) yielded zero qualified decisions. [NO_TRADE](BEL_V2_Phase13_Qualification.md) remains mandatory. [Phase 14 dashboard](BEL_V2_Phase14_Dashboard.md) verified offline. Phase 15 offline verification follows.
+
+## 2026-12-28 Phase 15 assessment
+
+[Phase 15 integration](BEL_V2_Phase15_FinalIntegration.md) passed offline.
+Live feeds and full-day unattended operation still require authorization and
+prospective evidence. No model qualified. See the [operator runbook](BEL_V2_LiveObservation_Runbook.md)
+and [prospective protocol](BEL_V2_ProspectiveValidation.md). NO_TRADE remains mandatory.

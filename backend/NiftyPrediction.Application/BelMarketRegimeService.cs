@@ -13,7 +13,7 @@ public sealed class BelMarketRegimeService(IMarketCandleRepository repo,TimeProv
         var day=NseCalendar.Date(at);
         var open=NseCalendar.Open(day);
         if(!calendar.IsTradingDay(day) || at<open.AddMinutes(1)) return [];
-        var end=at>open.AddMinutes(375)?open.AddMinutes(375):at;
+        var end=at>NseCalendar.Close(day)?NseCalendar.Close(day):at;
         var bars=await repo.GetAsync("BEL",CandleInterval.OneMinute,open,end.AddMinutes(-1),ct);
         List<MarketCandle> context=[];
         if(end>=open.AddMinutes(5))
