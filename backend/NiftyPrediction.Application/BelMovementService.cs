@@ -118,6 +118,8 @@ public sealed class BelMovementService(IMarketCandleRepository repo,BelMarketReg
                 var a=f.R1-(prev.Close/bars[i-2].Close-1);
                 var levels=bars[(i-10)..i];
                 var opening=bars[..15];
+                int blockEnd=(i+1)/5*5;
+                var block=bars[(blockEnd-5)..blockEnd];
                 decimal? volume=references.Length>=2?references.Average(x=>x[i].Volume):null;
                 output[i]=new(f,p.Atr,s.Rsi,b.Close-b.Open,b.High-Math.Max(b.Open,b.Close),
                     Math.Min(b.Open,b.Close)-b.Low,b.High>b.Low?(b.Close-b.Low)/(b.High-b.Low):null,
@@ -127,7 +129,13 @@ public sealed class BelMovementService(IMarketCandleRepository repo,BelMarketReg
                     levels.Count(x=>x.Low<=s.Support*1.0005m),levels.Count(x=>x.High>=s.Resistance*.9995m),
                     b.Close<opening.Min(x=>x.Low),b.Close>opening.Max(x=>x.High),
                     states[i-1].Features?.Compression<2 && f.Expansion>=1.5m,
-                    z,mad>0?(y-med)/(1.4826*mad):null,ew,pos,neg,r.Regime,r.Transitions,duration,r.Supporting,r.Advanced);
+                    z,mad>0?(y-med)/(1.4826*mad):null,ew,pos,neg,r.Regime,r.Transitions,duration,r.Supporting,r.Advanced)
+                {
+                    Levels=new(opening.Max(v=>v.High),opening.Min(v=>v.Low),s.Resistance,s.Support,
+                        prev.Close,b.Volume!.Value),
+                    Block=new(block[^1].EndTimeUtc,block[0].Open,block.Max(v=>v.High),block.Min(v=>v.Low),
+                        block[^1].Close,block.Sum(v=>v.Volume!.Value))
+                };
             }
             if(pos>=5 || neg>=5) pos=neg=0;
         }

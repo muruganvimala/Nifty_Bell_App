@@ -1,6 +1,6 @@
 # BEL Advanced Prediction V2 · Permanent progress tracker
 
-**2026-12-28 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Phases 7, 8 and 9 OFFLINE_VERIFIED. Live validation pending through 9.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
+**2026-12-28 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Phases 7 through 11 OFFLINE_VERIFIED. Live validation pending through 11.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
 
 [Audit and diagrams](BEL_V2_Architecture_Audit.md) · [Roadmap and exit criteria](BEL_V2_Development_Roadmap.md) · [Provider capabilities](BEL_V2_Provider_Capabilities.md)
 
@@ -18,8 +18,8 @@
 | 7 | Market regime classification | OFFLINE_VERIFIED | 3-6A optional advanced evidence | [Implementation and files](BEL_V2_Phase07_MarketRegime.md) | .NET 273, Python 439 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for independent sessions and advanced groups | 2026-12-28 |
 | 8 | Sudden fall and rise V2 | OFFLINE_VERIFIED | 4, 5, 7 and optional 6 | [Implementation](BEL_V2_Phase08_SuddenMovement.md) | .NET 278, Python 444 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for real advanced evidence and independent validation | 2026-12-28 |
 | 9 | Recovery and base formation | OFFLINE_VERIFIED | 7, 8 | [Implementation](BEL_V2_Phase09_Recovery.md) | .NET 283, Python 448 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for advanced evidence and prospective lead | 2026-12-28 |
-| 10 | Fake breakout and trap detection | PENDING | 3, 4, 5, 7 | — | Prior candle tests only | No V2 evidence store | Unverified | Evaluate confirmed traps without backdating | 2026-12-26 |
-| 11 | Feature engineering and storage | PENDING | 3–10, retention approval | — | V1 parity only | Storage design open | Unverified | Version schemas, causal joins and immutable partitions | 2026-12-26 |
+| 10 | Breakouts and traps | OFFLINE_VERIFIED | 3, 4, 5, 7, 8, 9 | [Implementation](BEL_V2_Phase10_BreakoutTraps.md) | .NET 290, Python 452 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for advanced evidence and prospective timing | 2026-12-28 |
+| 11 | Feature engineering and storage | OFFLINE_VERIFIED | 3-10 | [Service, builder and R01](BEL_V2_Phase11_Features.md) | 293 .NET, 457 Python + 163 subtests | None | LIVE_VALIDATION_PENDING | Recover gaps, collect advanced observations, validate clocks | 2026-12-28 |
 | 12 | Advanced ML model experiments | PENDING | 8–11, new sessions | — | Prior WF01 research only | No changes planned yet | Unverified | Frozen comparisons, ablations and unseen evaluation | 2026-12-26 |
 | 13 | Probability calibration and signal selection | PENDING | 12 | — | Prior WF01 rejected | Decision audit design open | NO_TRADE | Calibrate on past folds, require reliable unseen results | 2026-12-26 |
 | 14 | Angular dashboard, API and SignalR | PENDING | 2, 11, 13 | — | Prior V1 tests only | Depends on read schema | Unverified | Add separate V2 read contracts and replay-safe UI | 2026-12-26 |
@@ -60,3 +60,11 @@ Open after Phase 6A: [live gates and retention review](BEL_V2_Phase06A_LiveValid
 ## 2026-12-28 Phase 9 checkpoint
 
 [Evaluation](BEL_V2_Phase09_HistoricalEvaluation.md) found 5 ten-minute hits from 158 alerts, including 4 strictly early. Keep NO_TRADE. [Live validation](BEL_V2_Phase09_LiveValidation.md) remains pending. Phase 10 has not started.
+
+## 2026-12-28 Phase 10 checkpoint
+
+[Evaluation](BEL_V2_Phase10_HistoricalEvaluation.md) found 93 strictly early hits among 540 ten-minute percentage risks. Preserve NO_TRADE. [Prospective validation](BEL_V2_Phase10_LiveValidation.md) is pending. Phase 11 followed offline.
+
+## 2026-12-28 Phase 11 checkpoint
+
+[R01](BEL_V2_Phase11_Coverage.md) has 38,050 decisions and 107 fields. [Readiness](BEL_V2_Phase11_Readiness.md) requires prospective evidence. Phase 12 has not started.

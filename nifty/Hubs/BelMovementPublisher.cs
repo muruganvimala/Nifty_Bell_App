@@ -7,7 +7,8 @@ namespace NseMcpApi.Hubs;
 
 public sealed class BelMovementPublisher(MovementOptions options,MarketRegimeOptions regime,
     TimeProvider clock,IHubContext<MarketHub> hub,BelMarketDataArchiveService archive,
-    BelSuddenFallCalculator fall,BelSuddenRiseCalculator rise,BelRecoveryPublisher? recovery=null)
+    BelSuddenFallCalculator fall,BelSuddenRiseCalculator rise,BelRecoveryPublisher? recovery=null,
+    BelTrapPublisher? traps=null,BelFeaturePublisher? features=null)
 {
     private readonly List<MovementRow> history=[];
     private readonly BelSuddenFallV2Service down=new(fall);
@@ -62,6 +63,8 @@ public sealed class BelMovementPublisher(MovementOptions options,MarketRegimeOpt
                 if(history.Count>375) history.RemoveAt(0);
             }
             if(recovery!=null) await recovery.Process(row,segment,ct);
+            if(traps!=null) await traps.Process(row,segment,ct);
+            features?.Process(row,segment,recovery,traps);
             if(options.Archive && archive.Enabled)
                 foreach(var p in Packets(row,segment)) if(!archive.TryAppend(p)) Interlocked.Increment(ref drops);
             await Publish(row,ct);

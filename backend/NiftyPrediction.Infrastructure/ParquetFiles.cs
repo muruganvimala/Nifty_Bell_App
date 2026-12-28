@@ -10,11 +10,15 @@ namespace NiftyPrediction.Infrastructure;
 
 public sealed class ParquetFiles(ArchiveOptions options) : IParquetArchiveWriter,IParquetArchiveReader
 {
-    public static string VersionFor(string dataset)=>dataset is "recovery_features" or "recovery_events"?RecoveryRow.Version:
+    public static string VersionFor(string dataset)=>dataset=="bel_v2_features"?BelFeatureRow.Version:
+        dataset is "breakout_trap_features" or "breakout_trap_events"?TrapRow.Version:
+        dataset is "recovery_features" or "recovery_events"?RecoveryRow.Version:
         dataset.StartsWith("sudden_movement_")?MovementRow.Version:Types[dataset]==typeof(RegimeRow)?BelMarketRegimeResult.Version:
         Types[dataset]==typeof(DerivativeRow)?DerivativeQuote.Version:ArchiveMapping.Version;
     public static readonly Dictionary<string,Type> Types=new()
     {
+        {"bel_v2_features",typeof(RegimeRow)},
+        {"breakout_trap_features",typeof(RegimeRow)},{"breakout_trap_events",typeof(RegimeRow)},
         {"recovery_features",typeof(RegimeRow)},{"recovery_events",typeof(RegimeRow)},
         {"sudden_movement_features",typeof(RegimeRow)},{"sudden_movement_events",typeof(RegimeRow)},
         {"sudden_movement_diagnostics",typeof(RegimeRow)},

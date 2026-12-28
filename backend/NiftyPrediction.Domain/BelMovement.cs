@@ -7,7 +7,14 @@ public sealed record MovementInputs(RegimeFeatures Indicators,decimal PriorAtr,d
     bool OpeningBreakdown,bool OpeningBreakout,bool CompressedBeforeExpansion,
     double? Z,double? RobustZ,double? EwZ,double PositiveCusum,double NegativeCusum,
     RegimeState Regime,RegimeTransition[] Transitions,int TrendMinutes,string[] Evidence,
-    RegimeExtras? Advanced);
+    RegimeExtras? Advanced)
+{
+    // Internal handoff only. Do not change the Phase 8 payload or archive schema.
+    [System.Text.Json.Serialization.JsonIgnore]
+    public BreachLevels? Levels {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore]
+    public CompletedBlock? Block {get;init;}
+}
 
 public sealed record MovementSignal(string Direction,string Stage,int Score,int PriceScore,int ContextScore,
     int RegimeScore,string[] Triggered,string[] Conflicts,string EventState,string? EventId,

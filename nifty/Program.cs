@@ -117,6 +117,15 @@ if(derivatives.Enabled)
     builder.Services.AddHostedService(s=>s.GetRequiredService<BelDerivativesService>());
     if(derivatives.EnableSignalR) builder.Services.AddHostedService<BelDerivativesPublisher>();
 }
+var features=builder.Configuration.GetSection("BelV2:Features").Get<FeatureOptions>()??new();
+builder.Services.AddSingleton(features);
+builder.Services.AddScoped<BelV2FeatureService>();
+builder.Services.AddSingleton<BelFeaturePublisher>();
+builder.Services.AddScoped<BelGapRecovery>();
+var traps=builder.Configuration.GetSection("BelV2:Traps").Get<TrapOptions>()??new();
+traps.Validate();
+builder.Services.AddSingleton(traps);
+builder.Services.AddSingleton<BelTrapPublisher>();
 var recovery=builder.Configuration.GetSection("BelV2:Recovery").Get<RecoveryOptions>()??new();
 recovery.Validate();
 builder.Services.AddSingleton(recovery);
@@ -210,6 +219,24 @@ if (!string.IsNullOrWhiteSpace(marketConnection))
 }
 
 var app = builder.Build();
+if(builder.Configuration["BelGap:Day"] is {} gapDay)
+{
+    if(profile.Live || !DateOnly.TryParseExact(gapDay,"yyyy-MM-dd",out var day))
+        throw new ArgumentException("Use Historical mode and ISO trading date");
+    using var scope=app.Services.CreateScope();
+    var tool=scope.ServiceProvider.GetRequiredService<BelGapRecovery>();
+    try
+    {
+        var result=await tool.Run(day,args.Contains("--BelGap:Apply=true"),CancellationToken.None);
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(result));
+    }
+    catch(Exception ex)
+    {
+        Console.Error.WriteLine("BEL gap operation stopped. "+ex.GetType().Name);
+        Environment.ExitCode=2;
+    }
+    return;
+}
 if(builder.Configuration.GetValue<bool>("Observation:BindingOnly"))
 {
     var smart=app.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<SmartApiOptions>>().Value;

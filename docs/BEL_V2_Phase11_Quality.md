@@ -1,0 +1,9 @@
+# Phase 11 · Feature quality
+
+R01 has 78 observed fields. All 28 D/E additions plus vsDefence are absent. No measured column was constant or ≥99% dominated by one value among observations. Previous high/low each lack 70.14%, clockVolume 65.34%, drawdown and rebound 59.07%, recovery/base states 7.62%, robustZ 0.068%. Only 4,560 rows have all 78 observed fields simultaneously. Complete-case filtering would strongly bias episode selection.
+
+67 numeric pairs have absolute Pearson correlation ≥0.90, including 60 ≥0.95 on at least 30 common observations. Open vs close is about 0.9999. Price levels and EMAs share the same price scale. A correlated column is not necessarily economically redundant. Review pairs.csv and quality.csv. Block return and trailing five-minute return use different boundaries. Candle volume, relative volume and clock volume have different denominators.
+
+For each expanding fold, fit selection only through observed sessions 60, 80 or 100. Evaluate on the next 20, 20 or 22 sessions respectively. Remove absent, constant and near-constant fields then later numeric columns with absolute correlation ≥0.95 to a retained column. folds.json records reasons and exact orders. No imputation, fitted encoder or scaler. Full profiles remain available through schema.json.
+
+trend.csv, volatility.csv and structure.csv summarize counts, means, standard deviations and medians. SIDEWAYS covers 18,107 rows, strong down/up 5,768/5,216 with mean trailing r5 −0.0412%/+0.0413%. Trend was unknown on 136 rows. These are contemporaneous descriptions. drift.csv compares validation-session means to training means in training standard deviations. Maximum absolute shifts were 5.285 for close, 1.823 for ATR, 0.148 for r1 and 0.206 for relative volume. Evaluate stationary inputs separately before relying on absolute prices.
