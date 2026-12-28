@@ -18,3 +18,11 @@ D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Release\net8.0
 D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Release\net8.0\NiftyPrediction.Infrastructure.pdb
 D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Release\net8.0\NiftyPrediction.Infrastructure.genruntimeconfig.cache
 D:\Project\nifty\nifty\backend\NiftyPrediction.Infrastructure\obj\Release\net8.0\ref\NiftyPrediction.Infrastructure.dll
+C:\Users\acer\AppData\Local\Temp\bel15tests\Release\net8.0\NiftyPrediction.Infrastructure.deps.json
+C:\Users\acer\AppData\Local\Temp\bel15tests\Release\net8.0\NiftyPrediction.Infrastructure.runtimeconfig.json
+C:\Users\acer\AppData\Local\Temp\bel15tests\Release\net8.0\NiftyPrediction.Infrastructure.dll
+C:\Users\acer\AppData\Local\Temp\bel15tests\Release\net8.0\NiftyPrediction.Infrastructure.pdb
+C:\Users\acer\AppData\Local\NiftySystem\api\NiftyPrediction.Infrastructure.deps.json
+C:\Users\acer\AppData\Local\NiftySystem\api\NiftyPrediction.Infrastructure.runtimeconfig.json
+C:\Users\acer\AppData\Local\NiftySystem\api\NiftyPrediction.Infrastructure.dll
+C:\Users\acer\AppData\Local\NiftySystem\api\NiftyPrediction.Infrastructure.pdb

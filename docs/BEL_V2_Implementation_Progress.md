@@ -1,6 +1,6 @@
 # BEL Advanced Prediction V2 · Permanent progress tracker
 
-**2026-12-28 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Phases 7 through 11 OFFLINE_VERIFIED. Live validation pending through 11.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
+**2026-12-28 IST. Phases 1, 2A and 2B completed. Phases 3–5 and 5A OFFLINE_VERIFIED. Phases 6 and 6A OFFLINE_VERIFIED. Phases 7 through 14 OFFLINE_VERIFIED. Live validation pending through 14.** Journal migration applied. No production journal fixtures, model decision changes, live validation or broker orders.
 
 [Audit and diagrams](BEL_V2_Architecture_Audit.md) · [Roadmap and exit criteria](BEL_V2_Development_Roadmap.md) · [Provider capabilities](BEL_V2_Provider_Capabilities.md)
 
@@ -20,9 +20,9 @@
 | 9 | Recovery and base formation | OFFLINE_VERIFIED | 7, 8 | [Implementation](BEL_V2_Phase09_Recovery.md) | .NET 283, Python 448 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for advanced evidence and prospective lead | 2026-12-28 |
 | 10 | Breakouts and traps | OFFLINE_VERIFIED | 3, 4, 5, 7, 8, 9 | [Implementation](BEL_V2_Phase10_BreakoutTraps.md) | .NET 290, Python 452 + 163 subtests | None required | LIVE_VALIDATION_PENDING | DATA_COLLECTION_REQUIRED for advanced evidence and prospective timing | 2026-12-28 |
 | 11 | Feature engineering and storage | OFFLINE_VERIFIED | 3-10 | [Service, builder and R01](BEL_V2_Phase11_Features.md) | 293 .NET, 457 Python + 163 subtests | None | LIVE_VALIDATION_PENDING | Recover gaps, collect advanced observations, validate clocks | 2026-12-28 |
-| 12 | Advanced ML model experiments | PENDING | 8–11, new sessions | — | Prior WF01 research only | No changes planned yet | Unverified | Frozen comparisons, ablations and unseen evaluation | 2026-12-26 |
-| 13 | Probability calibration and signal selection | PENDING | 12 | — | Prior WF01 rejected | Decision audit design open | NO_TRADE | Calibrate on past folds, require reliable unseen results | 2026-12-26 |
-| 14 | Angular dashboard, API and SignalR | PENDING | 2, 11, 13 | — | Prior V1 tests only | Depends on read schema | Unverified | Add separate V2 read contracts and replay-safe UI | 2026-12-26 |
+| 12 | Advanced ML experiments | OFFLINE_VERIFIED | R01 | [Training and scoring](BEL_V2_Phase12_Training.md) | 466 Python + 163 subtests, 293 .NET | None | DATA_COLLECTION_REQUIRED | Freeze nominees, verify unseen sessions before qualification | 2026-12-28 |
+| 13 | Calibration and selective prediction | OFFLINE_VERIFIED | R01, WF01R | [CAL01, decision service and APIs](BEL_V2_Phase13_Qualification.md) | 473 Python + 163 subtests, 302 .NET | None | DATA_COLLECTION_REQUIRED | 30+ unseen sessions and event support, NO_TRADE | 2026-12-28 |
+| 14 | Angular market intelligence | OFFLINE_VERIFIED | 2, 11, 13 | [Dashboard, evidence, chart and screenshots](BEL_V2_Phase14_Dashboard.md) | Angular 37/37, production build and SQL Chrome replay | None | LIVE_VALIDATION_PENDING | Authorized feed, reconnect, quota and queues | 2026-12-28 |
 | 15 | Startup automation and live validation | PENDING | 2–14, explicit validation approval | — | — | Verify approved schema | Not started | Health checks, shutdown, recovery and paper-only supervision | 2026-12-26 |
 
 ## Baseline and evidence standards
@@ -67,4 +67,12 @@ Open after Phase 6A: [live gates and retention review](BEL_V2_Phase06A_LiveValid
 
 ## 2026-12-28 Phase 11 checkpoint
 
-[R01](BEL_V2_Phase11_Coverage.md) has 38,050 decisions and 107 fields. [Readiness](BEL_V2_Phase11_Readiness.md) requires prospective evidence. Phase 12 has not started.
+[R01](BEL_V2_Phase11_Coverage.md) has 38,050 decisions and 107 fields. [Readiness](BEL_V2_Phase11_Readiness.md) requires prospective evidence. Phase 12 followed offline.
+
+## 2026-12-28 Phase 12 checkpoint
+
+[Experiments](BEL_V2_Phase12_ModelComparison.md) compared 69 targets. [Recommendation](BEL_V2_Phase12_Recommendation.md) remains NO_TRADE. Phase 13 subsequently evaluated frozen predictions.
+
+## 2026-12-28 Phase 13 checkpoint
+
+[Calibration](BEL_V2_Phase13_Calibration.md) and [selection](BEL_V2_Phase13_Thresholds.md) yielded zero qualified decisions. [NO_TRADE](BEL_V2_Phase13_Qualification.md) remains mandatory. [Phase 14 dashboard](BEL_V2_Phase14_Dashboard.md) verified offline. Phase 15 pending.

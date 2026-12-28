@@ -10,7 +10,7 @@ namespace NseMcpApi;
 public sealed class ObservationMonitor(ObservationProfile profile,ObservationSignals signals,NseCalendar calendar,
     IServiceScopeFactory scopes,TimeProvider clock,IHostApplicationLifetime lifetime,BelMarketDepthService depth,
     BelDerivativesService derivatives,BelMarketDataArchiveService archive,ArchiveOptions archiveOptions,
-    ILogger<ObservationMonitor> logger):BackgroundService
+    ILogger<ObservationMonitor> logger,Hubs.BelDecisionWorker? decisions=null,Hubs.BelFeaturePublisher? features=null):BackgroundService
 {
     private volatile object status=new {State="STARTING"};
     public object Status=>status;
@@ -29,11 +29,15 @@ public sealed class ObservationMonitor(ObservationProfile profile,ObservationSig
         {
             try
             {
-                using var response=await http.GetAsync($"http://127.0.0.1:{port}/health",ct);
+                var path=port==8193?"model-status":"health";
+                using var response=await http.GetAsync($"http://127.0.0.1:{port}/{path}",ct);
                 if(response.IsSuccessStatusCode)
                 {
                     using var doc=JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
                     var root=doc.RootElement;
+                    if(port==8193) return root.GetProperty("release").GetString()==BelSignalDecisionService.Release &&
+                        root.GetProperty("researchOnly").GetBoolean() && !root.GetProperty("activation").GetBoolean() &&
+                        root.GetProperty("decision").GetString()=="NO_TRADE" && root.GetProperty("plans").GetArrayLength()==71;
                     if(root.GetProperty("status").GetString()=="ok" &&
                        (port==8000?root.GetProperty("modelHash").GetString()?.Length==64:
                         root.GetProperty("service").GetString()==(port==8188?"BEL5":"BEL1"))) return true;
@@ -59,7 +63,7 @@ public sealed class ObservationMonitor(ObservationProfile profile,ObservationSig
         MarketCandle[] bars=[];
         PredictionHistory[] models=[];
         BelPaperSignal[] paper=[];
-        var probes=finish?null:Task.WhenAll(new[]{8000,8188,8190}.Select(p=>Probe(p,ct)));
+        var probes=finish?null:Task.WhenAll(new[]{8000,8188,8190,8193}.Select(p=>Probe(p,ct)));
         try
         {
             using var scope=scopes.CreateScope();
@@ -97,7 +101,7 @@ public sealed class ObservationMonitor(ObservationProfile profile,ObservationSig
         var n=signals.Nifty.Read(now);
         var b=signals.Bel.Read(now);
         var python=probes==null?null:await probes;
-        if(python!=null) lastPython=new {Nifty=python[0],Bel5=python[1],Bel1=python[2]};
+        if(python!=null) lastPython=new {Nifty=python[0],Bel5=python[1],Bel1=python[2],Cal01=python[3]};
         var stats=derivatives.Stats;
         bool future=v?.Futures.Current?.Quality.FreshOI==true;
         bool options=v?.Options.FirstOrDefault()?.Chain is {} chain && chain.FreshLegs>0 && chain.FreshLegs==chain.Contracts.Length;
@@ -106,7 +110,8 @@ public sealed class ObservationMonitor(ObservationProfile profile,ObservationSig
             coverage.All(c=>c.MissingStartsUtc.All(t=>t.AddMinutes(c.Minutes).AddSeconds(15)>now));
         bool ok=sql && python?.All(x=>x)!=false && (!archive.Enabled || storage!=null &&
             health.WriterStatus!="DEGRADED" && storage.AvailableBytes>archiveOptions.MinimumFreeDiskGB*1073741824L) &&
-            n.Drops+b.Drops+book.Dropped+stats.Dropped+stats.ArchiveDrops+signals.PredictionFailures+failures==0;
+            n.Drops+b.Drops+book.Dropped+stats.Dropped+stats.ArchiveDrops+signals.PredictionFailures+failures+
+            (decisions?.Drops??0)+(features?.Drops??0)==0;
         using var process=Process.GetCurrentProcess();
         var time=process.TotalProcessorTime;
         double? utilization=previous==default || now<=previous?null:
@@ -123,7 +128,7 @@ public sealed class ObservationMonitor(ObservationProfile profile,ObservationSig
                 FutureFresh=future,OptionsFresh=options,FutureUtc=v?.Futures.Current?.Quote.ExchangeTimestampUtc,
                 Chain=v?.Options.Select(x=>new {x.Chain.Expiry,x.Chain.FreshLegs,x.Chain.ExpectedLegs,x.Chain.Coverage}),
                 signals.FuturesPackets,signals.OptionsPackets,signals.OiPackets,signals.IvPackets},
-            Archive=health,Storage=storage,
+            Archive=health,Storage=storage,Research=decisions?.Stats,FeatureDrops=features?.Drops,
             FreeDiskBytes=new DriveInfo(Path.GetPathRoot(Path.GetFullPath(profile.Reports))!).AvailableFreeSpace,CpuPercent=utilization,MemoryBytes=process.WorkingSet64,PeakBytes=process.PeakWorkingSet64,
             Coverage=coverage,signals.PredictionFailures,signals.Skipped,signals.Completed,MonitorFailures=failures,
             ResearchOnly=true

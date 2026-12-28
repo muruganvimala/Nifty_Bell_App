@@ -10,3 +10,9 @@ D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Release\net8.0\NiftyPr
 D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Release\net8.0\refint\NiftyPrediction.Domain.dll
 D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Release\net8.0\NiftyPrediction.Domain.pdb
 D:\Project\nifty\nifty\backend\NiftyPrediction.Domain\obj\Release\net8.0\ref\NiftyPrediction.Domain.dll
+C:\Users\acer\AppData\Local\Temp\bel15tests\Release\net8.0\NiftyPrediction.Domain.deps.json
+C:\Users\acer\AppData\Local\Temp\bel15tests\Release\net8.0\NiftyPrediction.Domain.dll
+C:\Users\acer\AppData\Local\Temp\bel15tests\Release\net8.0\NiftyPrediction.Domain.pdb
+C:\Users\acer\AppData\Local\NiftySystem\api\NiftyPrediction.Domain.deps.json
+C:\Users\acer\AppData\Local\NiftySystem\api\NiftyPrediction.Domain.dll
+C:\Users\acer\AppData\Local\NiftySystem\api\NiftyPrediction.Domain.pdb

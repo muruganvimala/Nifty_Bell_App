@@ -121,6 +121,13 @@ var features=builder.Configuration.GetSection("BelV2:Features").Get<FeatureOptio
 builder.Services.AddSingleton(features);
 builder.Services.AddScoped<BelV2FeatureService>();
 builder.Services.AddSingleton<BelFeaturePublisher>();
+builder.Services.AddHttpClient<BelSignalDecisionService>(client=>
+{
+    client.BaseAddress=new Uri("http://127.0.0.1:8193/");
+    client.Timeout=TimeSpan.FromSeconds(5);
+}).ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false,UseProxy=false});
+builder.Services.AddSingleton<BelDecisionWorker>();
+builder.Services.AddHostedService(sp=>sp.GetRequiredService<BelDecisionWorker>());
 builder.Services.AddScoped<BelGapRecovery>();
 var traps=builder.Configuration.GetSection("BelV2:Traps").Get<TrapOptions>()??new();
 traps.Validate();
@@ -244,7 +251,11 @@ if(builder.Configuration.GetValue<bool>("Observation:BindingOnly"))
        profile.Depth!=flowOptions.Enabled || profile.Depth!=liquidity.Enabled ||
        profile.Archive!=archive.Enabled || derivatives.Enabled!=(profile.Futures||profile.Options) ||
        derivatives.EnableGreeks) throw new InvalidOperationException("Observation binding mismatch");
-    Console.WriteLine($"Binding only. Depth={profile.Depth}, NFO={derivatives.Enabled}, archive={archive.Enabled}, reserved={6+(derivatives.Enabled?derivatives.MaximumLegs:0)}. No host started.");
+    var prospective=builder.Configuration.GetValue<bool>("Observation:Prospective");
+    if(prospective && !(features.Enabled && features.Live && features.Archive && movements.Enabled && movements.Live &&
+        regime.Enabled && regime.Live && traps.Enabled && traps.Live && recovery.Enabled && recovery.Live &&
+        builder.Configuration.GetValue<bool>("BelV2:Decisions:Observe"))) throw new InvalidOperationException("Missing research pipeline");
+    Console.WriteLine($"Binding only. Depth={profile.Depth}, NFO={derivatives.Enabled}, archive={archive.Enabled}, prospective={prospective}, reserved={6+(derivatives.Enabled?derivatives.MaximumLegs:0)}. No host started.");
     return;
 }
 if(profile.Live || builder.Configuration.GetValue<bool>("Observation:CheckOnly"))

@@ -39,7 +39,7 @@ public sealed class ObservationSignals
     public long FuturesPackets,OptionsPackets,OiPackets,IvPackets;
     public DateOnly? Session;
     public bool InWindow(DateTimeOffset now)=>Session==null ||
-        now>=NseCalendar.Open(Session.Value).AddMinutes(-2) && now<NseCalendar.Open(Session.Value).AddMinutes(375).AddSeconds(5);
+        now>=NseCalendar.Open(Session.Value) && now<NseCalendar.Open(Session.Value).AddMinutes(375);
 }
 
 // Isolate SQL settlement, publication and model calls from both receive loops.

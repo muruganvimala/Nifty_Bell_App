@@ -22,6 +22,8 @@ public sealed record ObservationProfile(string Mode,DateOnly Day,bool Depth,bool
         var futures=Approved("Futures");
         var options=Approved("Options");
         var archive=Approved("Archive");
+        var prospective=Approved("Prospective");
+        if(prospective && !(archive && depth)) throw new ArgumentException("Prospective capture requires approved depth and archive.");
         if(archive && !depth && !futures && !options) throw new ArgumentException("No archive source selected.");
         var p=new ObservationProfile(mode,day,depth,futures,options,archive,
             c["Observation:Reports"]??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"NiftySystem","reports"),
@@ -44,6 +46,14 @@ public sealed record ObservationProfile(string Mode,DateOnly Day,bool Depth,bool
         Flag("BelV2:Derivatives:EnableGreeks",false);
         Flag("BelV2:Derivatives:EnableArchive",archive && (futures||options));
         Flag("BelV2:Archive:Enabled",archive);
+        foreach(var key in new[]{"MarketRegime","Movements","Recovery","Traps","Features"})
+        {
+            Flag($"BelV2:{key}:Live",prospective);
+            Flag($"BelV2:{key}:Archive",prospective);
+            Flag($"BelV2:{key}:SignalR",prospective);
+        }
+        Flag("BelV2:Decisions:Observe",prospective);
+        Flag("BelV2:Decisions:SignalR",prospective);
         if(archive) values["BelV2:Archive:CaptureMode"]="live";
         if(live)
         {

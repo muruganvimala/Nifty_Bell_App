@@ -28,7 +28,12 @@ function Test-NiftyService([int]$Port,[string]$Mode){
         }
         if($Port -eq 5193){
             $health=Invoke-RestMethod $apiUrl -TimeoutSec 4
-            return ($health.mode -eq $Mode -and $health.sql -eq 'HEALTHY' -and $health.python.nifty -and $health.python.bel5 -and $health.python.bel1)
+            return ($health.mode -eq $Mode -and $health.sql -eq 'HEALTHY' -and $health.python.nifty -and $health.python.bel5 -and $health.python.bel1 -and $health.python.cal01)
+        }
+        if($Port -eq 8193){
+            $v=Invoke-RestMethod 'http://127.0.0.1:8193/model-status' -TimeoutSec 5 -MaximumRedirection 0
+            return ($v.release -eq '4abae9b5fb33cbe5de31e5288691bfd9f3c425c522deda11009dc266e192de2e' -and
+                $v.researchOnly -eq $true -and $v.activation -eq $false -and $v.decision -eq 'NO_TRADE' -and $v.plans.Count -eq 71)
         }
         $v=Invoke-RestMethod "http://127.0.0.1:$Port/health" -TimeoutSec 5
         if($v.status -ne 'ok'){return $false}
@@ -46,7 +51,7 @@ Get-Content "$PSScriptRoot\docs\BEL_V2_Architecture_Audit.md"|ForEach-Object {
 }
 function Stop-NiftyOwned($Snapshot){
     if(!$Snapshot){return}
-    foreach($port in 4200,5193,8190,8188,8000){
+    foreach($port in 4200,5193,8193,8190,8188,8000){
         foreach($p in $Snapshot.Processes|Where-Object Port -eq $port){
             if(!$p.Identity -or (Get-NiftyIdentity $p.Number) -ne $p.Identity){continue}
             $proc=Get-Process -Id $p.Number -ErrorAction SilentlyContinue
@@ -57,7 +62,7 @@ function Stop-NiftyOwned($Snapshot){
                 if(!$proc.WaitForExit(450000)){throw 'API drain deadline exceeded. Check service before stopping dependencies.'}
             }elseif((Get-NiftyIdentity $p.Number) -eq $p.Identity){
                 # The virtual environment redirector can start a versioned python child.
-                if(!$p.Child -and $port -in 8000,8188,8190){
+                if(!$p.Child -and $port -in 8000,8188,8190,8193){
                     $leaf=Get-CimInstance Win32_Process -Filter "ParentProcessId=$($p.Number) AND Name LIKE 'python%.exe'" |
                         Where-Object {$_.CommandLine -match "uvicorn .*--port $port( |$)"}|Select-Object -First 1
                     if($leaf -and $leaf.CreationDate -ge $proc.StartTime.AddSeconds(-1)){

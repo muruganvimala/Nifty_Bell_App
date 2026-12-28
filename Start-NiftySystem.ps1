@@ -6,7 +6,7 @@ param(
     [string]$ArchiveRoot='D:\MarketDataArchive',
     [string]$RegularSession,[switch]$PersistenceApproved,[switch]$Depth,[switch]$Futures,
     [switch]$Options,[switch]$ArchiveApproved,[switch]$PreflightOnly,[switch]$OpenDashboard,
-    [switch]$StopAllAtClose,[switch]$VerifyBindingOnly
+    [switch]$StopAllAtClose,[switch]$VerifyBindingOnly,[switch]$Prospective
 )
 . "$PSScriptRoot\NiftySystem.Common.ps1"
 $live=$Mode -eq 'LiveObservation'
@@ -46,7 +46,7 @@ function Start-NiftyService([int]$Port,$Exe,$Arguments,$Folder){
     do{
         if($proc.HasExited){throw "Service $Port exited during startup"}
         if(Test-NiftyService $Port $Mode){
-            if($Port -in 8000,8188,8190){
+            if($Port -in 8000,8188,8190,8193){
                 $child=Get-CimInstance Win32_Process -Filter "ParentProcessId=$($proc.Id) AND Name LIKE 'python%.exe'"|Where-Object {$_.CommandLine -like '*uvicorn*'}|Select-Object -First 1
                 if($child){
                     $item|Add-Member NoteProperty Child $child.ProcessId
@@ -62,6 +62,9 @@ function Start-NiftyService([int]$Port,$Exe,$Arguments,$Folder){
 }
 $added=[Collections.Generic.List[object]]::new()
 try{
+    if($Prospective -and (!$live -or !$ArchiveApproved -or !$Depth)){
+        throw 'Prospective observation requires LiveObservation, depth and explicit archive approval'
+    }
     if(!$live -and ($Depth -or $Futures -or $Options -or $ArchiveApproved -or $PersistenceApproved -or $StopAllAtClose)){
         throw 'Live switches require LiveObservation'
     }
@@ -70,7 +73,10 @@ try{
     foreach($name in $hashes.Keys){
         if((Get-FileHash (Join-Path "$PythonRoot\models" $name)).Hash -ne $hashes[$name]){throw "Model mismatch $name"}
     }
-    & $python -B -c 'import fastapi,uvicorn,lightgbm,joblib,pandas,sklearn,pyarrow' 2>$null
+    Push-Location $PythonRoot
+    try {
+        & $python -B -m src.bel_v2.prospective --verify
+    } finally { Pop-Location }
     if($LASTEXITCODE){throw 'Python dependency check failed'}
     $today=[TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow,'India Standard Time').ToString('yyyy-MM-dd')
     if($live -and !$VerifyBindingOnly){
@@ -83,7 +89,7 @@ try{
         $age=[datetime]::Now-[datetime]::Parse($Matches[1])
         if($age.TotalHours -lt 0 -or $age.TotalHours -gt 24){throw 'Clock sync older than one day'}
     }
-    $selection="$Mode|$RegularSession|$Depth|$Futures|$Options|$ArchiveApproved|$ArchiveRoot|$Reports"
+    $selection="$Mode|$RegularSession|$Depth|$Futures|$Options|$ArchiveApproved|$ArchiveRoot|$Reports|$Prospective"
     $state=Read-NiftyState
     if($state){
         $state.Processes=@($state.Processes|Where-Object {$_.Identity -and (Get-NiftyIdentity $_.Number) -eq $_.Identity})
@@ -104,7 +110,7 @@ try{
     $settings=@{Mode=$Mode;PersistenceApproved=$PersistenceApproved.IsPresent;RegularSession=$RegularSession;
         Depth=$Depth.IsPresent;Futures=$Futures.IsPresent;Options=$Options.IsPresent;Archive=$ArchiveApproved.IsPresent;
         Reports=$Reports;StopFile=(Join-Path $runtime ($state.Run+'.stop'));PreflightPassed=$live;
-        CheckOnly=$false;BindingOnly=$false}
+        CheckOnly=$false;BindingOnly=$false;Prospective=$Prospective.IsPresent}
     foreach($key in $settings.Keys){Set-NiftyProcessSetting "Observation__$key" $settings[$key]}
     Push-Location $api
     try{
@@ -119,6 +125,7 @@ try{
     Start-NiftyService 8000 $python '-B -m uvicorn src.inference_api:app --host 127.0.0.1 --port 8000 --no-access-log' $PythonRoot
     Start-NiftyService 8188 $python '-B -m uvicorn src.bel_api:app --host 127.0.0.1 --port 8188 --no-access-log' $PythonRoot
     Start-NiftyService 8190 $python '-B -m uvicorn src.bel_early_api:app --host 127.0.0.1 --port 8190 --no-access-log' $PythonRoot
+    Start-NiftyService 8193 $python '-B -m uvicorn src.bel_v2.calibration.api:app --host 127.0.0.1 --port 8193 --no-access-log' $PythonRoot
     Start-NiftyService 5193 $dotnet ('"'+$dll+'" --urls http://127.0.0.1:5193') $api
     Start-NiftyService 4200 $node ('"'+$cli+'" serve --proxy-config proxy.conf.json --host 127.0.0.1 --port 4200') $front
     if($StopAllAtClose -and ($added|Where-Object Port -eq 5193)){

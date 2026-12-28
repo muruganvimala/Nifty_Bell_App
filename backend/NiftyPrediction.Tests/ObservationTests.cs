@@ -30,6 +30,27 @@ public sealed partial class BelDepthTests
             Assert.False(c.GetValue<bool>(key));
     }
     [Fact]
+    public void ProspectiveIsExplicitAndSessionBounded()
+    {
+        ConfigurationManager c=new();
+        c["Observation:Mode"]="LiveObservation";
+        c["Observation:RegularSession"]="2026-12-21";
+        foreach(var k in new[]{"PersistenceApproved","PreflightPassed","Depth","Prospective"}) c["Observation:"+k]="true";
+        Assert.Throws<ArgumentException>(()=>ObservationProfile.Bind(c,T));
+        c["Observation:Archive"]="true";
+        ObservationProfile.Bind(c,T);
+        foreach(var k in new[]{"Decisions:Observe","Features:Archive","Features:Live","Traps:Live","MarketRegime:Live","Movements:Live","Recovery:Live"})
+            Assert.True(c.GetValue<bool>("BelV2:"+k));
+        Assert.All(NseMcpApi.Hubs.BelDecisionWorker.FrozenTargets,t=>Assert.True(BelSignalDecisionService.Known(new(t))));
+        var day=NseCalendar.Date(T);
+        var signals=new ObservationSignals{Session=day};
+        var open=NseCalendar.Open(day);
+        Assert.False(signals.InWindow(open.AddSeconds(-1)));
+        Assert.True(signals.InWindow(open));
+        Assert.False(signals.InWindow(open.AddMinutes(375)));
+        Assert.False(signals.InWindow(open.AddDays(1)));
+    }
+    [Fact]
     public void ObservationGates()
     {
         ConfigurationManager c=new();
