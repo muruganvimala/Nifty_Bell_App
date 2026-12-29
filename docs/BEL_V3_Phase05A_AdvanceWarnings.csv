@@ -1,0 +1,113 @@
+target,profile,scope,detectedEvents,medianMinutesToFutureTouch,measure,beforeOnset,atOrAfterOnset,medianMinutesToOnset,stateCounts
+base_10,LGB-C-class,development_OOF,1034,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 458, ""BASE_CONFIRMED"": 420, ""BASE_FORMING"": 156}"
+base_10,LGB-C-class,calibration,170,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 90, ""BASE_CONFIRMED"": 57, ""BASE_FORMING"": 23}"
+base_10,LGB-C-class,historical_comparison,324,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 170, ""BASE_CONFIRMED"": 108, ""BASE_FORMING"": 46}"
+base_10,LGB-C-class,tuning,178,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 87, ""BASE_CONFIRMED"": 51, ""BASE_FORMING"": 40}"
+base_15,LGB-A-plain,development_OOF,1,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 1}"
+base_15,LGB-A-plain,calibration,1,,Conditional active decline episode at decision; observed state counts,,,,"{""BASE_CONFIRMED"": 1}"
+base_15,LGB-A-plain,historical_comparison,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+base_15,LGB-A-plain,tuning,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+base_3,LGB-C-class,development_OOF,1399,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 604, ""BASE_CONFIRMED"": 576, ""BASE_FORMING"": 219}"
+base_3,LGB-C-class,calibration,229,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 128, ""BASE_CONFIRMED"": 74, ""BASE_FORMING"": 27}"
+base_3,LGB-C-class,historical_comparison,428,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 222, ""BASE_CONFIRMED"": 152, ""BASE_FORMING"": 54}"
+base_3,LGB-C-class,tuning,246,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 117, ""BASE_CONFIRMED"": 85, ""BASE_FORMING"": 44}"
+base_5,LGB-C-plain,development_OOF,1376,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 679, ""BASE_CONFIRMED"": 449, ""BASE_FORMING"": 248}"
+base_5,LGB-C-plain,calibration,215,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 124, ""BASE_CONFIRMED"": 59, ""BASE_FORMING"": 32}"
+base_5,LGB-C-plain,historical_comparison,414,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 237, ""BASE_CONFIRMED"": 113, ""BASE_FORMING"": 64}"
+base_5,LGB-C-plain,tuning,236,,Conditional active decline episode at decision; observed state counts,,,,"{""NONE"": 128, ""BASE_CONFIRMED"": 59, ""BASE_FORMING"": 49}"
+bear_Percent_10,LGB-C-plain,development_OOF,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_10,LGB-C-plain,calibration,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_10,LGB-C-plain,historical_comparison,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_10,LGB-C-plain,tuning,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_3,LGB-A-plain,development_OOF,1,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_3,LGB-A-plain,calibration,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_3,LGB-A-plain,historical_comparison,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_3,LGB-A-plain,tuning,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_5,LGB-B-plain,development_OOF,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_5,LGB-B-plain,calibration,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_5,LGB-B-plain,historical_comparison,0,,Conditional observed breach; terminal failure target,,,,
+bear_Percent_5,LGB-B-plain,tuning,0,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_10,LGB-A-class,development_OOF,183,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_10,LGB-A-class,calibration,9,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_10,LGB-A-class,historical_comparison,25,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_10,LGB-A-class,tuning,30,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_3,LGB-A-class,development_OOF,90,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_3,LGB-A-class,calibration,8,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_3,LGB-A-class,historical_comparison,16,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_3,LGB-A-class,tuning,29,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_5,LGB-A-plain,development_OOF,2,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_5,LGB-A-plain,calibration,0,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_5,LGB-A-plain,historical_comparison,0,,Conditional observed breach; terminal failure target,,,,
+bull_Percent_5,LGB-A-plain,tuning,0,,Conditional observed breach; terminal failure target,,,,
+failure_10,LGB-C-class,development_OOF,1079,,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 297, ""MONITORING"": 233, ""BASE_FORMING"": 137, ""EARLY_RECOVERY"": 124, ""SELLING_EXHAUSTION"": 108, ""RECOVERY_CONFIRMED"": 92, ""BASE_CONFIRMED"": 88}"
+failure_10,LGB-C-class,calibration,149,,Conditional active decline episode at decision; observed state counts,,,,"{""MONITORING"": 39, ""FALL_CONTINUATION"": 35, ""BASE_FORMING"": 23, ""EARLY_RECOVERY"": 21, ""BASE_CONFIRMED"": 12, ""SELLING_EXHAUSTION"": 11, ""RECOVERY_CONFIRMED"": 8}"
+failure_10,LGB-C-class,historical_comparison,306,,Conditional active decline episode at decision; observed state counts,,,,"{""MONITORING"": 95, ""FALL_CONTINUATION"": 55, ""EARLY_RECOVERY"": 42, ""BASE_FORMING"": 38, ""BASE_CONFIRMED"": 38, ""SELLING_EXHAUSTION"": 25, ""RECOVERY_CONFIRMED"": 13}"
+failure_10,LGB-C-class,tuning,177,,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 70, ""MONITORING"": 35, ""BASE_FORMING"": 24, ""RECOVERY_CONFIRMED"": 17, ""BASE_CONFIRMED"": 16, ""EARLY_RECOVERY"": 8, ""SELLING_EXHAUSTION"": 7}"
+failure_15,LGB-C-class,development_OOF,1017,,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 305, ""MONITORING"": 243, ""BASE_FORMING"": 124, ""EARLY_RECOVERY"": 94, ""RECOVERY_CONFIRMED"": 91, ""SELLING_EXHAUSTION"": 85, ""BASE_CONFIRMED"": 75}"
+failure_15,LGB-C-class,calibration,148,,Conditional active decline episode at decision; observed state counts,,,,"{""MONITORING"": 48, ""FALL_CONTINUATION"": 33, ""BASE_FORMING"": 22, ""EARLY_RECOVERY"": 16, ""SELLING_EXHAUSTION"": 11, ""RECOVERY_CONFIRMED"": 10, ""BASE_CONFIRMED"": 8}"
+failure_15,LGB-C-class,historical_comparison,292,,Conditional active decline episode at decision; observed state counts,,,,"{""MONITORING"": 93, ""FALL_CONTINUATION"": 54, ""EARLY_RECOVERY"": 39, ""SELLING_EXHAUSTION"": 33, ""BASE_FORMING"": 33, ""BASE_CONFIRMED"": 26, ""RECOVERY_CONFIRMED"": 14}"
+failure_15,LGB-C-class,tuning,158,,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 63, ""MONITORING"": 36, ""BASE_FORMING"": 24, ""RECOVERY_CONFIRMED"": 12, ""SELLING_EXHAUSTION"": 10, ""EARLY_RECOVERY"": 8, ""BASE_CONFIRMED"": 5}"
+failure_3,LGB-C-plain,development_OOF,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+failure_3,LGB-C-plain,calibration,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+failure_3,LGB-C-plain,historical_comparison,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+failure_3,LGB-C-plain,tuning,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+failure_5,LGB-C-class,development_OOF,1172,,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 298, ""MONITORING"": 225, ""EARLY_RECOVERY"": 176, ""BASE_CONFIRMED"": 156, ""BASE_FORMING"": 138, ""SELLING_EXHAUSTION"": 93, ""RECOVERY_CONFIRMED"": 86}"
+failure_5,LGB-C-class,calibration,150,,Conditional active decline episode at decision; observed state counts,,,,"{""MONITORING"": 34, ""FALL_CONTINUATION"": 31, ""EARLY_RECOVERY"": 25, ""BASE_FORMING"": 23, ""BASE_CONFIRMED"": 16, ""SELLING_EXHAUSTION"": 14, ""RECOVERY_CONFIRMED"": 7}"
+failure_5,LGB-C-class,historical_comparison,312,,Conditional active decline episode at decision; observed state counts,,,,"{""MONITORING"": 84, ""EARLY_RECOVERY"": 51, ""FALL_CONTINUATION"": 50, ""BASE_CONFIRMED"": 47, ""BASE_FORMING"": 36, ""SELLING_EXHAUSTION"": 33, ""RECOVERY_CONFIRMED"": 11}"
+failure_5,LGB-C-class,tuning,186,,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 73, ""BASE_FORMING"": 29, ""MONITORING"": 26, ""BASE_CONFIRMED"": 18, ""RECOVERY_CONFIRMED"": 16, ""EARLY_RECOVERY"": 13, ""SELLING_EXHAUSTION"": 11}"
+FALL_close_pct_3,LGB-B-plain,development_OOF,0,,Terminal outcome/conditional event; no onset lead established,,,,
+FALL_close_pct_3,LGB-B-plain,calibration,0,,Terminal outcome/conditional event; no onset lead established,,,,
+FALL_close_pct_3,LGB-B-plain,historical_comparison,0,,Terminal outcome/conditional event; no onset lead established,,,,
+FALL_close_pct_3,LGB-B-plain,tuning,0,,Terminal outcome/conditional event; no onset lead established,,,,
+FALL_excursion_pct_10,LGB-C-plain,development_OOF,78,4.0,"Phase 8 directional onset, first detected positive event anchor",21.0,57.0,-3.5,
+FALL_excursion_pct_10,LGB-C-plain,calibration,1,1.0,"Phase 8 directional onset, first detected positive event anchor",0.0,1.0,-1.0,
+FALL_excursion_pct_10,LGB-C-plain,historical_comparison,0,,Terminal outcome/conditional event; no onset lead established,,,,
+FALL_excursion_pct_10,LGB-C-plain,tuning,5,4.0,"Phase 8 directional onset, first detected positive event anchor",3.0,2.0,1.0,
+FALL_excursion_pct_3,LGB-C-plain,development_OOF,25,1.0,"Phase 8 directional onset, first detected positive event anchor",5.0,20.0,0.0,
+FALL_excursion_pct_3,LGB-C-plain,calibration,1,1.0,"Phase 8 directional onset, first detected positive event anchor",0.0,1.0,0.0,
+FALL_excursion_pct_3,LGB-C-plain,historical_comparison,0,,Terminal outcome/conditional event; no onset lead established,,,,
+FALL_excursion_pct_3,LGB-C-plain,tuning,10,1.0,"Phase 8 directional onset, first detected positive event anchor",0.0,10.0,0.0,
+FALL_excursion_pct_5,LGB-B-class,development_OOF,881,4.0,"Phase 8 directional onset, first detected positive event anchor",485.0,396.0,1.0,
+FALL_excursion_pct_5,LGB-B-class,calibration,62,5.0,"Phase 8 directional onset, first detected positive event anchor",35.0,27.0,1.0,
+FALL_excursion_pct_5,LGB-B-class,historical_comparison,49,4.0,"Phase 8 directional onset, first detected positive event anchor",20.0,29.0,0.0,
+FALL_excursion_pct_5,LGB-B-class,tuning,200,4.0,"Phase 8 directional onset, first detected positive event anchor",99.0,101.0,0.0,
+recovery_10,LGB-C-plain,development_OOF,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+recovery_10,LGB-C-plain,calibration,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+recovery_10,LGB-C-plain,historical_comparison,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+recovery_10,LGB-C-plain,tuning,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+recovery_15,LGB-C-class,development_OOF,237,10.0,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 121, ""RECOVERY_CONFIRMED"": 42, ""BASE_FORMING"": 22, ""BASE_CONFIRMED"": 19, ""MONITORING"": 13, ""SELLING_EXHAUSTION"": 10, ""EARLY_RECOVERY"": 10}"
+recovery_15,LGB-C-class,calibration,30,12.0,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 10, ""RECOVERY_CONFIRMED"": 7, ""EARLY_RECOVERY"": 5, ""MONITORING"": 3, ""SELLING_EXHAUSTION"": 3, ""BASE_FORMING"": 2}"
+recovery_15,LGB-C-class,historical_comparison,34,14.0,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 11, ""RECOVERY_CONFIRMED"": 10, ""MONITORING"": 4, ""SELLING_EXHAUSTION"": 3, ""EARLY_RECOVERY"": 3, ""BASE_FORMING"": 2, ""BASE_CONFIRMED"": 1}"
+recovery_15,LGB-C-class,tuning,81,12.0,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 38, ""RECOVERY_CONFIRMED"": 16, ""MONITORING"": 8, ""SELLING_EXHAUSTION"": 6, ""EARLY_RECOVERY"": 6, ""BASE_FORMING"": 4, ""BASE_CONFIRMED"": 3}"
+recovery_3,LGB-C-class,development_OOF,122,3.0,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 59, ""RECOVERY_CONFIRMED"": 34, ""BASE_CONFIRMED"": 13, ""BASE_FORMING"": 7, ""SELLING_EXHAUSTION"": 6, ""EARLY_RECOVERY"": 3}"
+recovery_3,LGB-C-class,calibration,7,3.0,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 3, ""SELLING_EXHAUSTION"": 2, ""RECOVERY_CONFIRMED"": 1, ""EARLY_RECOVERY"": 1}"
+recovery_3,LGB-C-class,historical_comparison,9,3.0,Conditional active decline episode at decision; observed state counts,,,,"{""RECOVERY_CONFIRMED"": 3, ""BASE_FORMING"": 2, ""SELLING_EXHAUSTION"": 2, ""BASE_CONFIRMED"": 1, ""FALL_CONTINUATION"": 1}"
+recovery_3,LGB-C-class,tuning,35,3.0,Conditional active decline episode at decision; observed state counts,,,,"{""FALL_CONTINUATION"": 14, ""RECOVERY_CONFIRMED"": 9, ""BASE_CONFIRMED"": 4, ""EARLY_RECOVERY"": 3, ""SELLING_EXHAUSTION"": 3, ""BASE_FORMING"": 1, ""MONITORING"": 1}"
+recovery_5,LGB-C-plain,development_OOF,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+recovery_5,LGB-C-plain,calibration,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+recovery_5,LGB-C-plain,historical_comparison,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+recovery_5,LGB-C-plain,tuning,0,,Conditional active decline episode at decision; observed state counts,,,,{}
+RISE_excursion_pct_10,LGB-A-plain,development_OOF,80,3.5,"Phase 8 directional onset, first detected positive event anchor",30.0,50.0,0.0,
+RISE_excursion_pct_10,LGB-A-plain,calibration,0,,Terminal outcome/conditional event; no onset lead established,,,,
+RISE_excursion_pct_10,LGB-A-plain,historical_comparison,1,10.0,"Phase 8 directional onset, first detected positive event anchor",1.0,0.0,9.0,
+RISE_excursion_pct_10,LGB-A-plain,tuning,7,2.0,"Phase 8 directional onset, first detected positive event anchor",0.0,7.0,-3.0,
+RISE_excursion_pct_3,LGB-C-plain,development_OOF,25,1.0,"Phase 8 directional onset, first detected positive event anchor",1.0,24.0,0.0,
+RISE_excursion_pct_3,LGB-C-plain,calibration,1,3.0,"Phase 8 directional onset, first detected positive event anchor",0.0,1.0,-6.0,
+RISE_excursion_pct_3,LGB-C-plain,historical_comparison,0,,Terminal outcome/conditional event; no onset lead established,,,,
+RISE_excursion_pct_3,LGB-C-plain,tuning,10,1.0,"Phase 8 directional onset, first detected positive event anchor",2.0,8.0,0.0,
+RISE_excursion_pct_5,LGB-B-plain,development_OOF,27,2.0,"Phase 8 directional onset, first detected positive event anchor",7.0,20.0,0.0,
+RISE_excursion_pct_5,LGB-B-plain,calibration,1,1.0,"Phase 8 directional onset, first detected positive event anchor",0.0,1.0,-5.0,
+RISE_excursion_pct_5,LGB-B-plain,historical_comparison,0,,Terminal outcome/conditional event; no onset lead established,,,,
+RISE_excursion_pct_5,LGB-B-plain,tuning,7,1.0,"Phase 8 directional onset, first detected positive event anchor",0.0,7.0,-1.0,
+VOLATILITY_EXPANSION_range_atr_10,LGB-B-plain,development_OOF,1030,10.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_10,LGB-B-plain,calibration,197,10.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_10,LGB-B-plain,historical_comparison,363,10.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_10,LGB-B-plain,tuning,147,10.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_3,LGB-C-class,development_OOF,4863,3.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_3,LGB-C-class,calibration,659,3.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_3,LGB-C-class,historical_comparison,1483,3.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_3,LGB-C-class,tuning,662,3.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_5,LGB-C-plain,development_OOF,3375,4.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_5,LGB-C-plain,calibration,517,4.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_5,LGB-C-plain,historical_comparison,1097,4.0,Future range threshold touch; no directional onset,,,,
+VOLATILITY_EXPANSION_range_atr_5,LGB-C-plain,tuning,500,3.5,Future range threshold touch; no directional onset,,,,

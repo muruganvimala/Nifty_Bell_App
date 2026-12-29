@@ -1,0 +1,145 @@
+target,scope,algorithm,detected,medianMinutesToFutureTouch,beforeOnset,atOrAfterOnset,medianMinutesToOnset,states,interpretation
+FALL_excursion_pct_3,development_OOF,LGB-C-plain,25,1.0,5.0,20.0,0.0,,Directional onset
+FALL_excursion_pct_3,development_OOF,CAT,16,1.5,5.0,11.0,0.0,,Directional onset
+FALL_excursion_pct_3,development_OOF,XGB,746,3.0,175.0,571.0,0.0,,Directional onset
+FALL_excursion_pct_3,development_OOF,LR,679,3.0,153.0,526.0,0.0,,Directional onset
+FALL_excursion_pct_3,calibration,LGB-C-plain,1,1.0,0.0,1.0,0.0,,Directional onset
+FALL_excursion_pct_3,calibration,CAT,1,1.0,0.0,1.0,0.0,,Directional onset
+FALL_excursion_pct_3,calibration,XGB,40,3.0,10.0,30.0,0.0,,Directional onset
+FALL_excursion_pct_3,calibration,LR,34,3.0,7.0,27.0,0.0,,Directional onset
+FALL_excursion_pct_3,historical_comparison,LGB-C-plain,0,,0.0,0.0,,,Directional onset
+FALL_excursion_pct_3,historical_comparison,CAT,0,,0.0,0.0,,,Directional onset
+FALL_excursion_pct_3,historical_comparison,XGB,27,3.0,5.0,22.0,0.0,,Directional onset
+FALL_excursion_pct_3,historical_comparison,LR,26,3.0,3.0,23.0,0.0,,Directional onset
+FALL_excursion_pct_3,tuning,LGB-C-plain,10,1.0,0.0,10.0,0.0,,Directional onset
+FALL_excursion_pct_3,tuning,CAT,14,1.5,2.0,12.0,0.0,,Directional onset
+FALL_excursion_pct_3,tuning,XGB,164,3.0,41.0,123.0,0.0,,Directional onset
+FALL_excursion_pct_3,tuning,LR,133,3.0,34.0,99.0,0.0,,Directional onset
+FALL_excursion_pct_5,development_OOF,LGB-B-class,881,4.0,485.0,396.0,1.0,,Directional onset
+FALL_excursion_pct_5,development_OOF,CAT,25,2.0,4.0,21.0,-4.0,,Directional onset
+FALL_excursion_pct_5,development_OOF,XGB,25,2.0,5.0,20.0,0.0,,Directional onset
+FALL_excursion_pct_5,development_OOF,LR,814,4.0,430.0,384.0,1.0,,Directional onset
+FALL_excursion_pct_5,calibration,LGB-B-class,62,5.0,35.0,27.0,1.0,,Directional onset
+FALL_excursion_pct_5,calibration,CAT,1,1.0,0.0,1.0,0.0,,Directional onset
+FALL_excursion_pct_5,calibration,XGB,0,,0.0,0.0,,,Directional onset
+FALL_excursion_pct_5,calibration,LR,51,4.0,23.0,28.0,0.0,,Directional onset
+FALL_excursion_pct_5,historical_comparison,LGB-B-class,49,4.0,20.0,29.0,0.0,,Directional onset
+FALL_excursion_pct_5,historical_comparison,CAT,0,,0.0,0.0,,,Directional onset
+FALL_excursion_pct_5,historical_comparison,XGB,0,,0.0,0.0,,,Directional onset
+FALL_excursion_pct_5,historical_comparison,LR,51,4.0,21.0,30.0,0.0,,Directional onset
+FALL_excursion_pct_5,tuning,LGB-B-class,200,4.0,99.0,101.0,0.0,,Directional onset
+FALL_excursion_pct_5,tuning,CAT,7,2.0,3.0,4.0,0.0,,Directional onset
+FALL_excursion_pct_5,tuning,XGB,4,1.5,1.0,3.0,-0.5,,Directional onset
+FALL_excursion_pct_5,tuning,LR,153,4.0,75.0,78.0,0.0,,Directional onset
+RISE_excursion_pct_5,development_OOF,LGB-B-plain,27,2.0,7.0,20.0,0.0,,Directional onset
+RISE_excursion_pct_5,development_OOF,CAT,37,2.0,15.0,22.0,0.0,,Directional onset
+RISE_excursion_pct_5,development_OOF,XGB,897,4.0,483.0,414.0,1.0,,Directional onset
+RISE_excursion_pct_5,development_OOF,LR,760,4.0,396.0,364.0,1.0,,Directional onset
+RISE_excursion_pct_5,calibration,LGB-B-plain,1,1.0,0.0,1.0,-5.0,,Directional onset
+RISE_excursion_pct_5,calibration,CAT,1,1.0,0.0,1.0,-5.0,,Directional onset
+RISE_excursion_pct_5,calibration,XGB,67,4.0,34.0,33.0,1.0,,Directional onset
+RISE_excursion_pct_5,calibration,LR,52,4.0,28.0,24.0,1.0,,Directional onset
+RISE_excursion_pct_5,historical_comparison,LGB-B-plain,0,,0.0,0.0,,,Directional onset
+RISE_excursion_pct_5,historical_comparison,CAT,0,,0.0,0.0,,,Directional onset
+RISE_excursion_pct_5,historical_comparison,XGB,70,4.0,27.0,43.0,0.0,,Directional onset
+RISE_excursion_pct_5,historical_comparison,LR,59,4.0,21.0,38.0,0.0,,Directional onset
+RISE_excursion_pct_5,tuning,LGB-B-plain,7,1.0,0.0,7.0,-1.0,,Directional onset
+RISE_excursion_pct_5,tuning,CAT,8,1.0,0.0,8.0,-2.5,,Directional onset
+RISE_excursion_pct_5,tuning,XGB,191,4.0,114.0,77.0,1.0,,Directional onset
+RISE_excursion_pct_5,tuning,LR,148,4.0,82.0,66.0,1.0,,Directional onset
+base_3,development_OOF,LGB-C-class,1399,,,,,"{""NONE"": 604, ""BASE_CONFIRMED"": 576, ""BASE_FORMING"": 219}",Conditional active decline
+base_3,development_OOF,CAT,1383,,,,,"{""BASE_CONFIRMED"": 601, ""NONE"": 569, ""BASE_FORMING"": 213}",Conditional active decline
+base_3,development_OOF,XGB,1581,,,,,"{""NONE"": 898, ""BASE_FORMING"": 380, ""BASE_CONFIRMED"": 303}",Conditional active decline
+base_3,development_OOF,LR,1379,,,,,"{""BASE_CONFIRMED"": 650, ""NONE"": 567, ""BASE_FORMING"": 162}",Conditional active decline
+base_3,calibration,LGB-C-class,229,,,,,"{""NONE"": 128, ""BASE_CONFIRMED"": 74, ""BASE_FORMING"": 27}",Conditional active decline
+base_3,calibration,CAT,227,,,,,"{""NONE"": 121, ""BASE_CONFIRMED"": 77, ""BASE_FORMING"": 29}",Conditional active decline
+base_3,calibration,XGB,249,,,,,"{""NONE"": 161, ""BASE_FORMING"": 48, ""BASE_CONFIRMED"": 40}",Conditional active decline
+base_3,calibration,LR,218,,,,,"{""NONE"": 111, ""BASE_CONFIRMED"": 87, ""BASE_FORMING"": 20}",Conditional active decline
+base_3,historical_comparison,LGB-C-class,428,,,,,"{""NONE"": 222, ""BASE_CONFIRMED"": 152, ""BASE_FORMING"": 54}",Conditional active decline
+base_3,historical_comparison,CAT,414,,,,,"{""NONE"": 210, ""BASE_CONFIRMED"": 153, ""BASE_FORMING"": 51}",Conditional active decline
+base_3,historical_comparison,XGB,480,,,,,"{""NONE"": 287, ""BASE_FORMING"": 112, ""BASE_CONFIRMED"": 81}",Conditional active decline
+base_3,historical_comparison,LR,410,,,,,"{""BASE_CONFIRMED"": 187, ""NONE"": 184, ""BASE_FORMING"": 39}",Conditional active decline
+base_3,tuning,LGB-C-class,246,,,,,"{""NONE"": 117, ""BASE_CONFIRMED"": 85, ""BASE_FORMING"": 44}",Conditional active decline
+base_3,tuning,CAT,245,,,,,"{""NONE"": 110, ""BASE_CONFIRMED"": 89, ""BASE_FORMING"": 46}",Conditional active decline
+base_3,tuning,XGB,262,,,,,"{""NONE"": 155, ""BASE_FORMING"": 60, ""BASE_CONFIRMED"": 47}",Conditional active decline
+base_3,tuning,LR,237,,,,,"{""NONE"": 109, ""BASE_CONFIRMED"": 101, ""BASE_FORMING"": 27}",Conditional active decline
+recovery_15,development_OOF,LGB-C-class,237,10.0,,,,"{""FALL_CONTINUATION"": 121, ""RECOVERY_CONFIRMED"": 42, ""BASE_FORMING"": 22, ""BASE_CONFIRMED"": 19, ""MONITORING"": 13, ""SELLING_EXHAUSTION"": 10, ""EARLY_RECOVERY"": 10}",Conditional active decline
+recovery_15,development_OOF,CAT,263,10.0,,,,"{""FALL_CONTINUATION"": 127, ""RECOVERY_CONFIRMED"": 59, ""BASE_FORMING"": 22, ""BASE_CONFIRMED"": 20, ""SELLING_EXHAUSTION"": 14, ""MONITORING"": 12, ""EARLY_RECOVERY"": 9}",Conditional active decline
+recovery_15,development_OOF,XGB,4,4.0,,,,"{""FALL_CONTINUATION"": 3, ""RECOVERY_CONFIRMED"": 1}",Conditional active decline
+recovery_15,development_OOF,LR,11,2.0,,,,"{""FALL_CONTINUATION"": 7, ""SELLING_EXHAUSTION"": 3, ""RECOVERY_CONFIRMED"": 1}",Conditional active decline
+recovery_15,calibration,LGB-C-class,30,12.0,,,,"{""FALL_CONTINUATION"": 10, ""RECOVERY_CONFIRMED"": 7, ""EARLY_RECOVERY"": 5, ""MONITORING"": 3, ""SELLING_EXHAUSTION"": 3, ""BASE_FORMING"": 2}",Conditional active decline
+recovery_15,calibration,CAT,14,9.0,,,,"{""FALL_CONTINUATION"": 6, ""RECOVERY_CONFIRMED"": 3, ""MONITORING"": 3, ""EARLY_RECOVERY"": 1, ""SELLING_EXHAUSTION"": 1}",Conditional active decline
+recovery_15,calibration,XGB,0,,,,,{},Conditional active decline
+recovery_15,calibration,LR,0,,,,,{},Conditional active decline
+recovery_15,historical_comparison,LGB-C-class,34,14.0,,,,"{""FALL_CONTINUATION"": 11, ""RECOVERY_CONFIRMED"": 10, ""MONITORING"": 4, ""SELLING_EXHAUSTION"": 3, ""EARLY_RECOVERY"": 3, ""BASE_FORMING"": 2, ""BASE_CONFIRMED"": 1}",Conditional active decline
+recovery_15,historical_comparison,CAT,27,12.0,,,,"{""FALL_CONTINUATION"": 10, ""RECOVERY_CONFIRMED"": 5, ""MONITORING"": 4, ""EARLY_RECOVERY"": 3, ""SELLING_EXHAUSTION"": 2, ""BASE_FORMING"": 2, ""BASE_CONFIRMED"": 1}",Conditional active decline
+recovery_15,historical_comparison,XGB,0,,,,,{},Conditional active decline
+recovery_15,historical_comparison,LR,0,,,,,{},Conditional active decline
+recovery_15,tuning,LGB-C-class,81,12.0,,,,"{""FALL_CONTINUATION"": 38, ""RECOVERY_CONFIRMED"": 16, ""MONITORING"": 8, ""SELLING_EXHAUSTION"": 6, ""EARLY_RECOVERY"": 6, ""BASE_FORMING"": 4, ""BASE_CONFIRMED"": 3}",Conditional active decline
+recovery_15,tuning,CAT,73,12.0,,,,"{""FALL_CONTINUATION"": 36, ""RECOVERY_CONFIRMED"": 14, ""EARLY_RECOVERY"": 6, ""SELLING_EXHAUSTION"": 5, ""BASE_CONFIRMED"": 5, ""BASE_FORMING"": 4, ""MONITORING"": 3}",Conditional active decline
+recovery_15,tuning,XGB,0,,,,,{},Conditional active decline
+recovery_15,tuning,LR,4,1.5,,,,"{""FALL_CONTINUATION"": 4}",Conditional active decline
+failure_5,development_OOF,LGB-C-class,1172,,,,,"{""FALL_CONTINUATION"": 298, ""MONITORING"": 225, ""EARLY_RECOVERY"": 176, ""BASE_CONFIRMED"": 156, ""BASE_FORMING"": 138, ""SELLING_EXHAUSTION"": 93, ""RECOVERY_CONFIRMED"": 86}",Conditional active decline
+failure_5,development_OOF,CAT,1,,,,,"{""FALL_CONTINUATION"": 1}",Conditional active decline
+failure_5,development_OOF,XGB,1,,,,,"{""FALL_CONTINUATION"": 1}",Conditional active decline
+failure_5,development_OOF,LR,11,,,,,"{""FALL_CONTINUATION"": 4, ""BASE_CONFIRMED"": 3, ""RECOVERY_CONFIRMED"": 2, ""BASE_FORMING"": 1, ""MONITORING"": 1}",Conditional active decline
+failure_5,calibration,LGB-C-class,150,,,,,"{""MONITORING"": 34, ""FALL_CONTINUATION"": 31, ""EARLY_RECOVERY"": 25, ""BASE_FORMING"": 23, ""BASE_CONFIRMED"": 16, ""SELLING_EXHAUSTION"": 14, ""RECOVERY_CONFIRMED"": 7}",Conditional active decline
+failure_5,calibration,CAT,0,,,,,{},Conditional active decline
+failure_5,calibration,XGB,0,,,,,{},Conditional active decline
+failure_5,calibration,LR,0,,,,,{},Conditional active decline
+failure_5,historical_comparison,LGB-C-class,312,,,,,"{""MONITORING"": 84, ""EARLY_RECOVERY"": 51, ""FALL_CONTINUATION"": 50, ""BASE_CONFIRMED"": 47, ""BASE_FORMING"": 36, ""SELLING_EXHAUSTION"": 33, ""RECOVERY_CONFIRMED"": 11}",Conditional active decline
+failure_5,historical_comparison,CAT,0,,,,,{},Conditional active decline
+failure_5,historical_comparison,XGB,0,,,,,{},Conditional active decline
+failure_5,historical_comparison,LR,4,,,,,"{""FALL_CONTINUATION"": 2, ""MONITORING"": 1, ""BASE_FORMING"": 1}",Conditional active decline
+failure_5,tuning,LGB-C-class,186,,,,,"{""FALL_CONTINUATION"": 73, ""BASE_FORMING"": 29, ""MONITORING"": 26, ""BASE_CONFIRMED"": 18, ""RECOVERY_CONFIRMED"": 16, ""EARLY_RECOVERY"": 13, ""SELLING_EXHAUSTION"": 11}",Conditional active decline
+failure_5,tuning,CAT,0,,,,,{},Conditional active decline
+failure_5,tuning,XGB,0,,,,,{},Conditional active decline
+failure_5,tuning,LR,5,,,,,"{""FALL_CONTINUATION"": 3, ""RECOVERY_CONFIRMED"": 1, ""BASE_CONFIRMED"": 1}",Conditional active decline
+bull_Percent_3,development_OOF,LGB-A-class,90,,,,,,Observed breach; terminal outcome
+bull_Percent_3,development_OOF,CAT,1,,,,,,Observed breach; terminal outcome
+bull_Percent_3,development_OOF,XGB,79,,,,,,Observed breach; terminal outcome
+bull_Percent_3,development_OOF,LR,96,,,,,,Observed breach; terminal outcome
+bull_Percent_3,calibration,LGB-A-class,8,,,,,,Observed breach; terminal outcome
+bull_Percent_3,calibration,CAT,0,,,,,,Observed breach; terminal outcome
+bull_Percent_3,calibration,XGB,7,,,,,,Observed breach; terminal outcome
+bull_Percent_3,calibration,LR,4,,,,,,Observed breach; terminal outcome
+bull_Percent_3,historical_comparison,LGB-A-class,16,,,,,,Observed breach; terminal outcome
+bull_Percent_3,historical_comparison,CAT,0,,,,,,Observed breach; terminal outcome
+bull_Percent_3,historical_comparison,XGB,16,,,,,,Observed breach; terminal outcome
+bull_Percent_3,historical_comparison,LR,19,,,,,,Observed breach; terminal outcome
+bull_Percent_3,tuning,LGB-A-class,29,,,,,,Observed breach; terminal outcome
+bull_Percent_3,tuning,CAT,1,,,,,,Observed breach; terminal outcome
+bull_Percent_3,tuning,XGB,32,,,,,,Observed breach; terminal outcome
+bull_Percent_3,tuning,LR,22,,,,,,Observed breach; terminal outcome
+bear_Percent_5,development_OOF,LGB-B-plain,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,development_OOF,CAT,172,,,,,,Observed breach; terminal outcome
+bear_Percent_5,development_OOF,XGB,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,development_OOF,LR,7,,,,,,Observed breach; terminal outcome
+bear_Percent_5,calibration,LGB-B-plain,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,calibration,CAT,9,,,,,,Observed breach; terminal outcome
+bear_Percent_5,calibration,XGB,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,calibration,LR,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,historical_comparison,LGB-B-plain,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,historical_comparison,CAT,15,,,,,,Observed breach; terminal outcome
+bear_Percent_5,historical_comparison,XGB,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,historical_comparison,LR,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,tuning,LGB-B-plain,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,tuning,CAT,22,,,,,,Observed breach; terminal outcome
+bear_Percent_5,tuning,XGB,0,,,,,,Observed breach; terminal outcome
+bear_Percent_5,tuning,LR,1,,,,,,Observed breach; terminal outcome
+VOLATILITY_EXPANSION_range_atr_5,development_OOF,LGB-C-plain,3375,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,development_OOF,CAT,3403,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,development_OOF,XGB,3910,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,development_OOF,LR,3557,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,calibration,LGB-C-plain,517,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,calibration,CAT,528,3.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,calibration,XGB,602,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,calibration,LR,543,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,historical_comparison,LGB-C-plain,1097,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,historical_comparison,CAT,1120,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,historical_comparison,XGB,1248,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,historical_comparison,LR,1157,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,tuning,LGB-C-plain,500,3.5,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,tuning,CAT,504,3.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,tuning,XGB,574,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,tuning,LR,475,3.0,,,,,Future range touch; no directional onset

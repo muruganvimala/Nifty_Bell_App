@@ -1,0 +1,63 @@
+target,algorithm,variant,scope,detected,medianMinutesToFutureTouch,beforeOnset,atOrAfterOnset,medianMinutesToOnset,states,interpretation
+base_3,LGB,reduced,development_OOF,1399,,,,,"{""NONE"": 604, ""BASE_CONFIRMED"": 576, ""BASE_FORMING"": 219}",Conditional active decline
+base_3,LGB,full,development_OOF,1407,,,,,"{""NONE"": 613, ""BASE_CONFIRMED"": 578, ""BASE_FORMING"": 216}",Conditional active decline
+base_3,LGB,top20,development_OOF,1395,,,,,"{""NONE"": 600, ""BASE_CONFIRMED"": 572, ""BASE_FORMING"": 223}",Conditional active decline
+base_3,LGB,top30,development_OOF,1401,,,,,"{""NONE"": 605, ""BASE_CONFIRMED"": 578, ""BASE_FORMING"": 218}",Conditional active decline
+base_3,LGB,stable,development_OOF,1398,,,,,"{""NONE"": 607, ""BASE_CONFIRMED"": 571, ""BASE_FORMING"": 220}",Conditional active decline
+base_3,LGB,drop_market,development_OOF,1398,,,,,"{""NONE"": 605, ""BASE_CONFIRMED"": 573, ""BASE_FORMING"": 220}",Conditional active decline
+base_3,LGB,drop_technical,development_OOF,1416,,,,,"{""NONE"": 616, ""BASE_CONFIRMED"": 575, ""BASE_FORMING"": 225}",Conditional active decline
+base_3,LGB,drop_volume,development_OOF,1399,,,,,"{""NONE"": 600, ""BASE_CONFIRMED"": 581, ""BASE_FORMING"": 218}",Conditional active decline
+base_3,LGB,drop_regime,development_OOF,1398,,,,,"{""NONE"": 608, ""BASE_CONFIRMED"": 569, ""BASE_FORMING"": 221}",Conditional active decline
+base_3,LGB,drop_movement,development_OOF,1399,,,,,"{""NONE"": 602, ""BASE_CONFIRMED"": 577, ""BASE_FORMING"": 220}",Conditional active decline
+base_3,LGB,drop_recovery,development_OOF,1430,,,,,"{""NONE"": 626, ""BASE_CONFIRMED"": 562, ""BASE_FORMING"": 242}",Conditional active decline
+base_3,LGB,drop_trap,development_OOF,1397,,,,,"{""NONE"": 607, ""BASE_CONFIRMED"": 572, ""BASE_FORMING"": 218}",Conditional active decline
+base_3,LGB,reduced,tuning,246,,,,,"{""NONE"": 117, ""BASE_CONFIRMED"": 85, ""BASE_FORMING"": 44}",Conditional active decline
+base_3,LGB,top20,tuning,247,,,,,"{""NONE"": 119, ""BASE_CONFIRMED"": 80, ""BASE_FORMING"": 48}",Conditional active decline
+base_3,XGB,reduced,development_OOF,1581,,,,,"{""NONE"": 898, ""BASE_FORMING"": 380, ""BASE_CONFIRMED"": 303}",Conditional active decline
+base_3,XGB,full,development_OOF,1583,,,,,"{""NONE"": 904, ""BASE_FORMING"": 390, ""BASE_CONFIRMED"": 289}",Conditional active decline
+base_3,XGB,top20,development_OOF,1578,,,,,"{""NONE"": 898, ""BASE_FORMING"": 379, ""BASE_CONFIRMED"": 301}",Conditional active decline
+base_3,XGB,top30,development_OOF,1580,,,,,"{""NONE"": 904, ""BASE_FORMING"": 378, ""BASE_CONFIRMED"": 298}",Conditional active decline
+base_3,XGB,stable,development_OOF,1580,,,,,"{""NONE"": 905, ""BASE_FORMING"": 371, ""BASE_CONFIRMED"": 304}",Conditional active decline
+base_3,XGB,reduced,tuning,262,,,,,"{""NONE"": 155, ""BASE_FORMING"": 60, ""BASE_CONFIRMED"": 47}",Conditional active decline
+base_3,XGB,top20,tuning,262,,,,,"{""NONE"": 155, ""BASE_FORMING"": 58, ""BASE_CONFIRMED"": 49}",Conditional active decline
+VOLATILITY_EXPANSION_range_atr_5,LGB,reduced,development_OOF,3375,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,full,development_OOF,3322,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,top20,development_OOF,3369,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,top30,development_OOF,3367,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,stable,development_OOF,3354,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,drop_market,development_OOF,3346,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,drop_technical,development_OOF,3488,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,drop_volume,development_OOF,3287,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,drop_regime,development_OOF,3354,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,drop_movement,development_OOF,3358,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,drop_recovery,development_OOF,3386,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,drop_trap,development_OOF,3352,4.0,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,reduced,tuning,500,3.5,,,,,Future range touch; no directional onset
+VOLATILITY_EXPANSION_range_atr_5,LGB,top20,tuning,497,4.0,,,,,Future range touch; no directional onset
+FALL_excursion_pct_5,LGB,reduced,development_OOF,881,4.0,485.0,396.0,1.0,,Directional onset
+FALL_excursion_pct_5,LGB,full,development_OOF,832,4.0,463.0,369.0,1.0,,Directional onset
+FALL_excursion_pct_5,LGB,top20,development_OOF,886,4.0,489.0,397.0,1.0,,Directional onset
+FALL_excursion_pct_5,LGB,top30,development_OOF,889,4.0,491.0,398.0,1.0,,Directional onset
+FALL_excursion_pct_5,LGB,stable,development_OOF,886,4.0,491.0,395.0,1.0,,Directional onset
+FALL_excursion_pct_5,LGB,reduced,tuning,200,4.0,99.0,101.0,0.0,,Directional onset
+FALL_excursion_pct_5,LGB,top20,tuning,201,4.0,101.0,100.0,1.0,,Directional onset
+FALL_excursion_pct_5,LR,reduced,development_OOF,814,4.0,430.0,384.0,1.0,,Directional onset
+FALL_excursion_pct_5,LR,full,development_OOF,742,4.0,381.0,361.0,1.0,,Directional onset
+FALL_excursion_pct_5,LR,top20,development_OOF,783,4.0,421.0,362.0,1.0,,Directional onset
+FALL_excursion_pct_5,LR,top30,development_OOF,806,4.0,429.0,377.0,1.0,,Directional onset
+FALL_excursion_pct_5,LR,stable,development_OOF,786,4.0,424.0,362.0,1.0,,Directional onset
+FALL_excursion_pct_5,LR,reduced,tuning,153,4.0,75.0,78.0,0.0,,Directional onset
+FALL_excursion_pct_5,LR,top20,tuning,150,4.0,75.0,75.0,0.5,,Directional onset
+failure_5,LGB,reduced,development_OOF,1172,,,,,"{""FALL_CONTINUATION"": 298, ""MONITORING"": 225, ""EARLY_RECOVERY"": 176, ""BASE_CONFIRMED"": 156, ""BASE_FORMING"": 138, ""SELLING_EXHAUSTION"": 93, ""RECOVERY_CONFIRMED"": 86}",Conditional active decline
+failure_5,LGB,full,development_OOF,1169,,,,,"{""FALL_CONTINUATION"": 297, ""MONITORING"": 225, ""EARLY_RECOVERY"": 178, ""BASE_CONFIRMED"": 153, ""BASE_FORMING"": 137, ""SELLING_EXHAUSTION"": 94, ""RECOVERY_CONFIRMED"": 85}",Conditional active decline
+failure_5,LGB,top20,development_OOF,1171,,,,,"{""FALL_CONTINUATION"": 297, ""MONITORING"": 226, ""EARLY_RECOVERY"": 177, ""BASE_CONFIRMED"": 154, ""BASE_FORMING"": 138, ""SELLING_EXHAUSTION"": 93, ""RECOVERY_CONFIRMED"": 86}",Conditional active decline
+failure_5,LGB,top30,development_OOF,1172,,,,,"{""FALL_CONTINUATION"": 298, ""MONITORING"": 225, ""EARLY_RECOVERY"": 176, ""BASE_CONFIRMED"": 156, ""BASE_FORMING"": 138, ""SELLING_EXHAUSTION"": 93, ""RECOVERY_CONFIRMED"": 86}",Conditional active decline
+failure_5,LGB,stable,development_OOF,1171,,,,,"{""FALL_CONTINUATION"": 296, ""MONITORING"": 226, ""EARLY_RECOVERY"": 174, ""BASE_CONFIRMED"": 159, ""BASE_FORMING"": 136, ""SELLING_EXHAUSTION"": 93, ""RECOVERY_CONFIRMED"": 87}",Conditional active decline
+failure_5,LGB,reduced,tuning,186,,,,,"{""FALL_CONTINUATION"": 73, ""BASE_FORMING"": 29, ""MONITORING"": 26, ""BASE_CONFIRMED"": 18, ""RECOVERY_CONFIRMED"": 16, ""EARLY_RECOVERY"": 13, ""SELLING_EXHAUSTION"": 11}",Conditional active decline
+failure_5,LGB,top30,tuning,186,,,,,"{""FALL_CONTINUATION"": 73, ""BASE_FORMING"": 29, ""MONITORING"": 26, ""BASE_CONFIRMED"": 18, ""RECOVERY_CONFIRMED"": 16, ""EARLY_RECOVERY"": 13, ""SELLING_EXHAUSTION"": 11}",Conditional active decline
+bull_Percent_3,LGB,reduced,development_OOF,90,,,,,,Observed breach; terminal outcome
+bull_Percent_3,LGB,full,development_OOF,94,,,,,,Observed breach; terminal outcome
+bull_Percent_3,LGB,top20,development_OOF,89,,,,,,Observed breach; terminal outcome
+bull_Percent_3,LGB,top30,development_OOF,88,,,,,,Observed breach; terminal outcome
+bull_Percent_3,LGB,stable,development_OOF,92,,,,,,Observed breach; terminal outcome
+bull_Percent_3,LGB,reduced,tuning,29,,,,,,Observed breach; terminal outcome

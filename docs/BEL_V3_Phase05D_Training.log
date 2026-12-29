@@ -1,0 +1,12 @@
+FROZEN base_3 sigmoid probability 0.7 0
+FROZEN VOLATILITY_EXPANSION_range_atr_5 raw probability 0.4 0
+FROZEN FALL_excursion_pct_5 sigmoid probability 0.1 0
+FROZEN failure_5 sigmoid probability 0.2 0
+FROZEN bull_Percent_3 raw probability 0.3 0
+FREEZE f1852ae045ae00efc169a15f92cf472ce023ddeeb71ea5f4d261851c45b160e6
+COMPARED base_3
+COMPARED VOLATILITY_EXPANSION_range_atr_5
+COMPARED FALL_excursion_pct_5
+COMPARED failure_5
+COMPARED bull_Percent_3
+COMPLETE 5 270 cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a

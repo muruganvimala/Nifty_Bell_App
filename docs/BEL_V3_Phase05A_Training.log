@@ -1,0 +1,31 @@
+29 pending targets; 4 workers
+COMPLETED FALL_excursion_pct_5
+COMPLETED FALL_excursion_pct_3
+COMPLETED FALL_excursion_pct_10
+COMPLETED direction15
+COMPLETED RISE_excursion_pct_10
+COMPLETED RISE_excursion_pct_5
+COMPLETED RISE_excursion_pct_3
+COMPLETED FALL_close_pct_3
+COMPLETED recovery_3
+COMPLETED recovery_5
+COMPLETED recovery_10
+COMPLETED recovery_15
+COMPLETED base_5
+COMPLETED base_3
+COMPLETED base_15
+COMPLETED base_10
+COMPLETED failure_5
+COMPLETED failure_3
+COMPLETED failure_10
+COMPLETED failure_15
+COMPLETED bull_Percent_5
+COMPLETED bull_Percent_3
+COMPLETED bull_Percent_10
+COMPLETED bear_Percent_3
+COMPLETED bear_Percent_10
+COMPLETED bear_Percent_5
+COMPLETED VOLATILITY_EXPANSION_range_atr_3
+COMPLETED VOLATILITY_EXPANSION_range_atr_10
+COMPLETED VOLATILITY_EXPANSION_range_atr_5
+RELEASE COMPLETE 29 844 cb328eb0e6f12ed5c898fedd75b09a1ecc98250b717a6eb3a7ab2640ccd0724c
