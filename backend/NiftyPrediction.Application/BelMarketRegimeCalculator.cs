@@ -11,13 +11,17 @@ public sealed class BelMarketRegimeCalculator(MarketRegimeOptions o,NseCalendar 
         var day=NseCalendar.Date(cutoff);
         if(!calendar.IsTradingDay(day) || cutoff.Offset!=TimeSpan.Zero) return [];
         var open=NseCalendar.Open(day);
-        int count=Math.Clamp((int)(cutoff-open).TotalMinutes,0,NseCalendar.Minutes(day));
+        var grid=NseCalendar.Windows(day).SelectMany(w=>Enumerable.Range(0,(int)(w.End-w.Start).TotalMinutes)
+            .Select(i=>w.Start.AddMinutes(i+1))).Where(t=>t<=cutoff).ToArray();
+        int count=grid.Length;
         var slots=source.Where(x=>x.Symbol=="BEL" && x.Interval==CandleInterval.OneMinute &&
             x.StartUtc>=open && x.EndTimeUtc<=cutoff).ToLookup(x=>x.StartUtc);
         List<MarketCandle> bars=[];
         for(int j=0;j<count;j++)
         {
-            var group=slots[open.AddMinutes(j)];
+            // BEL-FEATURES-1 assumes a continuous prefix. Do not bridge a DR session break.
+            if(grid[j]!=open.AddMinutes(j+1)) break;
+            var group=slots[grid[j].AddMinutes(-1)];
             if(group.Count()!=1 || !ObservationReport.Eligible(group.Single()) || group.Single().Volume%1!=0) break;
             bars.Add(group.Single());
         }
@@ -48,7 +52,7 @@ public sealed class BelMarketRegimeCalculator(MarketRegimeOptions o,NseCalendar 
         int shock= -10;
         for(int i=0;i<count;i++)
         {
-            var t=open.AddMinutes(i+1);
+            var t=grid[i];
             var coverage=new Dictionary<string,bool>{{"OHLCV",false},{"OBI",false},{"OFI",false},{"Liquidity",false},
                 {"Futures",false},{"OI",false},{"PCR",false},{"IV",false}};
             foreach(var index in Indexes) coverage[index]=false;
@@ -58,7 +62,7 @@ public sealed class BelMarketRegimeCalculator(MarketRegimeOptions o,NseCalendar 
                 output.Add(new(t,t,t,RegimeState.Unknown,RegimeState.Unknown,null,null,[],[],[],"UNKNOWN",reason,
                     "SQL_CLOSE_PROXY",coverage));
             }
-            if(i>=bars.Count){Missing("GAP_OR_INVALID_SESSION_PREFIX");continue;}
+            if(i>=bars.Count){Missing(t!=open.AddMinutes(i+1)?"SPLIT_WINDOW_REQUIRES_RESET":"GAP_OR_INVALID_SESSION_PREFIX");continue;}
             var b=bars[i];var p=bars[Math.Max(0,i-1)];
             var prevEma=ema;
             ema+=(b.Close-ema)*2/(o.LongPeriod+1);

@@ -21,7 +21,10 @@ public interface IMarketCollectionStatusStore
 public sealed record BackfillStatusDto(string Status, string Symbol, CandleInterval Interval,
     DateOnly RequestedFromDate, DateOnly RequestedToDate, DateOnly? ProcessedFromDate,
     DateOnly? ProcessedToDate, int InsertedCandles, int SkippedDuplicates,
-    int FailedRequests, DateTimeOffset? LastSuccessfulUpdateUtc, string? Error = null);
+    int FailedRequests, DateTimeOffset? LastSuccessfulUpdateUtc, string? Error = null,
+    int PlannedChunks = 0, int CompletedChunks = 0, int DownloadedRows = 0,
+    double PercentageComplete = 0, DateTimeOffset? StartedAtUtc = null,
+    long ElapsedMilliseconds = 0);
 
 public sealed record LiveCollectorStatusDto(string ConnectionState, string Symbol,
     DateTimeOffset? LastSuccessfulTickUtc, DateTimeOffset? LastFinalizedOneMinuteUtc,

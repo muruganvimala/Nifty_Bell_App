@@ -22,8 +22,8 @@ public static class ObservationReport
         foreach(int minutes in new[]{1,5})
         {
             if(minutes==1 && symbol is not ("BEL" or "NIFTY")) continue;
-            var expected=Enumerable.Range(0,Math.Clamp((int)(now-open).TotalMinutes,0,NseCalendar.Minutes(day,symbol))/minutes)
-                .Select(i=>open.AddMinutes(i*minutes)).ToArray();
+            var expected=NseCalendar.Known(day)?HistoricalCandleBackfillService.ExpectedStarts(symbol,(CandleInterval)minutes,day,day)
+                .Where(t=>t.AddMinutes(minutes)<=now).ToArray():[];
             var map=rows.Where(c=>c.Symbol==symbol && (int)c.Interval==minutes).ToLookup(c=>c.StartUtc);
             var valid=expected.Where(t=>map[t].Count()==1 && Eligible(map[t].Single())).ToArray();
             output.Add(new(symbol,minutes,expected.Length,valid.Length,valid.Length>0?valid[^1].AddMinutes(minutes):null,

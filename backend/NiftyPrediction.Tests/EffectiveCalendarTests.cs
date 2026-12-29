@@ -84,4 +84,20 @@ public class EffectiveCalendarTests
         Assert.Equal(360,coverage.Expected);
         Assert.Equal(prior[0].StartUtc,Assert.Single(coverage.MissingStartsUtc));
     }
+
+    [Fact]
+    public void SplitSessionReferenceAndReplayDoNotCreateBreakMinutes()
+    {
+        var day=new DateOnly(2024,3,2);
+        var calendar=new NseCalendar();
+        var grid=HistoricalCandleBackfillService.ExpectedStarts("BEL",CandleInterval.OneMinute,day,day);
+        var bars=grid.Select(t=>new MarketCandle("BEL",CandleInterval.OneMinute,t,400,401,399,400,100,true,CandleDataQuality.HistoricalValidated)).ToArray();
+        var prior=BelMovementService.PriorSessions(bars,new DateOnly(2024,3,4),calendar);
+        Assert.Equal(105,prior[day].Length);
+        var states=new BelMarketRegimeCalculator(new(),calendar).Calculate(NseCalendar.Close(day),bars,[]);
+        Assert.Equal(grid.Select(t=>t.AddMinutes(1)),states.Select(x=>x.TimestampUtc));
+        Assert.All(states.Skip(45),r=>Assert.Equal("SPLIT_WINDOW_REQUIRES_RESET",r.MissingReason));
+        Assert.Equal(105,ObservationReport.Coverage(day,NseCalendar.Close(day),bars).Single(r=>r.Symbol=="BEL" && r.Minutes==1).Valid);
+        Assert.All(BelMovementService.Calculate(states,bars,null,[]),x=>Assert.Null(x));
+    }
 }

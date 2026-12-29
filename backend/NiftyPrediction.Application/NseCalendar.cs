@@ -9,7 +9,7 @@ public sealed class NseCalendar
     public NseCalendar(IEnumerable<DateOnly>? holidays = null) => _holidays = holidays?.ToHashSet() ?? [];
     public static DateOnly Date(DateTimeOffset instant) =>
         DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(instant, India).DateTime);
-    private record Hours(int Start,int Eligible,int Cash,int Index,int Derivatives,int[]? Auction);
+    private record Hours(int Start,int Eligible,int Cash,int Index,int Derivatives,int[]? Auction,int[][]? Windows);
     private record Table(Dictionary<string,Hours> Hours,Dictionary<DateOnly,string> Days);
     private static readonly Table Schedule = Load();
     private static Table Load()
@@ -65,13 +65,18 @@ public sealed class NseCalendar
     }
     public static DateTimeOffset FuturesClose(DateOnly day) => DerivativeEnd(day,false,null) ?? Open(day);
     public static DateTimeOffset Close(DateOnly day,string symbol="BEL") => ContinuousEnd(day,symbol) ?? Open(day);
-    public static int Minutes(DateOnly day,string symbol="BEL") => (int)(Close(day,symbol)-Open(day)).TotalMinutes;
+    public static IReadOnlyList<(DateTimeOffset Start, DateTimeOffset End)> Windows(DateOnly day,string symbol="BEL")
+    {
+        if (HoursFor(day)?.Windows is { } windows)
+            return windows.Select(w => (At(day,w[0]),At(day,w[1]))).ToArray();
+        return ContinuousEnd(day,symbol) is { } end ? [(Open(day),end)] : [];
+    }
+    public static int Minutes(DateOnly day,string symbol="BEL") => Windows(day,symbol).Sum(w => (int)(w.End-w.Start).TotalMinutes);
     public static bool Contains(DateTimeOffset start,string symbol,int minutes)
     {
         var day=Date(start);
-        var open=Open(day);
-        return minutes is 1 or 5 && start>=open && start.AddMinutes(minutes)<=Close(day,symbol)
-            && (start-open).Ticks%TimeSpan.FromMinutes(minutes).Ticks==0;
+        return minutes is 1 or 5 && Windows(day,symbol).Any(w => start>=w.Start && start.AddMinutes(minutes)<=w.End
+            && (start-w.Start).Ticks%TimeSpan.FromMinutes(minutes).Ticks==0);
     }
     public static DateTimeOffset FeedClose(DateOnly day,bool derivatives) =>
         derivatives ? FuturesClose(day) : Close(day,"NIFTY");
@@ -82,8 +87,7 @@ public sealed class NseCalendar
         var open = Open(day);
         return c.Symbol == "NIFTY" && c.Interval == CandleInterval.FiveMinutes &&
             c.IsFinal && c.EndTimeUtc <= now && c.StartUtc.Offset == TimeSpan.Zero &&
-            IsTradingDay(day) && c.StartUtc >= open && c.StartUtc < Close(day,"NIFTY") &&
-            (c.StartUtc - open).Ticks % TimeSpan.FromMinutes(5).Ticks == 0 &&
+            IsTradingDay(day) && Contains(c.StartUtc,"NIFTY",5) &&
             c.Low > 0 && c.Low <= c.Open && c.Open <= c.High && c.Low <= c.Close && c.Close <= c.High &&
             c.Volume is not < 0 && c.DataQuality is CandleDataQuality.Complete
                 or CandleDataQuality.Observed or CandleDataQuality.HistoricalValidated;

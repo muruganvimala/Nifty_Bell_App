@@ -330,6 +330,21 @@ public sealed class SmartApiTests
         Assert.Equal("INSTRUMENT_MASTER_INVALID", exception.Code);
     }
 
+    [Theory]
+    [InlineData("BEL", "383")]
+    [InlineData("BANKNIFTY", "99926009")]
+    [InlineData("PSE", "99926024")]
+    public async Task DurableResolverUsesVerifiedBelUniverse(string symbol, string expectedToken)
+    {
+        const string master = """[{"token":"383","symbol":"BEL-EQ","name":"BEL","instrumenttype":"","exch_seg":"NSE"},{"token":"99926009","symbol":"Nifty Bank","name":"BANKNIFTY","instrumenttype":"AMXIDX","exch_seg":"NSE"},{"token":"99926024","symbol":"Nifty PSE","name":"NIFTY PSE","instrumenttype":"AMXIDX","exch_seg":"NSE"}]""";
+        var resolver = new SmartApiInstrumentResolver(new HttpClient(new QueueHandler(Json(HttpStatusCode.OK, master))),
+            Options.Create(ValidOptions()), NullLogger<SmartApiInstrumentResolver>.Instance);
+        var result = await resolver.ResolveAsync(symbol, CancellationToken.None);
+        Assert.Equal(symbol, result.Symbol);
+        Assert.Equal(expectedToken, result.Token);
+        Assert.Equal("NSE", result.Exchange);
+    }
+
     [Fact]
     public async Task HistoricalClientRetriesTransientResponseWithoutLiveApi()
     {
@@ -349,6 +364,21 @@ public sealed class SmartApiTests
         Assert.Single(result);
         Assert.Equal(2, handler.Requests.Count);
         Assert.Contains("getCandleData", handler.Requests[0].Uri!.AbsolutePath);
+    }
+
+    [Theory]
+    [InlineData("Access denied because of exceeding rate limit",true,3)]
+    [InlineData("Access denied",false,1)]
+    [InlineData("IP not whitelisted",false,1)]
+    public async Task HistoricalForbiddenRetriesOnlyExplicitThrottle(string message,bool transient,int attempts)
+    {
+        var body=System.Text.Json.JsonSerializer.Serialize(new {status=false,message,errorcode="ACCESS_DENIED"});
+        var handler=new QueueHandler(Enumerable.Range(0,attempts).Select(_=>Json(HttpStatusCode.Forbidden,body)).ToArray());
+        var client=new SmartApiHistoricalCandleClient(new HttpClient(handler),new TestSessionProvider(),new NoWaitRateLimiter(),new NoWaitRetryDelay(),Options.Create(ValidOptions()),NullLogger<SmartApiHistoricalCandleClient>.Instance);
+        var start=new DateTimeOffset(2026,12,24,9,15,0,TimeSpan.FromHours(5.5));
+        var error=await Assert.ThrowsAsync<SmartApiException>(()=>client.GetAsync(new ResolvedInstrument("NIFTY","NSE","123"),CandleInterval.FiveMinutes,start,start.AddMinutes(5),CancellationToken.None));
+        Assert.Equal(transient,error.IsTransient);
+        Assert.Equal(attempts,handler.Requests.Count);
     }
 
     [Fact]
@@ -431,11 +461,12 @@ public sealed class SmartApiTests
             new DateOnly(2026, 1, 1), new DateOnly(2026, 2, 1));
 
         await Assert.ThrowsAsync<SmartApiException>(() => service.RunAsync(request, CancellationToken.None));
-        Assert.Equal(new DateOnly(2026, 1, 30), (await statuses.GetAsync(CancellationToken.None))!.ProcessedToDate);
+        var plan = HistoricalCollectionPlanner.Create(new HistoricalCollectionPlanRequest(request.FromDate, request.ToDate, [request.Symbol], [request.Interval]));
+        Assert.Equal(plan.Chunks.First(x => x.ExpectedSlots > 0).ToDate, (await statuses.GetAsync(CancellationToken.None))!.ProcessedToDate);
         var completed = await service.RunAsync(request, CancellationToken.None);
 
         Assert.Equal("Completed", completed.Status);
-        Assert.Equal(3, source.Calls); // two first-run chunks, then only the failed chunk
+        Assert.Equal(plan.Chunks.Count(x => x.ExpectedSlots > 0) + 1, source.Calls);
     }
 
     private static SmartApiOptions ValidOptions() => new()
@@ -542,15 +573,27 @@ public sealed class SmartApiTests
         {
             Calls++;
             if (Calls == 2) throw new SmartApiException("TEMP", "temporary failure", true);
-            return Task.FromResult<IReadOnlyList<MarketCandle>>([]);
+            var from = NseCalendar.Date(fromLocal);
+            var to = NseCalendar.Date(toLocal);
+            IReadOnlyList<MarketCandle> bars = HistoricalCandleBackfillService.ExpectedStarts(instrument.Symbol, interval, from, to)
+                .Select(x => new MarketCandle(instrument.Symbol, interval, x, 100, 101, 99, 100, 10,
+                    true, CandleDataQuality.HistoricalValidated)).ToArray();
+            return Task.FromResult(bars);
         }
     }
     private sealed class MemoryCandleRepository : IMarketCandleRepository
     {
+        private readonly Dictionary<(string Symbol, CandleInterval Interval, DateTimeOffset Start), MarketCandle> _data = [];
         public Task<IReadOnlyList<MarketCandle>> GetAsync(string symbol, CandleInterval interval, DateTimeOffset fromUtc,
-            DateTimeOffset toUtc, CancellationToken cancellationToken) => Task.FromResult<IReadOnlyList<MarketCandle>>([]);
+            DateTimeOffset toUtc, CancellationToken cancellationToken) => Task.FromResult<IReadOnlyList<MarketCandle>>(_data.Values
+                .Where(x => x.Symbol == symbol && x.Interval == interval && x.StartUtc >= fromUtc && x.StartUtc <= toUtc).ToArray());
         public Task<MarketCandle?> GetLatestAsync(string symbol, CandleInterval interval, CancellationToken cancellationToken) => Task.FromResult<MarketCandle?>(null);
-        public Task<CandleUpsertResult> UpsertAsync(IReadOnlyCollection<MarketCandle> candles, CancellationToken cancellationToken) =>
-            Task.FromResult(new CandleUpsertResult(0, 0));
+        public Task<CandleUpsertResult> UpsertAsync(IReadOnlyCollection<MarketCandle> candles, CancellationToken cancellationToken)
+        {
+            var inserted = 0; var duplicates = 0;
+            foreach (var candle in candles)
+                if (_data.TryAdd((candle.Symbol, candle.Interval, candle.StartUtc), candle)) inserted++; else duplicates++;
+            return Task.FromResult(new CandleUpsertResult(inserted, duplicates));
+        }
     }
 }

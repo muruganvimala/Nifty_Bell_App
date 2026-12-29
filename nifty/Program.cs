@@ -212,6 +212,16 @@ if (!string.IsNullOrWhiteSpace(marketConnection))
     builder.Services.AddScoped<NiftyPrediction.Application.IMarketCandleRepository,
         NiftyPrediction.Infrastructure.EfMarketCandleRepository>();
     builder.Services.AddScoped<IMarketCollectionStatusStore, EfMarketCollectionStatusStore>();
+    var checkpointPath = builder.Configuration["MarketData:HistoricalCheckpointPath"];
+    if (string.IsNullOrWhiteSpace(checkpointPath))
+        checkpointPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "NiftyPrediction", "historical-checkpoints");
+    builder.Services.AddSingleton<IHistoricalCheckpointStore>(_ => new FileHistoricalCheckpointStore(checkpointPath));
+    var rawArchivePath = builder.Configuration["MarketData:HistoricalRawArchivePath"];
+    if (string.IsNullOrWhiteSpace(rawArchivePath))
+        rawArchivePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "NiftyPrediction", "historical-raw");
+    builder.Services.AddSingleton<IHistoricalRawResponseArchive>(_ => new FileHistoricalRawResponseArchive(rawArchivePath));
     builder.Services.AddScoped<HistoricalCandleBackfillService>();
     builder.Services.AddScoped<ILiveCollectorStatusStore, EfLiveCollectorStatusStore>();
     builder.Services.AddSingleton<LiveCandlePersistence>();

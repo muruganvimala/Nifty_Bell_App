@@ -46,6 +46,7 @@ public sealed class EfMarketCandleRepository(MarketDataDbContext db) : IMarketCa
         }
         await db.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        foreach (var entry in db.ChangeTracker.Entries<MarketCandle>().ToArray()) entry.State = EntityState.Detached;
         return new CandleUpsertResult(inserted, skipped);
     }
 }

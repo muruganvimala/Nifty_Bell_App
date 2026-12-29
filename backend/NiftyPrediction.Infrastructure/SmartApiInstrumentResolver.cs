@@ -12,8 +12,9 @@ public sealed class SmartApiInstrumentResolver(
 {
     public async Task<ResolvedInstrument> ResolveAsync(string symbol, CancellationToken cancellationToken)
     {
-        if (!string.Equals(symbol, "NIFTY", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("Only NIFTY 50 is supported.", nameof(symbol));
+        symbol = symbol.Trim().ToUpperInvariant();
+        if (symbol is not ("NIFTY" or "BEL" or "BANKNIFTY" or "PSE"))
+            throw new ArgumentException("Unsupported historical instrument.", nameof(symbol));
         try
         {
             using var response = await http.GetAsync(options.Value.InstrumentMasterUrl,
@@ -23,6 +24,18 @@ public sealed class SmartApiInstrumentResolver(
             using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
             if (document.RootElement.ValueKind != JsonValueKind.Array)
                 throw new SmartApiException("INSTRUMENT_MASTER_INVALID", "SmartAPI instrument master is not an array.");
+            if (symbol != "NIFTY")
+            {
+                try
+                {
+                    return BelUniverse.Resolve(document.RootElement).SingleOrDefault(x => x.Symbol == symbol)
+                        ?? throw new SmartApiException("INSTRUMENT_NOT_FOUND", "Requested NSE instrument missing from master.");
+                }
+                catch (InvalidDataException)
+                {
+                    throw new SmartApiException("INSTRUMENT_MASTER_INVALID", "Ambiguous or invalid NSE master.");
+                }
+            }
             var matches = document.RootElement.EnumerateArray().Where(IsNifty50).ToArray();
             if (matches.Length != 1)
                 throw new SmartApiException("INSTRUMENT_NOT_FOUND", "Instrument master did not resolve one unique NSE NIFTY 50 index.");

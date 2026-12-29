@@ -38,9 +38,10 @@ public sealed class SmartApiHistoricalCandleClient(
     IHistoricalRequestRateLimiter rateLimiter,
     IRetryDelay retryDelay,
     IOptions<SmartApiOptions> options,
-    ILogger<SmartApiHistoricalCandleClient> logger, NseCalendar? calendar = null) : IHistoricalCandleSource
+    ILogger<SmartApiHistoricalCandleClient> logger, NseCalendar? calendar = null,
+    IHistoricalRawResponseArchive? rawArchive = null, int maximumAttempts = 3) : IHistoricalCandleSource
 {
-    private const int MaximumAttempts = 3;
+    private readonly int MaximumAttempts = maximumAttempts is >= 1 and <= 3 ? maximumAttempts : throw new ArgumentOutOfRangeException(nameof(maximumAttempts));
 
     public static SmartApiCandleRequest BuildRequest(ResolvedInstrument instrument, CandleInterval interval,
         DateTimeOffset fromLocal, DateTimeOffset toLocal)
@@ -73,6 +74,8 @@ public sealed class SmartApiHistoricalCandleClient(
             var session = await sessions.GetValidSessionAsync(cancellationToken);
             await rateLimiter.WaitAsync(cancellationToken);
             using var request = CreateRequest(payload, session.JwtToken);
+            var dispatchUtc = DateTimeOffset.UtcNow;
+            logger.LogInformation("Historical dispatch {DispatchUtc:O} {Symbol} {Interval} {From} {To} attempt {Attempt}", dispatchUtc, instrument.Symbol, payload.Interval, payload.FromDate, payload.ToDate, attempt);
             HttpResponseMessage response;
             try { response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken); }
             catch (HttpRequestException exception) when (attempt < MaximumAttempts)
@@ -96,16 +99,18 @@ public sealed class SmartApiHistoricalCandleClient(
                 }
                 if (!response.IsSuccessStatusCode)
                 {
-                    var transient = IsTransient(response.StatusCode);
+                    var responseBody = await response.Content.ReadAsStringAsync(cancellationToken);
+                    var providerError = ParseProviderError(responseBody, session,
+                        options.Value.ApiKey, options.Value.ClientCode, options.Value.Pin, options.Value.TotpSecret, options.Value.Totp);
+                    var transient = IsTransient(response.StatusCode) || (response.StatusCode == HttpStatusCode.Forbidden && IsRateLimit(providerError.ErrorCode, providerError.Message ?? responseBody));
+                    logger.LogWarning("Historical rejection HTTP {Status} at {ReceivedUtc:O}, category {Category}, elapsedMs {Elapsed}", (int)response.StatusCode, DateTimeOffset.UtcNow,
+                        response.StatusCode == HttpStatusCode.Forbidden ? (transient ? "ExplicitThrottle" : "AccessDeniedUnclassified") : transient ? "Transient" : "Permanent", (DateTimeOffset.UtcNow-dispatchUtc).TotalMilliseconds);
                     if (transient && attempt < MaximumAttempts)
                     {
                         logger.LogWarning("SmartAPI candle request returned HTTP {StatusCode} (attempt {Attempt})", (int)response.StatusCode, attempt);
                         await BackoffAsync(attempt, cancellationToken);
                         continue;
                     }
-                    var responseBody = await response.Content.ReadAsStringAsync(cancellationToken);
-                    var providerError = ParseProviderError(responseBody, session,
-                        options.Value.ApiKey, options.Value.ClientCode, options.Value.Pin, options.Value.TotpSecret, options.Value.Totp);
                     var sanitizedBody = JsonSerializer.Serialize(payload);
                     var providerDetail = providerError.Message is null
                         ? $"SmartAPI candle request failed (HTTP {(int)response.StatusCode})."
@@ -118,7 +123,8 @@ public sealed class SmartApiHistoricalCandleClient(
                 if (!document.RootElement.TryGetProperty("status", out var success) || success.ValueKind != JsonValueKind.True)
                 {
                     var errorCode = document.RootElement.TryGetProperty("errorcode", out var code) ? code.GetString() : null;
-                    var isTransient = IsRateLimit(errorCode);
+                    var message = document.RootElement.TryGetProperty("message", out var messageNode) && messageNode.ValueKind == JsonValueKind.String ? messageNode.GetString() : null;
+                    var isTransient = IsRateLimit(errorCode, message);
                     if (isTransient && attempt < MaximumAttempts)
                     {
                         logger.LogWarning("SmartAPI candle request was rate limited (attempt {Attempt})", attempt);
@@ -128,7 +134,14 @@ public sealed class SmartApiHistoricalCandleClient(
                     throw new SmartApiException(string.IsNullOrWhiteSpace(errorCode) ? "HISTORICAL_REJECTED" : errorCode,
                         "SmartAPI rejected the historical candle request.", isTransient);
                 }
+                if (rawArchive is not null)
+                    await rawArchive.ArchiveAsync(new HistoricalRawResponse("AngelOneSmartAPI",
+                        "/rest/secure/angelbroking/historical/v1/getCandleData", instrument.Symbol,
+                        payload.Exchange, payload.SymbolToken, interval, fromLocal, toLocal,
+                        DateTimeOffset.UtcNow, document.RootElement.GetRawText()), cancellationToken);
                 var parsed = ParseCandles(document.RootElement, instrument.Symbol, interval, fromLocal, toLocal, calendar: calendar);
+                if (document.RootElement.TryGetProperty("data", out var rawRows) && rawRows.ValueKind == JsonValueKind.Array && rawRows.GetArrayLength() >= HistoricalCollectionPlanner.ObservedResponseCeiling)
+                    logger.LogWarning("Historical response reached observed row ceiling; coverage must be reconciled before resuming.");
                 var diagnostics = parsed.Diagnostics;
                 logger.LogInformation(
                     "SmartAPI historical candle rows classified: accepted {AcceptedCandles}, invalid row shape {InvalidRowShape}, invalid timestamps {InvalidTimestamps}, outside requested dates {OutsideRequestedDateRange}, out of session {OutOfSession}, invalid interval alignment {InvalidIntervalAlignment}, invalid OHLC {InvalidOhlc}, duplicates {DuplicateCandles}, unfinished {UnfinishedCandles}",
@@ -190,13 +203,13 @@ public sealed class SmartApiHistoricalCandleClient(
             var localTime = localTimestamp.TimeOfDay;
             var sessionStart = TimeZoneInfo.ConvertTime(NseCalendar.Open(localDate), IndiaTimeZone).TimeOfDay;
             var sessionEnd = TimeZoneInfo.ConvertTime(NseCalendar.Close(localDate,symbol), IndiaTimeZone).TimeOfDay;
-            if (!calendar.IsTradingDay(localDate) || localTime < sessionStart || localTime >= sessionEnd)
+            if (!calendar.IsTradingDay(localDate) || !NseCalendar.Windows(localDate,symbol).Any(w => timestampUtc >= w.Start && timestampUtc < w.End))
             {
                 outOfSession++;
                 continue;
             }
 
-            if ((localTime - sessionStart).Ticks % intervalTicks != 0)
+            if (!NseCalendar.Contains(timestampUtc,symbol,(int)interval))
             {
                 invalidIntervalAlignment++;
                 continue;
@@ -326,8 +339,12 @@ public sealed class SmartApiHistoricalCandleClient(
         _ => throw new FormatException("Invalid decimal value.")
     };
 
-    private static bool IsTransient(HttpStatusCode status) => status is HttpStatusCode.RequestTimeout or HttpStatusCode.TooManyRequests or HttpStatusCode.Forbidden || (int)status >= 500;
-    private static bool IsRateLimit(string? code) => code?.Contains("RATE", StringComparison.OrdinalIgnoreCase) == true || code?.Contains("ACCESS", StringComparison.OrdinalIgnoreCase) == true;
+    // 403 indicates entitlement/IP/configuration rejection and must stop promptly.
+    private static bool IsTransient(HttpStatusCode status) => status is HttpStatusCode.RequestTimeout or HttpStatusCode.TooManyRequests || (int)status >= 500;
+    public static bool IsRateLimit(string? code, string? message) =>
+        (code?.Contains("RATE_LIMIT", StringComparison.OrdinalIgnoreCase) == true) ||
+        (message?.Contains("rate limit", StringComparison.OrdinalIgnoreCase) == true) ||
+        (message?.Contains("too many requests", StringComparison.OrdinalIgnoreCase) == true);
 
     private static readonly TimeZoneInfo IndiaTimeZone = ResolveIndiaTimeZone();
 

@@ -12,8 +12,12 @@ public interface IRetryDelay
 
 public sealed class ExponentialBackoffDelay(TimeProvider timeProvider) : IRetryDelay
 {
-    public Task WaitAsync(int attempt, CancellationToken cancellationToken) =>
-        Task.Delay(TimeSpan.FromSeconds(Math.Min(30, Math.Pow(2, attempt))), timeProvider, cancellationToken);
+    public Task WaitAsync(int attempt, CancellationToken cancellationToken)
+    {
+        var ceiling = Math.Min(30, Math.Pow(2, Math.Clamp(attempt, 1, 10)));
+        var seconds = ceiling * (0.75 + Random.Shared.NextDouble() * 0.5);
+        return Task.Delay(TimeSpan.FromSeconds(seconds), timeProvider, cancellationToken);
+    }
 }
 
 public sealed class HistoricalRequestRateLimiter(TimeProvider timeProvider) : IHistoricalRequestRateLimiter
