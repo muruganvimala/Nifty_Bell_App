@@ -251,7 +251,7 @@ public sealed partial class BelDepthTests
         var q=Quote(2);
         r.Push(type switch
         {
-            "sequence"=>q with { SequenceNumber=10 },
+            "sequence"=>q with { SequenceNumber=null },
             "order"=>Quote(0),
             "partial"=>q with {AskLevels=[],DataQuality=MarketDepthQuality.PARTIAL},
             "session"=>q with {ExchangeTimestampUtc=T.AddDays(1),ReceivedTimestampUtc=T.AddDays(1)},

@@ -57,7 +57,10 @@ public sealed class ParquetArchiveBackgroundWorker(ArchiveOptions options,BelMar
                     foreach(var d in derivative?Array.Empty<DiagnosticRow>():diagnostics)
                     {
                         if (d.Reason=="DUPLICATE") m.DuplicateCount+=d.Count;
-                        else if (d.Reason is "INVALID" or "OUT_OF_ORDER" or "STALE" or "PARTIAL") m.InvalidCount+=d.Count;
+                        else if (d.Reason is "INVALID" or "OUT_OF_ORDER" or "STALE" or "PARTIAL" ||
+                            d.Reason.StartsWith("INVALID_",StringComparison.Ordinal) ||
+                            d.Reason.StartsWith("OUT_OF_ORDER_",StringComparison.Ordinal) ||
+                            d.Reason.StartsWith("STALE_",StringComparison.Ordinal)) m.InvalidCount+=d.Count;
                         else if (d.Reason is "QUEUE_OVERFLOW" or "DEPTH_GAP" or "RECONNECT" or "ARCHIVE_GAP")
                         {
                             m.GapCount+=d.Count;

@@ -14,10 +14,13 @@ namespace NiftyPrediction.Infrastructure;
 // One decoder per subscription. Only the equity has a meaningful traded quantity.
 public sealed class BelQuoteDecoder(IReadOnlyDictionary<string,string> symbols, DateTimeOffset subscribed)
 {
-    private readonly Dictionary<string,(DateTimeOffset Time,long Seq,long Total)> _previous = new();
+    private readonly Dictionary<string,(DateTimeOffset Time,long Seq,long Total,long Price)> _previous = new();
+    private long indexOrdinal;
+    public (DateTimeOffset Time,long Sequence,long CumulativeVolume)? LastPreOpenBaseline {get;private set;}
 
     public MarketTick? Decode(ReadOnlySpan<byte> frame, DateTimeOffset now)
     {
+        LastPreOpenBaseline=null;
         if (frame.Length < 75 || frame[0] != 2 || frame[1] != 1) return null;
         var token = Encoding.ASCII.GetString(frame[2..27]).TrimEnd('\0',' ');
         if (!symbols.TryGetValue(token, out var symbol)) return null;
@@ -28,18 +31,29 @@ public sealed class BelQuoteDecoder(IReadOnlyDictionary<string,string> symbols, 
         if (price <= 0 || ms <= 0 || ms > now.ToUnixTimeMilliseconds() || (symbol == "BEL" && total < 0)) return null;
         var time = DateTimeOffset.FromUnixTimeMilliseconds(ms);
         var open = NseCalendar.Open(NseCalendar.Date(now));
-        if (time < open || time >= NseCalendar.Close(NseCalendar.Date(now),symbol)) return null;
-        decimal? delta = null;
-        if (_previous.TryGetValue(token, out var prev) && prev.Time >= open)
+        if (time < open)
         {
-            if (time < prev.Time || (time == prev.Time && seq <= prev.Seq)) return null;
+            // Keep an actual pre-open buffer-period cumulative baseline, never count auction volume as CTS volume.
+            if(symbol=="BEL" && subscribed<=open && time>=open.AddMinutes(-1) &&
+                (!_previous.TryGetValue(token,out var prior) || time>prior.Time || time==prior.Time && seq>prior.Seq))
+            {
+                _previous[token]=(time,seq,total,price);
+                LastPreOpenBaseline=(time,seq,total);
+            }
+            return null;
+        }
+        if(time>=NseCalendar.Close(NseCalendar.Date(now),symbol)) return null;
+        decimal? delta = null;
+        if (_previous.TryGetValue(token, out var prev) && prev.Time >= open.AddMinutes(-1))
+        {
+            // Index feed sequence numbers are not available under the SmartAPI contract.
+            if (time < prev.Time || time==prev.Time && (symbol=="BEL"?seq<=prev.Seq:price==prev.Price)) return null;
             if (symbol == "BEL" && total >= prev.Total && ms/60000 - prev.Time.ToUnixTimeMilliseconds()/60000 <= 1)
                 delta = total - prev.Total;
         }
-        else if (symbol == "BEL" && subscribed <= open && time < open.AddMinutes(1))
-            delta = total;
-        _previous[token] = (time,seq,total);
-        return new MarketTick(symbol, time, price/100m, delta, $"{token}:{ms}:{seq}", seq);
+        _previous[token] = (time,seq,total,price);
+        return symbol=="BEL"?new MarketTick(symbol,time,price/100m,delta,$"{token}:{ms}:{seq}",seq):
+            new MarketTick(symbol,time,price/100m,null,$"{token}:{ms}:{now.UtcTicks}:{++indexOrdinal}");
     }
 }
 
@@ -47,7 +61,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
     IMarketWebSocketConnectionFactory factory, IOptions<SmartApiOptions> options, NseCalendar calendar,
     IServiceScopeFactory scopes, ILogger<BelLiveCollector> log, IBelMarketDepthService depth,
     BelDerivativesService? derivatives=null,DerivativeOptions? settings=null,
-    BelObservationSchedule? schedule=null,ObservationSignals? signals=null) : BackgroundService
+    BelObservationSchedule? schedule=null,ObservationSignals? signals=null,IMarketDataArchive? archive=null) : BackgroundService
 {
     private readonly Channel<MarketCandle> _queue = Channel.CreateBounded<MarketCandle>(1024);
 
@@ -64,7 +78,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 var day = NseCalendar.Date(now);
                 var open = NseCalendar.Open(day);
                 var close=NseCalendar.FeedClose(day,derivatives?.Enabled==true);
-                if ((signals?.Session==null || signals.Session==day && now>=open) && calendar.IsTradingDay(day) && now >= open.AddMinutes(-2) && now < close)
+                if ((signals?.Session==null || signals.Session==day) && calendar.IsTradingDay(day) && now >= open.AddMinutes(-2) && now < close)
                 {
                     try { signals?.Bel.State("AUTHENTICATING",now);await StreamAsync(close.AddSeconds(5), ct);pause=1; }
                     catch (Exception ex) when (!ct.IsCancellationRequested)
@@ -89,6 +103,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
         var symbols = (await master.ResolveAsync(stop))
             .Where(x => x.Symbol != "NIFTY" || !cfg.LiveCollectorEnabled)
             .ToDictionary(x => x.Token, x => x.Symbol);
+        log.LogInformation("BEL quote subscription symbols: {Symbols}",string.Join(",",symbols.Values.Order()));
         var processors = symbols.Values.ToDictionary(s => s,
             s => new MarketTickProcessor(new OneMinuteAggregator(calendar:calendar, symbol:s),new FiveMinuteAggregator()));
         var session = await sessions.GetValidSessionAsync(stop);
@@ -113,6 +128,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
         signals?.Bel.State("CONNECTED",DateTimeOffset.UtcNow);
         long lastFrame=Environment.TickCount64;
         var decoder = new BelQuoteDecoder(symbols, DateTimeOffset.UtcNow);
+        var auctionSegment=Guid.NewGuid().ToString("N");
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(stop);
         var ct = linked.Token;
         void Queue(MarketTickProcessorResult result)
@@ -151,6 +167,24 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                     continue;
                 }
                 var now = DateTimeOffset.UtcNow;
+                // CAS is archived as genuine raw cash observations only, isolated from candle/microstructure features.
+                if(archive?.Enabled==true && frame.Payload.Length is 123 or 379 && frame.Payload[1]==1 &&
+                    frame.Payload[0] is 2 or 3 && NseCalendar.Auction(NseCalendar.Date(now),true) is {} auction)
+                {
+                    var token=Encoding.ASCII.GetString(frame.Payload,2,25).TrimEnd('\0',' ');
+                    var milliseconds=BinaryPrimitives.ReadInt64LittleEndian(frame.Payload.AsSpan(35));
+                    var cashClose=NseCalendar.Close(NseCalendar.Date(now));
+                    if(symbols.GetValueOrDefault(token)=="BEL" && milliseconds>=cashClose.ToUnixTimeMilliseconds() &&
+                        milliseconds<auction.End.ToUnixTimeMilliseconds() && milliseconds<=now.ToUnixTimeMilliseconds())
+                    {
+                        var observed=DateTimeOffset.FromUnixTimeMilliseconds(milliseconds);
+                        archive.TryAppend(new(null,null,null,null,null,[],now,Regime:new("cash_auction_observations",observed,now,
+                            "UNVERIFIED_AUCTION_FIELDS", "SmartAPI",auctionSegment,new {InstrumentToken=token,Mode=frame.Payload[0],
+                                Phase=observed<auction.Start?"TRANSITION":"AUCTION",RawPacket=Convert.ToBase64String(frame.Payload)},
+                            "INDICATIVE_AND_MATCHED_FIELDS_UNVERIFIED")));
+                        continue;
+                    }
+                }
                 if(frame.Payload.Length>1 && frame.Payload[1]==2)
                 {
                     if(!Volatile.Read(ref rejected)) research?.Submit(frame.Payload,null,now);
@@ -163,10 +197,18 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                 }
                 if (decoder.Decode(frame.Payload, now) is { } tick)
                 {
+                    if(tick.Symbol=="BEL" && archive?.Enabled==true)
+                        archive.TryAppend(new(null,null,null,null,null,[],now,Regime:new("cash_quote_observations",tick.TimestampUtc,now,
+                            tick.IncrementalVolume==null?"VOLUME_UNAVAILABLE":"OBSERVED","SmartAPI.Quote",auctionSegment,
+                            new {Tick=tick,CumulativeVolume=BinaryPrimitives.ReadInt64LittleEndian(frame.Payload.AsSpan(67))},
+                            tick.IncrementalVolume==null?"NO_VERIFIED_VOLUME_BASELINE":null)));
                     if(tick.Symbol=="BEL") signals?.Bel.Tick(tick.TimestampUtc);
                     if(tick.Symbol=="BEL" && !Volatile.Read(ref rejected)) research?.Submit(null,tick,now);
                     Queue(processors[tick.Symbol].Process(tick, now));
                 }
+                else if(archive?.Enabled==true && decoder.LastPreOpenBaseline is {} baseline)
+                    archive.TryAppend(new(null,null,null,null,null,[],now,Regime:new("cash_quote_observations",baseline.Time,now,
+                        "PREOPEN_BASELINE","SmartAPI.Quote",auctionSegment,new {baseline.Sequence,baseline.CumulativeVolume},null)));
             }
         }
         async Task Timer()
@@ -192,6 +234,7 @@ public sealed class BelLiveCollector(BelUniverse master, ISmartApiSessionProvide
                     var universe=research.Contracts;
                     if(universe==null && seconds%60==0 && (refresh==null || refresh.IsCompleted))
                         refresh=Refresh();
+                    if(now>=NseCalendar.Close(NseCalendar.Date(now))) continue; // retain authorized NFO subscriptions to their own close
                     var changes=plan.Changes(universe,research.SpotForPlan,
                         symbols.Count+(depth.Enabled?1:0)+(cfg.LiveCollectorEnabled?1:0));
                     research.Monitor(plan.Active);

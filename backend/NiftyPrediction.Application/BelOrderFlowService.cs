@@ -64,8 +64,7 @@ public sealed class BelOrderFlowService(OrderFlowOptions options, IOrderFlowImba
                 (exchange==0 && b.SequenceNumber==null && p.SequenceNumber==null)) return;
             else if (dt<0 || dt>options.MaximumSnapshotGapMilliseconds ||
                 exchange>options.MaximumSnapshotGapMilliseconds ||
-                b.SequenceNumber.HasValue!=p.SequenceNumber.HasValue ||
-                b.SequenceNumber-p.SequenceNumber>1) Reset("DISCONTINUITY");
+                b.SequenceNumber.HasValue!=p.SequenceNumber.HasValue) Reset("DISCONTINUITY");
         }
         if (_previous is not {} prior) { _previous=b; return; }
 

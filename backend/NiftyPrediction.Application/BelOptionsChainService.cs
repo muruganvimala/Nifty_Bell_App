@@ -107,10 +107,14 @@ public sealed class BelOptionsChainService(DerivativeOptions o):IBelOptionsChain
     private readonly BelOptionsPositioningCalculator calc=new(o);
     public OptionsFeatures[] Calculate(BelExpiryInformation master,DerivativeTape tape,DateTimeOffset at,BelDerivativeInstrument[]? monitored=null)
     {
-        if(!o.EnableOptions || tape.Price(master.Cash,at) is not {} spot) return [];
-        var legs=monitored==null?Assembler.Select(master,spot,false):monitored.Intersect(master.Options).ToArray();
+        if(!o.EnableOptions) return [];
+        var current=tape.Price(master.Cash,at);
+        // Retain the monitored contract inventory when cash is stale; never label its ATM reference fresh.
+        var spot=current??(monitored!=null?tape.At(master.Cash,at)?.LastTradedPrice:null);
+        if(spot==null) return [];
+        var legs=monitored==null?Assembler.Select(master,spot.Value,false):monitored.Intersect(master.Options).ToArray();
         return legs.GroupBy(i=>i.ExpiryDate).Select(g=>{
-            var chain=Assembler.Build(master,g.ToArray(),tape,spot,at);
+            var chain=Assembler.Build(master,g.ToArray(),tape,spot.Value,at) with {SpotFresh=current!=null};
             decimal? Iv(DateOnly? day,decimal strike,string side,int minutes=0)
             {
                 var i=legs.FirstOrDefault(x=>x.ExpiryDate==day && x.StrikePrice==strike && x.OptionType==side);

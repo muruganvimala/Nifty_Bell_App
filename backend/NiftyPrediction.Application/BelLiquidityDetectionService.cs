@@ -49,7 +49,7 @@ public sealed class BelLiquidityDetectionService(LiquidityOptions options,OrderF
             if (_previous is {} old && (flow==null || flow.PreviousExchangeTimestampUtc!=old.ExchangeTimestampUtc ||
                 flow.PreviousSequenceNumber!=old.SequenceNumber || at<old.ReceivedTimestampUtc ||
                 book.ExchangeTimestampUtc<old.ExchangeTimestampUtc ||
-                book.SequenceNumber-old.SequenceNumber!=1 && (book.SequenceNumber!=null || old.SequenceNumber!=null) ||
+                book.SequenceNumber.HasValue!=old.SequenceNumber.HasValue || book.SequenceNumber<=old.SequenceNumber ||
                 NseCalendar.Date(at)!=NseCalendar.Date(old.ReceivedTimestampUtc) ||
                 (at-old.ReceivedTimestampUtc).TotalMilliseconds>flowOptions.MaximumSnapshotGapMilliseconds))
                 Reset("SEGMENT_BREAK");

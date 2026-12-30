@@ -38,6 +38,22 @@ public sealed partial class BelDepthTests
     private static ArchiveOptions Temporary()=>new(){Enabled=true,CaptureMode="synthetic",
         RootPath=Path.Combine(Path.GetTempPath(),"bel-5a-tests",Guid.NewGuid().ToString("N"))};
 
+    [Fact]
+    public async Task AuctionArchiveDoesNotCreateContinuousDepthRows()
+    {
+        using var h=new Harness();
+        var at=NseCalendar.Close(new(2026,12,30)).AddMinutes(2);
+        await h.Worker.StartAsync(default);
+        Assert.True(h.Archive.TryAppend(new(null,null,null,null,null,[],at,Regime:new("cash_auction_observations",
+            at,at,"UNVERIFIED_AUCTION_FIELDS","SmartAPI","auction",new {Phase="AUCTION"},"INDICATIVE_AND_MATCHED_FIELDS_UNVERIFIED"))));
+        await h.Worker.StopAsync(default);
+        var (folder,manifest)=Assert.Single(h.Store.Scan());
+        Assert.Equal("cash_auction_observations",manifest.Dataset);
+        Assert.Equal("BEL-CASH-OBS-1",manifest.FeatureVersion);
+        var part=Assert.Single(manifest.Files);
+        Assert.IsType<RegimeRow>(Assert.Single(await h.Files.ReadAsync(folder,manifest,part,default)));
+    }
+
     [Theory]
     [InlineData("Snappy")]
     [InlineData("Zstd")]

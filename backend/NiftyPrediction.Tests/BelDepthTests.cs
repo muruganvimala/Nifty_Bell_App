@@ -130,6 +130,25 @@ public sealed partial class BelDepthTests
     }
 
     [Fact]
+    public void CashAuctionAndStockDerivativeCloseAreIndependent()
+    {
+        var day=new DateOnly(2026,12,30);
+        var close=NseCalendar.Close(day);
+        var cash=Parser();
+        Assert.Equal(MarketDepthQuality.VALID,cash.Parse(Packet(7,close.AddSeconds(-1)),close.AddSeconds(-1),out _,out _));
+        Assert.Equal(MarketDepthQuality.MARKET_CLOSED,cash.Parse(Packet(8,close),close,out _,out _));
+        var nfo=new SmartApiMarketDepthParser("123",new(),Defaults,2);
+        var at=close.AddMinutes(10);
+        var p=Packet(9,at);p[1]=2;
+        Assert.Equal(MarketDepthQuality.VALID,nfo.Parse(p,at,out _,out _));
+        var derivativeClose=NseCalendar.FuturesClose(day);
+        p=Packet(10,derivativeClose);p[1]=2;
+        Assert.Equal(MarketDepthQuality.MARKET_CLOSED,nfo.Parse(p,derivativeClose,out _,out _));
+        Assert.Equal(MarketDepthQuality.INVALID,cash.Parse([3],close,out _,out _));
+        Assert.Equal("INVALID_LENGTH",cash.LastRejectionReason);
+    }
+
+    [Fact]
     public void MeasuresActualLevelsAndSeparatesProviderTotals()
     {
         var m=Calc.Calculate(Book());
@@ -279,8 +298,8 @@ public sealed partial class BelDepthTests
         var status=service.Read().Status;
         Assert.Equal(1,status.PacketCounts["DUPLICATE"]);
         Assert.Equal(1,status.PacketCounts["OUT_OF_ORDER"]);
-        Assert.Equal(1,status.Gaps);
-        Assert.All(service.Read().Statistics,x=>Assert.Equal(1,x.ValidObservationCount));
+        Assert.Equal(0,status.Gaps);
+        Assert.All(service.Read().Statistics,x=>Assert.Equal(2,x.ValidObservationCount));
         clock.Now=T.AddSeconds(4);
         Assert.Equal("STALE",service.Read().Status.Classification);
         Assert.Null(service.Read().Snapshot);
@@ -294,6 +313,9 @@ public sealed partial class BelDepthTests
         Assert.All(service.Read().Statistics,x=>Assert.Equal(1,x.ValidObservationCount));
         service.TrySubmit([3],clock.Now);
         await WaitFor(()=>service.Read(false).Status.ProcessingErrors==1);
+        Assert.NotNull(service.Read().Snapshot);
+        Assert.Equal(MarketDepthQuality.INVALID,service.Read().Status.LastPacketQuality);
+        clock.Now=clock.Now.AddSeconds(4);
         Assert.Null(service.Read().Snapshot);
         await service.StopAsync(default);
         Assert.False(service.TrySubmit(Packet(),clock.Now));

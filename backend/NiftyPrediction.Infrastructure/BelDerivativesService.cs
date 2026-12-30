@@ -51,6 +51,7 @@ public sealed class BelDerivativesService(DerivativeOptions o,IBelDerivativeInst
     private readonly Dictionary<BelDerivativeInstrument,SmartApiMarketDepthParser> parsers=[];
     private readonly BelDerivativesDivergenceService divergence=new(o);
     private readonly DerivativeTape tape=new(o,calendar);
+    private readonly object tapeGate=new();
     private volatile DerivativeView? latest;
     private volatile BelDerivativeInstrument[]? monitored;
     public void Monitor(BelDerivativeInstrument[] instruments)=>monitored=instruments;
@@ -58,26 +59,30 @@ public sealed class BelDerivativesService(DerivativeOptions o,IBelDerivativeInst
     private int peak;
     private string segment=Guid.NewGuid().ToString("N");
     private volatile string? reason;
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string,long> rejectionReasons=new();
+    private volatile DerivativeRejection? lastRejection;
     public bool Enabled=>o.Enabled;
     public decimal? SpotForPlan=>latest?.Spot is {} s && tape.Quality(s,clock.GetUtcNow()).FreshQuote?s.LastTradedPrice:null;
     public int Planned {get;set;}
     public int Throttle=>o.SubscriptionSeconds;
     public BelExpiryInformation? Contracts=>Enabled?resolver.Resolve(clock.GetUtcNow()):null;
     public BelDerivativesDiagnostics Stats=>new(Interlocked.Read(ref accepted),Interlocked.Read(ref rejected),
-        Interlocked.Read(ref lost),queue.Reader.Count,peak,Planned,Interlocked.Read(ref archiveDrops),reason);
+        Interlocked.Read(ref lost),queue.Reader.Count,peak,Planned,Interlocked.Read(ref archiveDrops),reason)
+        {RejectionCounts=new Dictionary<string,long>(rejectionReasons),LastRejection=lastRejection};
     public DerivativeView? Latest
     {
         get
         {
-            var v=latest;
-            var now=clock.GetUtcNow();
-            return Enabled && v!=null && now>=v.DecisionUtc && (now-v.DecisionUtc).TotalSeconds<=o.QuoteSeconds &&
-                (v.Spot==null || (now-v.Spot.ExchangeTimestampUtc).TotalSeconds<=o.QuoteSeconds) &&
-                (v.Futures.Current is not {Quality.FreshQuote:true} current ||
-                    (now-current.Quote.ExchangeTimestampUtc).TotalSeconds<=o.QuoteSeconds) &&
-                !v.Options.Any(x=>x.Chain.Contracts.Any(c=>c.Quality?.FreshQuote==true &&
-                    (now-c.Quote!.ExchangeTimestampUtc).TotalSeconds>o.QuoteSeconds)) &&
-                Contracts is {} c && c.MasterAvailableAtUtc<=v.DecisionUtc && seen==Interlocked.Read(ref epoch)?v:null;
+            lock(tapeGate)
+            {
+                var v=latest;
+                var now=clock.GetUtcNow();
+                if(!Enabled || v==null || now<v.DecisionUtc || Contracts is not {} c ||
+                    c.MasterAvailableAtUtc>now || seen!=Interlocked.Read(ref epoch)) return null;
+                var f=futures.Calculate(c,tape,now);
+                var chains=options.Calculate(c,tape,now,monitored);
+                return new(now,tape.Fresh(c.Cash,now),f,chains,divergence.Detect(f,chains.FirstOrDefault(),v.Divergence.Context,now));
+            }
         }
     }
     public void Disconnect(string why="DISCONNECTED")
@@ -101,9 +106,11 @@ public sealed class BelDerivativesService(DerivativeOptions o,IBelDerivativeInst
         if(o.EnableArchive && archive.Enabled && !archive.TryAppend(new(null,null,null,null,null,[],at,
             Derivative:new(dataset,q,expiry,value,quality,missing,segment)))) Interlocked.Increment(ref archiveDrops);
     }
-    private void Reject(string why)
+    private void Reject(string why,string? token=null,long? exchangeMilliseconds=null,long? sequence=null,DateTimeOffset? received=null)
     {
         reason=why;
+        rejectionReasons.AddOrUpdate(why,1,(_,value)=>value+1);
+        lastRejection=new(why,token,exchangeMilliseconds,sequence,received??clock.GetUtcNow());
         Interlocked.Increment(ref rejected);
         Save("derivatives_diagnostics",null,null,Stats,"UNAVAILABLE",why,clock.GetUtcNow());
     }
@@ -112,14 +119,15 @@ public sealed class BelDerivativesService(DerivativeOptions o,IBelDerivativeInst
         if(w.Spot is {} s && s.Symbol=="BEL")
             return new(m.Cash,s.TimestampUtc,w.Received,clock.GetUtcNow(),null,s.Price,null,null,
                 null,null,null,null,s.SequenceNumber,"SmartAPI.Quote");
-        if(w.Payload is not {Length:379} p) return null;
+        if(w.Payload is not {Length:379} p) { Reject("INVALID_LENGTH");return null; }
         var token=Encoding.ASCII.GetString(p,2,25).TrimEnd(' ','\0');
         var i=m.Futures.Concat(m.Options).FirstOrDefault(x=>x.InstrumentToken==token);
-        if(i==null || (i.OptionType==null?!o.EnableFutures:!o.EnableOptions)) return null;
+        if(i==null || (i.OptionType==null?!o.EnableFutures:!o.EnableOptions)) {Reject("INVALID_INSTRUMENT_IDENTITY");return null;}
         if(!parsers.TryGetValue(i,out var parser))
             parsers[i]=parser=new(token,calendar,new(){StaleAfterMilliseconds=o.QuoteSeconds*1000},2);
         var result=parser.Parse(p,w.Received,out var book,out _);
-        if(book==null) { Reject(result.ToString());return null; }
+        if(book==null) { Reject(parser.LastRejectionReason??result.ToString(),i.InstrumentToken,
+            BinaryPrimitives.ReadInt64LittleEndian(p.AsSpan(35)),BinaryPrimitives.ReadInt64LittleEndian(p.AsSpan(27)),w.Received);return null; }
         long trade=BinaryPrimitives.ReadInt64LittleEndian(p.AsSpan(123));
         long oi=BinaryPrimitives.ReadInt64LittleEndian(p.AsSpan(131));
         DateTimeOffset? last=trade<=0?null:trade<10000000000?DateTimeOffset.FromUnixTimeSeconds(trade):
@@ -141,7 +149,8 @@ public sealed class BelDerivativesService(DerivativeOptions o,IBelDerivativeInst
         var before=rejected;
         var q=Decode(w,m);
         if(q==null) {if(rejected==before) Reject("INVALID_PACKET");return;}
-        if(tape.Add(q) is {} error) {Reject(error);return;}
+        if(tape.Add(q) is {} error) {Reject(tape.RejectionReason??error,q.Instrument.InstrumentToken,
+            q.ExchangeTimestampUtc.ToUnixTimeMilliseconds(),q.SequenceNumber,q.ReceivedTimestampUtc);return;}
         var micro=depth?.Enabled==true?depth.CaptureContext():null;
         var at=clock.GetUtcNow();
         var f=futures.Calculate(m,tape,at);
@@ -176,7 +185,7 @@ public sealed class BelDerivativesService(DerivativeOptions o,IBelDerivativeInst
     {
         await foreach(var w in queue.Reader.ReadAllAsync(ct))
         {
-            try { Process(w); }
+            try { lock(tapeGate) Process(w); }
             catch(Exception ex) when(ex is not OutOfMemoryException) { Reject("PROCESSING_ERROR"); }
         }
     }

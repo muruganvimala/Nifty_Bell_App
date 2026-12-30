@@ -13,8 +13,12 @@ public sealed class BelGapRecovery(IMarketCandleRepository repo,NseCalendar cale
             throw new ArgumentException("Expected a completed configured trading day");
         var open=NseCalendar.Open(day);
         var rows=await repo.GetAsync("BEL",CandleInterval.OneMinute,open,NseCalendar.Close(day).AddMinutes(-1),ct);
-        var missing=Enumerable.Range(0,NseCalendar.Minutes(day)).Select(i=>open.AddMinutes(i)).Except(rows.Select(x=>x.StartUtc)).ToHashSet();
-        if(!apply || missing.Count==0) return new {day,Apply=false,Missing=missing.Order().ToArray()};
+        var expected=NseCalendar.Windows(day).SelectMany(w=>Enumerable.Range(0,(int)(w.End-w.Start).TotalMinutes)
+            .Select(i=>w.Start.AddMinutes(i))).ToHashSet();
+        var missing=expected.Except(rows.Select(x=>x.StartUtc)).ToHashSet();
+        var invalid=rows.Where(c=>expected.Contains(c.StartUtc) && !ObservationReport.Eligible(c))
+            .Select(c=>c.StartUtc).Distinct().Order().ToArray();
+        if(!apply || missing.Count==0) return new {day,Apply=false,Missing=missing.Order().ToArray(),InvalidExisting=invalid};
         var instrument=(await universe.ResolveAsync(ct)).Single(x=>x.Symbol=="BEL" && x.Exchange=="NSE");
         var start=open.ToOffset(TimeSpan.FromMinutes(330));
         var result=await source.GetAsync(instrument,CandleInterval.OneMinute,start,NseCalendar.Close(day).ToOffset(start.Offset),ct);

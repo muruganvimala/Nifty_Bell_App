@@ -3,7 +3,7 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^\d{4}-\d{2}-\d{2}$')][string]$RegularSession,
     [switch]$EntitlementsConfirmed,[switch]$ArchiveApproved,[switch]$PersistenceApproved,
-    [switch]$Futures,[switch]$Options,[switch]$Schedule,[switch]$PlanOnly
+    [switch]$Futures,[switch]$Options,[switch]$Schedule,[switch]$PlanOnly,[switch]$V3Prospective,[switch]$Phase6BReport
 )
 . "$PSScriptRoot\NiftySystem.Common.ps1"
 $day=[datetime]::ParseExact($RegularSession,'yyyy-MM-dd',[cultureinfo]::InvariantCulture)
@@ -12,6 +12,8 @@ $start=[TimeZoneInfo]::ConvertTimeToUtc($day.AddHours(8).AddMinutes(55),$zone)
 $calendar=Get-Content -Raw -LiteralPath "$PSScriptRoot\backend\NiftyPrediction.Application\nse-sessions.json" | ConvertFrom-Json
 $kind=$calendar.days.$RegularSession
 if($kind -notin @('regular','cas1','cas2')){throw 'Unverified, closed or special date. Regular sessions only.'}
+if($V3Prospective -and $RegularSession -le '2026-12-29'){throw 'V3 requires a post-freeze session'}
+if($Phase6BReport -and (!$V3Prospective -or $RegularSession -ne '2026-12-30')){throw 'Phase 6B report is restricted to the approved one-day V3 session'}
 $hours=$calendar.hours.$kind
 $end=if($Futures -or $Options){$hours.derivatives}else{$hours.index}
 $close=$start.AddMinutes($end-535+2)
@@ -20,7 +22,7 @@ $archive='D:\MarketDataArchive'
 $reports=Join-Path $runtime 'reports'
 $name="BEL-Research-$RegularSession"
 if($PlanOnly){
-    [pscustomobject]@{Task=$name;ScheduledUtc=$start;ShutdownUtc=$close;ArchiveExists=(Test-Path -LiteralPath $archive -PathType Container);Mode='PLAN_ONLY'}
+    [pscustomobject]@{Task=$name;ScheduledUtc=$start;ShutdownUtc=$close;ArchiveExists=(Test-Path -LiteralPath $archive -PathType Container);Mode='PLAN_ONLY';V3=$V3Prospective.IsPresent}
     return
 }
 if(!$EntitlementsConfirmed -or !$ArchiveApproved -or !$PersistenceApproved){
@@ -32,6 +34,8 @@ if($Schedule){
     $argsText='-NoProfile -NonInteractive -WindowStyle Hidden -File "'+$PSCommandPath+'" -RegularSession '+$RegularSession+' -EntitlementsConfirmed -PersistenceApproved -ArchiveApproved'
     if($Futures){$argsText+=' -Futures'}
     if($Options){$argsText+=' -Options'}
+    if($V3Prospective){$argsText+=' -V3Prospective'}
+    if($Phase6BReport){$argsText+=' -Phase6BReport'}
     $action=New-ScheduledTaskAction -Execute "$PSHOME\powershell.exe" -Argument $argsText -WorkingDirectory $PSScriptRoot
     $trigger=New-ScheduledTaskTrigger -Once -At $start.ToLocalTime()
     $settings=New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Hours 8) -MultipleInstances IgnoreNew
@@ -48,7 +52,7 @@ function Write-BelCheckpoint($Stage,$Stats=$null){
 }
 Write-BelCheckpoint 'STARTING'
 try{
-    & "$PSScriptRoot\Start-NiftySystem.ps1" -Mode LiveObservation -RegularSession $RegularSession -PersistenceApproved -Depth -ArchiveApproved -Prospective -Futures:$Futures -Options:$Options -StopAllAtClose
+    & "$PSScriptRoot\Start-NiftySystem.ps1" -Mode LiveObservation -RegularSession $RegularSession -PersistenceApproved -Depth -ArchiveApproved -Prospective -V3Prospective:$V3Prospective -Futures:$Futures -Options:$Options -StopAllAtClose
     $run=Read-NiftyState
     $api=$run.Processes|Where-Object Port -eq 5193
     if(!$api -or !$api.Identity){throw 'No owned API'}
@@ -60,7 +64,7 @@ try{
         }
         try{
             $s=Invoke-RestMethod $apiUrl -TimeoutSec 6 -MaximumRedirection 0
-            Write-BelCheckpoint 'SAMPLE' ($s|Select-Object state,checkedUtc,cpuPercent,memoryBytes,research,featureDrops,archive,sql,python,signalR,predictionFailures)
+            Write-BelCheckpoint 'SAMPLE' ($s|Select-Object state,checkedUtc,cpuPercent,memoryBytes,research,researchV3,featureDrops,archive,sql,python,signalR,predictionFailures,nifty,bel,depth,obiSnapshots,ofi,liquidity,derivatives,coverage)
         }catch{Write-BelCheckpoint 'HEALTH_UNAVAILABLE'}
         Start-Sleep -Seconds 30
     }
@@ -71,13 +75,28 @@ try{
     if(!$daily.SqlComplete -or !$daily.ManifestsAvailable -or !$daily.System.Research.Enabled -or
        $daily.System.Research.Drops -or $daily.System.FeatureDrops -or $daily.System.Archive.Dropped -or
        $daily.System.Archive.Pending -or $daily.System.Archive.Failed){throw 'Review daily integrity before evaluation'}
+    if($V3Prospective -and (!$daily.System.ResearchV3.Enabled -or $daily.System.ResearchV3.ReviewRequired -or $daily.System.ResearchV3.Drops -or $daily.System.ResearchV3.Pending)){throw 'Review V3 daily integrity before evaluation'}
     Push-Location $pythonRoot
     try{
         & .\.venv\Scripts\python.exe -B -m src.bel_v2.prospective --archive $archive --reports $reports --day $RegularSession
-        if($LASTEXITCODE){throw 'Review archive before evaluation'}
+        $v2Exit=$LASTEXITCODE
+        $v3Exit=0
+        if($V3Prospective){
+            & .\.venv\Scripts\python.exe -B -m src.bel_v2.prospective_v3 --archive $archive --reports $reports --day $RegularSession
+            $v3Exit=$LASTEXITCODE
+        }
+        if($v2Exit -or $v3Exit){throw 'Review archive before evaluation'}
     }finally{Pop-Location}
     Write-BelCheckpoint 'REVIEW_RECORDED'
 }catch{
     Write-BelCheckpoint 'REVIEW_REQUIRED'
     throw
+}finally{
+    if($Phase6BReport){
+        Push-Location $pythonRoot
+        try{
+            & .\.venv\Scripts\python.exe -B -m src.bel_v2.phase6b_report --day $RegularSession --reports $reports --archive $archive --docs (Join-Path $PSScriptRoot 'docs') *> (Join-Path $reports "BEL-Phase6B-$RegularSession-report.log")
+            if($LASTEXITCODE){Write-BelCheckpoint 'PHASE6B_REPORT_FAILED'}
+        }finally{Pop-Location}
+    }
 }

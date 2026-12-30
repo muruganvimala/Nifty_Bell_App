@@ -6,7 +6,7 @@ using NiftyPrediction.Application;
 using NiftyPrediction.Domain;
 
 // Historical replay of a frozen, locally validated SQL export. No provider, SQL or hosted services.
-if (args.Length != 2) throw new ArgumentException("Expected staging directory and API configuration directory.");
+if (args.Length is <2 or >3) throw new ArgumentException("Expected staging directory, API configuration directory and optional trading date.");
 var stage = Path.GetFullPath(args[0]);
 var configuration = new ConfigurationBuilder().SetBasePath(Path.GetFullPath(args[1]))
     .AddJsonFile("appsettings.json").AddJsonFile("appsettings.Development.json",true).Build();
@@ -27,7 +27,8 @@ var json = new JsonSerializerOptions(JsonSerializerDefaults.Web);
 File.WriteAllText(Path.Combine(stage,"schema.json"),JsonSerializer.Serialize(new {Version=BelFeatureRow.Version,BelFeatureSchema.Fields,BelFeatureSchema.Profiles},json));
 File.WriteAllText(Path.Combine(stage,"feature-settings.json"),JsonSerializer.Serialize(new {regime,movement,recovery,traps,features},json));
 var checks = new List<object>();
-var days = repo.Days;
+var days = args.Length==3?repo.Days.Where(d=>d==DateOnly.ParseExact(args[2],"yyyy-MM-dd",CultureInfo.InvariantCulture)).ToArray():repo.Days;
+if(days.Length==0) throw new InvalidDataException("Requested trading date absent.");
 var selected = new HashSet<DateOnly> {days[0],days[^1],new(2024,3,2),new(2024,5,18),new(2024,7,19),new(2025,7,31),new(2026,8,3),new(2026,11,8),new(2026,12,7)};
 foreach(var day in days)
 {
@@ -64,7 +65,9 @@ sealed class SnapshotRepository : IMarketCandleRepository
         {
             var c=line.Split(',');
             decimal D(int i)=>decimal.Parse(c[i],CultureInfo.InvariantCulture);
-            return new MarketCandle(c[0],(CandleInterval)int.Parse(c[1]),DateTimeOffset.Parse(c[2],CultureInfo.InvariantCulture),D(3),D(4),D(5),D(6),c[7].Length==0?null:D(7),true,CandleDataQuality.HistoricalValidated);
+            return new MarketCandle(c[0],(CandleInterval)int.Parse(c[1]),DateTimeOffset.Parse(c[2],CultureInfo.InvariantCulture),D(3),D(4),D(5),D(6),c[7].Length==0?null:D(7),
+                c.Length<9 || bool.Parse(c[8]),c.Length<10?CandleDataQuality.HistoricalValidated:(CandleDataQuality)int.Parse(c[9]),
+                c.Length<11?0:int.Parse(c[10]));
         }).ToArray();
         data=rows.GroupBy(c=>(c.Symbol,c.Interval)).ToDictionary(g=>g.Key,g=>g.OrderBy(c=>c.StartUtc).ToArray());
         foreach(var array in data.Values) if(array.Select(c=>c.StartUtc).Distinct().Count()!=array.Length) throw new InvalidDataException("Duplicate export slot.");

@@ -6,7 +6,7 @@ param(
     [string]$ArchiveRoot='D:\MarketDataArchive',
     [string]$RegularSession,[switch]$PersistenceApproved,[switch]$Depth,[switch]$Futures,
     [switch]$Options,[switch]$ArchiveApproved,[switch]$PreflightOnly,[switch]$OpenDashboard,
-    [switch]$StopAllAtClose,[switch]$VerifyBindingOnly,[switch]$Prospective
+    [switch]$StopAllAtClose,[switch]$VerifyBindingOnly,[switch]$Prospective,[switch]$V3Prospective
 )
 . "$PSScriptRoot\NiftySystem.Common.ps1"
 $live=$Mode -eq 'LiveObservation'
@@ -65,6 +65,7 @@ try{
     if($Prospective -and (!$live -or !$ArchiveApproved -or !$Depth)){
         throw 'Prospective observation requires LiveObservation, depth and explicit archive approval'
     }
+    if($V3Prospective -and !$Prospective){throw 'V3 requires approved prospective capture'}
     if(!$live -and ($Depth -or $Futures -or $Options -or $ArchiveApproved -or $PersistenceApproved -or $StopAllAtClose)){
         throw 'Live switches require LiveObservation'
     }
@@ -76,6 +77,8 @@ try{
     Push-Location $PythonRoot
     try {
         & $python -B -m src.bel_v2.prospective --verify
+        if($LASTEXITCODE){throw 'V2 research verification failed'}
+        if($V3Prospective){& $python -B -m src.bel_v2.calibration.prospective_api}
     } finally { Pop-Location }
     if($LASTEXITCODE){throw 'Python dependency check failed'}
     $today=[TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow,'India Standard Time').ToString('yyyy-MM-dd')
@@ -90,6 +93,7 @@ try{
         if($age.TotalHours -lt 0 -or $age.TotalHours -gt 24){throw 'Clock sync older than one day'}
     }
     $selection="$Mode|$RegularSession|$Depth|$Futures|$Options|$ArchiveApproved|$ArchiveRoot|$Reports|$Prospective"
+    if($V3Prospective){$selection+='|V3'}
     $state=Read-NiftyState
     if($state){
         $state.Processes=@($state.Processes|Where-Object {$_.Identity -and (Get-NiftyIdentity $_.Number) -eq $_.Identity})
@@ -110,7 +114,7 @@ try{
     $settings=@{Mode=$Mode;PersistenceApproved=$PersistenceApproved.IsPresent;RegularSession=$RegularSession;
         Depth=$Depth.IsPresent;Futures=$Futures.IsPresent;Options=$Options.IsPresent;Archive=$ArchiveApproved.IsPresent;
         Reports=$Reports;StopFile=(Join-Path $runtime ($state.Run+'.stop'));PreflightPassed=$live;
-        CheckOnly=$false;BindingOnly=$false;Prospective=$Prospective.IsPresent}
+        CheckOnly=$false;BindingOnly=$false;Prospective=$Prospective.IsPresent;V3Prospective=$V3Prospective.IsPresent}
     foreach($key in $settings.Keys){Set-NiftyProcessSetting "Observation__$key" $settings[$key]}
     Push-Location $api
     try{

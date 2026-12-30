@@ -222,12 +222,23 @@ public sealed partial class BelDepthTests
         {
             "partial"=>b with { AskLevels=[] },
             "locked"=>Quote(2,ask:100m),
-            "sequence"=>b with { SequenceNumber=9 },
+            "sequence"=>b with { SequenceNumber=null },
             "time"=>b with { ReceivedTimestampUtc=T.AddSeconds(9) },
             _=>b with { ExchangeTimestampUtc=T.AddDays(1),ReceivedTimestampUtc=T.AddDays(1) }
         });
         Assert.Null(engine.Read(Receiving).Latest);
         Assert.Equal(1,engine.Read(Receiving).Status.Diagnostics.Resets);
+    }
+
+    [Fact]
+    public void NonConsecutiveForwardSequencesRemainComparable()
+    {
+        var engine=Engine(FlowOptions);
+        engine.Accept(Quote(0) with {SequenceNumber=896874});
+        engine.Accept(Quote(1) with {SequenceNumber=897585});
+        Assert.NotNull(engine.Read(Receiving).Latest);
+        Assert.Equal(1,engine.Read(Receiving).Status.Diagnostics.Comparisons);
+        Assert.Equal(0,engine.Read(Receiving).Status.Diagnostics.Resets);
     }
 
     [Fact]

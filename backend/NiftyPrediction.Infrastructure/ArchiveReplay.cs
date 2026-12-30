@@ -7,9 +7,20 @@ using NiftyPrediction.Domain;
 namespace NiftyPrediction.Infrastructure;
 
 public sealed record ReplayRequest(string Symbol,DateOnly TradingDate,DateTimeOffset? FromTime=null,
-    DateTimeOffset? ToTime=null,double ReplaySpeed=0,string Dataset="all",bool ValidateOnly=false,string? SessionId=null);
+    DateTimeOffset? ToTime=null,double ReplaySpeed=0,string Dataset="all",bool ValidateOnly=false,string? SessionId=null,
+    bool Retrospective=false);
 public sealed record ReplaySummary(long Rows,long Snapshots,long Comparisons,long Transitions,
-    long Segments,long Mismatches,double Seconds);
+    long Segments,long Mismatches,double Seconds)
+{
+    public bool Retrospective {get;init;}
+    public long? OfiComparisons {get;init;}
+    public long? OfiResets {get;init;}
+    public long? LiquidityEvents {get;init;}
+    public long? LiquidityDiscontinuities {get;init;}
+    public RetrospectiveDerivativeSummary? Derivatives {get;init;}
+}
+public sealed record RetrospectiveDerivativeSummary(int Quotes,int Accepted,int Rejected,int FuturesContracts,int OptionContracts,
+    int OiObservations,int IvObservations,IReadOnlyDictionary<string,int> RejectionReasons);
 
 // Standalone composition root. No API host, database, paper journal, publisher or broker dependencies.
 public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveReader reader)
@@ -29,17 +40,53 @@ public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveRead
         {
             foreach(var row in await reader.ReadAsync(source.Directory,source.Manifest,part,ct))
             {
-                if(row is not DerivativeRow && row.TimestampUtc<last && source.Manifest.Dataset!="diagnostics")
+                if(row is not DerivativeRow && row.TimestampUtc<last && source.Manifest.Dataset is not ("diagnostics" or "cash_auction_observations" or "cash_quote_observations"))
                     throw new InvalidDataException("Reordered records.");
                 if(source.Manifest.Dataset=="market_depth" && segment==row.ContinuitySegmentId &&
                     (row.SequenceNumber<=sequence || row.SequenceNumber==null && row.TimestampUtc==last ||
-                     row.SequenceNumber-sequence>1)) throw new InvalidDataException("Invalid continuity.");
+                     row.SequenceNumber.HasValue!=sequence.HasValue)) throw new InvalidDataException("Invalid continuity.");
                 segment=row.ContinuitySegmentId;
                 last=row.TimestampUtc;
                 sequence=row.SequenceNumber;
                 yield return row;
             }
         }
+    }
+
+    private async Task<RetrospectiveDerivativeSummary?> ReplayDerivatives(
+        Dictionary<string,(string Directory,ArchiveManifest Manifest)> parts,CancellationToken ct)
+    {
+        List<(DerivativeQuote Quote,string Segment)> quotes=[];
+        foreach(string dataset in new[]{"futures_quotes","option_quotes"})
+        {
+            if(!parts.TryGetValue(dataset,out var source)) continue;
+            await foreach(var row in Rows(source,ct))
+            {
+                var q=JsonSerializer.Deserialize<DerivativeQuote>(((DerivativeRow)row).Payload)??throw new InvalidDataException("Missing observed quote.");
+                quotes.Add((q,row.ContinuitySegmentId));
+            }
+        }
+        if(quotes.Count==0)return null;
+        var tape=new DerivativeTape(new(),new());
+        string? segment=null;
+        int accepted=0,oi=0,iv=0;
+        HashSet<string> futures=[],options=[];
+        Dictionary<string,int> rejected=[];
+        foreach(var (q,s) in quotes.OrderBy(x=>x.Quote.AvailableAtUtc))
+        {
+            if(segment!=s){tape.Restart(q.ReceivedTimestampUtc);segment=s;}
+            if(tape.Add(q) is {} error)
+            {
+                error=tape.RejectionReason??error;
+                rejected[error]=rejected.GetValueOrDefault(error)+1;
+                continue;
+            }
+            accepted++;
+            (q.Instrument.OptionType==null?futures:options).Add(q.Instrument.InstrumentToken);
+            if(q.OpenInterest!=null)oi++;
+            if(q.Greeks?.ImpliedVolatility!=null)iv++;
+        }
+        return new(quotes.Count,accepted,quotes.Count-accepted,futures.Count,options.Count,oi,iv,rejected);
     }
 
     public async Task<ReplaySummary> RunAsync(ReplayRequest request,CancellationToken ct=default)
@@ -51,7 +98,8 @@ public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveRead
         var sources=manifests.Scan().Where(s=>s.Manifest.TradingDate==request.TradingDate.ToString("yyyy-MM-dd") &&
             (request.SessionId==null || request.SessionId==s.Manifest.SessionId)).ToArray();
         if(sources.Select(s=>s.Manifest.SessionId).Distinct().Count()!=1 ||
-            sources.Any(s=>s.Manifest.CompletionStatus!="COMPLETED"))
+            sources.Any(s=>s.Manifest.CompletionStatus!="COMPLETED" &&
+                (!request.Retrospective || s.Manifest.CompletionStatus!="INCOMPLETE")))
             throw new InvalidDataException("Select one complete session.");
         var parts=sources.ToDictionary(s=>s.Manifest.Dataset);
         if (request.Dataset!="all" && !parts.ContainsKey(request.Dataset)) throw new InvalidDataException("Dataset absent.");
@@ -78,6 +126,43 @@ public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveRead
             new LiquidityStatistics(liqOptions),new LiquidityEvents(liqOptions,settings),clock);
         var status=new BelDepthStatus("BEL","RECEIVING",MarketDepthQuality.VALID,"",0,0,0,0,0,0,0,
             MarketDepthQuality.VALID,new Dictionary<string,long>(),0);
+        if(request.Retrospective)
+        {
+            if(!parts.ContainsKey("market_depth") || !parts.ContainsKey("diagnostics") ||
+                request.FromTime!=null || request.ToTime!=null || request.ReplaySpeed!=0)
+                throw new InvalidDataException("Retrospective replay requires complete captured depth and diagnostics.");
+            var diagnostics=new List<DiagnosticRow>();
+            await foreach(var r in Rows(parts["diagnostics"],ct)) diagnostics.Add((DiagnosticRow)r);
+            // Historical DEPTH_GAP markers were generated by the incorrect +1 assumption. Timestamp gaps,
+            // explicit loss and rejection diagnostics remain hard boundaries in corrected retrospective processing.
+            var boundaries=diagnostics.Where(d=>d.Reason is "RECONNECT" or "DISCONNECTED" or "QUEUE_OVERFLOW" or
+                "ARCHIVE_GAP" or "MARKET_CLOSED" || d.Reason.StartsWith("INVALID",StringComparison.Ordinal) ||
+                d.Reason.StartsWith("STALE",StringComparison.Ordinal)).OrderBy(d=>d.AvailableAtUtc).ToArray();
+            int next=0;
+            await foreach(var r in Rows(parts["market_depth"],ct))
+            {
+                clock.Now=ArchiveMapping.Time(r.AvailableAtUtc);
+                while(next<boundaries.Length && boundaries[next].AvailableAtUtc<=r.AvailableAtUtc)
+                {
+                    flow.Reset(boundaries[next].Reason);
+                    liquid.Reset(boundaries[next++].Reason);
+                    segments++;
+                }
+                var book=ArchiveMapping.ToBook((DepthRow)r);
+                var ob=obi.Calculate(book);
+                flow.Accept(book);
+                liquid.Accept(book,ob,flow.Current);
+                transitions+=liquid.DrainChanges().Length;
+                snapshots++;
+            }
+            var fd=flow.Read(status).Status.Diagnostics;
+            var ld=liquid.Read(status).Status.Diagnostics;
+            var derivativeSummary=await ReplayDerivatives(parts,ct);
+            return new ReplaySummary(snapshots+diagnostics.Count,snapshots,0,transitions,segments,0,sw.Elapsed.TotalSeconds)
+                {Retrospective=true,OfiComparisons=fd.Comparisons,OfiResets=fd.Resets,
+                    LiquidityEvents=ld.EventsCreated,LiquidityDiscontinuities=ld.Discontinuities,
+                    Derivatives=derivativeSummary};
+        }
         var streams=parts.Where(p=>Selected(p.Key) && ParquetFiles.VersionFor(p.Key)==ArchiveMapping.Version && p.Key is not ("market_depth" or "diagnostics"))
             .ToDictionary(p=>p.Key,p=>Rows(p.Value,ct).GetAsyncEnumerator(ct));
         string? segment=null,previous=null;

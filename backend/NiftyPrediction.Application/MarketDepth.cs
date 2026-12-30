@@ -51,7 +51,11 @@ public interface IMarketDepthSnapshotStore
 public sealed record BelDepthStatus(string Symbol, string CollectorStatus, MarketDepthQuality DataQuality,
     string Classification, double? DataAgeMilliseconds, double? ArrivalDelayMilliseconds, long Accepted,
     long Dropped, long Gaps, long Reconnects, long ProcessingErrors, MarketDepthQuality LastPacketQuality,
-    IReadOnlyDictionary<string,long> PacketCounts, long WindowEvictions, bool ResearchOnly = true);
+    IReadOnlyDictionary<string,long> PacketCounts, long WindowEvictions, bool ResearchOnly = true)
+{
+    public IReadOnlyDictionary<string,long> RejectionCounts {get;init;}=new Dictionary<string,long>();
+    public string? LastRejectionReason {get;init;}
+}
 
 public sealed record BelDepthView(BelDepthStatus Status, MarketDepthSnapshot? Snapshot,
     OrderBookImbalanceResult? Imbalance, IReadOnlyList<MarketDepthRollingStatistics> Statistics);

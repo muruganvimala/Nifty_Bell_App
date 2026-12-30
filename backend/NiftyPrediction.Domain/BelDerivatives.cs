@@ -36,7 +36,13 @@ public sealed record BelDerivativesFeatures(BelFuturesSnapshot? Current,BelFutur
 public sealed record BelOptionSnapshot(BelDerivativeInstrument Instrument,string Moneyness,DerivativeQuote? Quote,
     BelDerivativeQuality? Quality,BelOpenInterestSnapshot? OI,BelGreeks? Greeks);
 public sealed record BelOptionChainSnapshot(DateOnly Expiry,decimal Atm,decimal[] Strikes,
-    BelOptionSnapshot[] Contracts,string Coverage,int ExpectedLegs,int FreshLegs);
+    BelOptionSnapshot[] Contracts,string Coverage,int ExpectedLegs,int FreshLegs)
+{
+    public bool SpotFresh {get;init;}=true;
+    public int MonitoredLegs=>Contracts.Length;
+    public int FreshQuoteLegs=>Contracts.Count(x=>x.Quality?.FreshQuote==true);
+    public int StaleOrMissingLegs=>Contracts.Length-FreshQuoteLegs;
+}
 public sealed record StrikeMeasure(decimal Strike,decimal Value);
 public sealed record OptionSide(decimal? TotalOI,decimal? Change,decimal? Volume,long? AtmOI,
     StrikeMeasure? Highest,StrikeMeasure? LargestIncrease,StrikeMeasure? LargestReduction,
@@ -51,7 +57,13 @@ public sealed record Volatility(string Status,decimal? CallIV,decimal? PutIV,dec
 public sealed record OptionsFeatures(BelOptionChainSnapshot Chain,OptionPositioning Positioning,
     Volatility Volatility,decimal? VolumeAcceleration);
 public sealed record BelDerivativesDiagnostics(long Accepted,long Rejected,long Dropped,int QueueDepth,
-    int PeakQueue,int Planned,long ArchiveDrops,string? LastReason);
+    int PeakQueue,int Planned,long ArchiveDrops,string? LastReason)
+{
+    public IReadOnlyDictionary<string,long> RejectionCounts {get;init;}=new Dictionary<string,long>();
+    public DerivativeRejection? LastRejection {get;init;}
+}
+public sealed record DerivativeRejection(string Reason,string? InstrumentToken,long? ExchangeMilliseconds,long? SequenceNumber,
+    DateTimeOffset ReceivedUtc);
 public sealed record MicroContext(DateTimeOffset ExchangeTimestampUtc,DateTimeOffset AvailableAtUtc,
     decimal? Obi5,OrderFlowSnapshot? Flow,LiquidityDetectionResult? Liquidity)
 {

@@ -23,6 +23,9 @@ public sealed record ObservationProfile(string Mode,DateOnly Day,bool Depth,bool
         var options=Approved("Options");
         var archive=Approved("Archive");
         var prospective=Approved("Prospective");
+        var v3=Approved("V3Prospective");
+        if(v3 && (!prospective || day<=BelV3ResearchService.Freeze && !c.GetValue<bool>("Observation:BindingOnly")))
+            throw new InvalidOperationException("V3 observation requires approved prospective capture on a post-freeze date.");
         if(prospective && !(archive && depth)) throw new ArgumentException("Prospective capture requires approved depth and archive.");
         if(archive && !depth && !futures && !options) throw new ArgumentException("No archive source selected.");
         var p=new ObservationProfile(mode,day,depth,futures,options,archive,
@@ -54,6 +57,8 @@ public sealed record ObservationProfile(string Mode,DateOnly Day,bool Depth,bool
         }
         Flag("BelV2:Decisions:Observe",prospective);
         Flag("BelV2:Decisions:SignalR",prospective);
+        Flag("BelV3:Decisions:Observe",v3);
+        Flag("BelV3:Decisions:SignalR",v3);
         if(archive) values["BelV2:Archive:CaptureMode"]="live";
         if(live)
         {

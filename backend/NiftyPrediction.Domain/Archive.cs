@@ -218,7 +218,14 @@ public sealed record ArchiveHealth(bool Enabled,string WriterStatus,long Accepte
     IReadOnlyList<MissingRange> MissingRanges);
 public sealed record ArchiveStorage(long AvailableBytes,long ArchiveBytes,long DailyBytes,long Files,
     double? BytesPerSnapshot,double? CompressionRatio,double? DaysRemaining,
-    double? Sessions30,double? Sessions90,double? Sessions250);
+    double? Sessions30,double? Sessions90,double? Sessions250)
+{
+    public string? ProjectionDate {get;init;}
+    public double? ObservedSeconds {get;init;}
+    public double? ProjectedSessionBytes {get;init;}
+    public ArchiveDatasetUsage[] Datasets {get;init;}=[];
+}
+public sealed record ArchiveDatasetUsage(string Dataset,long Bytes,long Rows,double BytesPerSecond,double ProjectedSessionBytes);
 public sealed record ArchiveSession(string SessionId,string Dataset,string Date,string CaptureMode,
     string CompletionStatus,long Rows,int Files,long Dropped,long Duplicates,long Gaps,long Invalid,
     IReadOnlyList<MissingRange> MissingRanges);

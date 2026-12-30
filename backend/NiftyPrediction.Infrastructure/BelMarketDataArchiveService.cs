@@ -61,14 +61,14 @@ public sealed class BelMarketDataArchiveService(ArchiveOptions options,ArchiveMa
                     diagnostic=true;
                 }
                 else if (_last!=null && NseCalendar.Date(b.ExchangeTimestampUtc)==NseCalendar.Date(_last.ExchangeTimestampUtc)
-                    && b.SequenceNumber-_last.SequenceNumber>1 && !diagnostic)
+                    && b.SequenceNumber.HasValue!=_last.SequenceNumber.HasValue && !diagnostic)
                 {
                     input=input with {Reason="DEPTH_GAP"};
                     diagnostic=true;
                 }
             }
-            if (diagnostic && input.Reason is not ("DUPLICATE" or "OUT_OF_ORDER") ||
-                b!=null && (_last==null || b.SequenceNumber-_last.SequenceNumber>1 ||
+            if (diagnostic && input.Reason!="DUPLICATE" && !input.Reason!.StartsWith("OUT_OF_ORDER",StringComparison.Ordinal) ||
+                b!=null && (_last==null ||
                 NseCalendar.Date(b.ExchangeTimestampUtc)!=NseCalendar.Date(_last.ExchangeTimestampUtc) ||
                 input.Flow!=null && input.Flow.Latest==null))
             {
@@ -132,21 +132,41 @@ public sealed class BelMarketDataArchiveService(ArchiveOptions options,ArchiveMa
     public ArchiveStorage Storage()
     {
         if (!Enabled) return new(0,0,0,0,null,null,null,null,null,null);
-        long free=Free(),size=0,daily=0;
-        var files=manifests.Scan().SelectMany(x=>x.Manifest.Files.Select(f=>(x.Manifest.Dataset,Part:f))).ToArray();
+        long free=Free(),size=0;
+        var files=manifests.Scan().SelectMany(x=>x.Manifest.Files.Select(f=>(x.Manifest.Dataset,x.Manifest.TradingDate,Part:f))).ToArray();
         if (Directory.Exists(manifests.Root))
             foreach(var path in Directory.EnumerateFiles(manifests.Root,"*",new EnumerationOptions{
                 RecurseSubdirectories=true,AttributesToSkip=FileAttributes.ReparsePoint}))
             {
                 var info=new FileInfo(path);
                 size+=info.Length;
-                if (NseCalendar.Date(info.LastWriteTimeUtc)==NseCalendar.Date(DateTimeOffset.UtcNow)) daily+=info.Length;
             }
+        var today=NseCalendar.Date(DateTimeOffset.UtcNow).ToString("yyyy-MM-dd");
+        long daily=files.Where(f=>f.TradingDate==today).Sum(f=>f.Part.FileSize);
         long count=files.Where(f=>f.Dataset=="market_depth").Sum(f=>f.Part.Rows);
         long parquet=files.Sum(f=>f.Part.FileSize);
-        double? average=count==0?null:size/(double)count;
-        var session=average*22500*options.EstimatedUpdatesPerSecond;
+        double? average=count==0?null:files.Where(f=>f.Dataset=="market_depth").Sum(f=>f.Part.FileSize)/(double)count;
+        string? date=files.Select(f=>f.TradingDate).OrderDescending().FirstOrDefault();
+        var measured=files.Where(f=>f.TradingDate==date).ToArray();
+        double? elapsed=measured.Length==0?null:(measured.Max(f=>f.Part.LastTimestampUtc)-measured.Min(f=>f.Part.FirstTimestampUtc))/(double)TimeSpan.TicksPerSecond;
+        ArchiveDatasetUsage[] usage=[];
+        double? session=null;
+        if(elapsed>=60 && DateOnly.TryParseExact(date,"yyyy-MM-dd",out var day))
+        {
+            var end=NseCalendar.FeedClose(day,measured.Any(f=>f.Dataset is "futures_quotes" or "option_quotes"));
+            var seconds=(end-NseCalendar.Open(day)).TotalSeconds;
+            if(seconds>0)
+            {
+                usage=measured.GroupBy(f=>f.Dataset).Select(g=>{
+                    long bytes=g.Sum(f=>f.Part.FileSize),rows=g.Sum(f=>f.Part.Rows);
+                    var rate=bytes/elapsed.Value;
+                    return new ArchiveDatasetUsage(g.Key,bytes,rows,rate,rate*seconds);
+                }).OrderBy(x=>x.Dataset).ToArray();
+                session=usage.Sum(x=>x.ProjectedSessionBytes);
+            }
+        }
         return new(free,size,daily,files.Length,average,parquet==0?null:files.Sum(f=>f.Part.UncompressedBytes)/(double)parquet,
-            session>0?Math.Max(0,free-options.MinimumFreeDiskGB*1073741824L)/session:null,session*30,session*90,session*250);
+            session>0?Math.Max(0,free-options.MinimumFreeDiskGB*1073741824L)/session:null,session*30,session*90,session*250)
+            {ProjectionDate=date,ObservedSeconds=elapsed,ProjectedSessionBytes=session,Datasets=usage};
     }
 }

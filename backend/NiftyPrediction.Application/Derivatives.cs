@@ -68,6 +68,8 @@ public sealed class DerivativeTape(DerivativeOptions o,NseCalendar calendar)
         internal DerivativeQuote? First,Previous;
     }
     private readonly Dictionary<BelDerivativeInstrument,Series> series=[];
+    public string? RejectionReason {get;private set;}
+    private string Reject(string code,string reason){RejectionReason=reason;return code;}
     // A reconnect invalidates intraday continuity. Keep only eligible prior-session closes.
     public void Restart(DateTimeOffset at)
     {
@@ -85,20 +87,26 @@ public sealed class DerivativeTape(DerivativeOptions o,NseCalendar calendar)
     }
     public string? Add(DerivativeQuote q)
     {
+        RejectionReason=null;
         var t=q.ExchangeTimestampUtc;
         var day=NseCalendar.Date(t);
         var open=NseCalendar.Open(day);
-        if(t.Offset!=TimeSpan.Zero || t>q.ReceivedTimestampUtc || q.ReceivedTimestampUtc>q.AvailableAtUtc ||
-           q.LastTradeTimestampUtc>t || !calendar.IsTradingDay(day) || t<open || t>=(q.Instrument.Exchange=="NSE"?NseCalendar.Close(day):NseCalendar.FuturesClose(day)) ||
-           q.Instrument.ExpiryDate<day || q.LastTradedPrice<=0 || q.OpenInterest<0 || q.TradedVolume<0 ||
-           q.BidPrice>=q.AskPrice || q.BidQuantity<0 || q.AskQuantity<0) return "INVALID";
-        if(!Quality(q,q.AvailableAtUtc).FreshQuote) return "STALE";
+        if(t.Offset!=TimeSpan.Zero || t>q.ReceivedTimestampUtc || q.ReceivedTimestampUtc>q.AvailableAtUtc)
+            return Reject("INVALID","INVALID_QUOTE_CLOCK");
+        if(q.LastTradeTimestampUtc>t) return Reject("INVALID","INVALID_LAST_TRADE_CLOCK");
+        if(!calendar.IsTradingDay(day) || t<open || t>=(q.Instrument.Exchange=="NSE"?NseCalendar.Close(day):NseCalendar.FuturesClose(day)))
+            return Reject("INVALID","MARKET_CLOSED");
+        if(q.Instrument.ExpiryDate<day) return Reject("INVALID","INVALID_EXPIRED_CONTRACT");
+        if(q.LastTradedPrice<=0 || q.OpenInterest<0 || q.TradedVolume<0 || q.BidPrice>=q.AskPrice || q.BidQuantity<0 || q.AskQuantity<0)
+            return Reject("INVALID","INVALID_CONTRACT_FIELDS");
+        if(!Quality(q,q.AvailableAtUtc).FreshQuote) return Reject("STALE","STALE_QUOTE");
         if(!series.TryGetValue(q.Instrument,out var s)) series[q.Instrument]=s=new();
         var a=s.Samples;
         if(a.Count>0)
         {
             var last=a[^1];
-            if(t<last.ExchangeTimestampUtc || q.AvailableAtUtc<last.AvailableAtUtc) return "OUT_OF_ORDER";
+            if(t<last.ExchangeTimestampUtc) return Reject("OUT_OF_ORDER","OUT_OF_ORDER_EXCHANGE_CLOCK");
+            if(q.AvailableAtUtc<last.AvailableAtUtc) return Reject("OUT_OF_ORDER","OUT_OF_ORDER_AVAILABILITY");
             if(day!=NseCalendar.Date(last.ExchangeTimestampUtc))
             {
                 var prev=calendar.Previous(day);
@@ -108,7 +116,7 @@ public sealed class DerivativeTape(DerivativeOptions o,NseCalendar calendar)
             }
             else
             {
-                if(q.SequenceNumber<last.SequenceNumber) return "OUT_OF_ORDER";
+                if(q.SequenceNumber<last.SequenceNumber) return Reject("OUT_OF_ORDER","OUT_OF_ORDER_SEQUENCE");
                 if(q.SequenceNumber!=null && q.SequenceNumber==last.SequenceNumber ||
                     t==last.ExchangeTimestampUtc && q.SequenceNumber==null) return "DUPLICATE";
                 if(last.AvailableAtUtc.ToUnixTimeSeconds()==q.AvailableAtUtc.ToUnixTimeSeconds()) a.RemoveAt(a.Count-1);

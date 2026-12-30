@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head>
+  <script type="module" src="/@vite/client"></script>
+
+  <meta charset="utf-8">
+  <title>NIFTY Research Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%2364eac4'/%3E%3Cpath stroke='%230a2025' stroke-width='4' d='M8 15v6m7-11v7m7-7v4'/%3E%3C/svg%3E">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css"><style>
+
+[_nghost-ng-c2546667611] {
+  display: block;
+  color: #99adc5;
+  --mint:#5be3c2;
+  --edge:#263549;
+  --white:#ebf3fe;
+  font: 13px/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.page[_ngcontent-ng-c2546667611] {
+  max-width: 1550px;
+  margin: auto;
+  padding: 24px clamp(16px, 3vw, 48px);
+}
+.row[_ngcontent-ng-c2546667611], 
+.tags[_ngcontent-ng-c2546667611], 
+.controls[_ngcontent-ng-c2546667611], 
+.scrub[_ngcontent-ng-c2546667611], 
+.modes[_ngcontent-ng-c2546667611], 
+.tabs[_ngcontent-ng-c2546667611], 
+.ribbon[_ngcontent-ng-c2546667611], 
+.pairs[_ngcontent-ng-c2546667611] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row[_ngcontent-ng-c2546667611] {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.compact[_ngcontent-ng-c2546667611] {
+  justify-content: flex-start;
+  gap: 9px;
+}
+h1[_ngcontent-ng-c2546667611], 
+h2[_ngcontent-ng-c2546667611], 
+h3[_ngcontent-ng-c2546667611], 
+strong[_ngcontent-ng-c2546667611], 
+b[_ngcontent-ng-c2546667611], 
+dd[_ngcontent-ng-c2546667611] {
+  color: var(--white);
+}
+h1[_ngcontent-ng-c2546667611], 
+h2[_ngcontent-ng-c2546667611], 
+h3[_ngcontent-ng-c2546667611] {
+  margin: 0;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+h1[_ngcontent-ng-c2546667611] {
+  font-size: clamp(25px, 2.1vw, 36px);
+}
+h2[_ngcontent-ng-c2546667611] {
+  font-size: 16px;
+}
+h3[_ngcontent-ng-c2546667611] {
+  font-size: 14px;
+  margin-top: 14px;
+}
+.eyebrow[_ngcontent-ng-c2546667611] {
+  color: var(--mint);
+  font-size: 10px;
+  letter-spacing: .17em;
+  font-weight: 650;
+}
+.eyebrow[_ngcontent-ng-c2546667611]   span[_ngcontent-ng-c2546667611] {
+  margin: 0 5px;
+}
+.tags[_ngcontent-ng-c2546667611]   b[_ngcontent-ng-c2546667611], 
+.lock[_ngcontent-ng-c2546667611] {
+  font: 600 11px system-ui;
+  letter-spacing: .06em;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #172b3d;
+  color: #9ecaf6;
+  border: 1px solid #28445d;
+}
+.lock[_ngcontent-ng-c2546667611], 
+.tags[_ngcontent-ng-c2546667611]   .lock[_ngcontent-ng-c2546667611], 
+.reason[_ngcontent-ng-c2546667611], 
+.note[_ngcontent-ng-c2546667611] {
+  background: #30281e;
+  color: #ffcb87;
+  border: 1px solid #59412b;
+}
+.lock[_ngcontent-ng-c2546667611] {
+  white-space: nowrap;
+}
+button[_ngcontent-ng-c2546667611], 
+select[_ngcontent-ng-c2546667611], 
+input[_ngcontent-ng-c2546667611] {
+  font: inherit;
+  background: #142032;
+  color: #ceddee;
+  border: 1px solid #304157;
+  border-radius: 7px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+button[_ngcontent-ng-c2546667611]:hover:not(:disabled), 
+select[_ngcontent-ng-c2546667611]:hover {
+  color: white;
+  border-color: var(--mint);
+}
+button[_ngcontent-ng-c2546667611]:disabled {
+  cursor: default;
+}
+button[_ngcontent-ng-c2546667611]:focus-visible, 
+select[_ngcontent-ng-c2546667611]:focus-visible, 
+input[_ngcontent-ng-c2546667611]:focus-visible {
+  outline: 2px solid var(--mint);
+}
+.controls[_ngcontent-ng-c2546667611] {
+  margin: 19px 0;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.modes[_ngcontent-ng-c2546667611] {
+  gap: 2px;
+  background: #0e1826;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+}
+.modes[_ngcontent-ng-c2546667611]   button[_ngcontent-ng-c2546667611] {
+  color: #9bacc2;
+  background: none;
+  border: 0;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.modes[_ngcontent-ng-c2546667611]   button[aria-pressed=true][_ngcontent-ng-c2546667611], 
+.play[_ngcontent-ng-c2546667611] {
+  background: #173c3a;
+  color: var(--mint);
+}
+.scrub[_ngcontent-ng-c2546667611] {
+  flex: 1;
+  min-width: 175px;
+  gap: 8px;
+}
+.scrub[_ngcontent-ng-c2546667611]   input[_ngcontent-ng-c2546667611] {
+  flex: 1;
+  min-width: 60px;
+  padding: 0;
+  accent-color: var(--mint);
+}
+.scrub[_ngcontent-ng-c2546667611]   button[_ngcontent-ng-c2546667611] {
+  padding: 4px 9px;
+}
+.row[_ngcontent-ng-c2546667611]   input[type=time][_ngcontent-ng-c2546667611] {
+  width: 116px;
+}
+.grid[_ngcontent-ng-c2546667611], 
+.panels[_ngcontent-ng-c2546667611] {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(310px, 1fr);
+  gap: 16px;
+}
+.panels[_ngcontent-ng-c2546667611] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.panel[_ngcontent-ng-c2546667611] {
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: #101a29;
+  padding: 19px;
+}
+.chart[_ngcontent-ng-c2546667611]    > .row[_ngcontent-ng-c2546667611] {
+  margin-bottom: 8px;
+}
+.chart[_ngcontent-ng-c2546667611]   strong[_ngcontent-ng-c2546667611] {
+  font-size: 15px;
+}
+.chart[_ngcontent-ng-c2546667611]   select[_ngcontent-ng-c2546667611] {
+  font-size: 12px;
+}
+.quote[_ngcontent-ng-c2546667611] {
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.45;
+}
+.quote[_ngcontent-ng-c2546667611]   span[_ngcontent-ng-c2546667611] {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--mint);
+  margin-left: 6px;
+}
+.down[_ngcontent-ng-c2546667611], 
+.quote[_ngcontent-ng-c2546667611]   span.down[_ngcontent-ng-c2546667611] {
+  color: #ff8495;
+}
+.empty[_ngcontent-ng-c2546667611] {
+  height: 340px;
+  display: grid;
+  place-items: center;
+}
+.decision[_ngcontent-ng-c2546667611] {
+  background:
+    linear-gradient(
+      145deg,
+      #142238,
+      #101a29 68%);
+}
+.model[_ngcontent-ng-c2546667611] {
+  width: 100%;
+  margin-top: 22px;
+  padding: 11px;
+}
+.pairs[_ngcontent-ng-c2546667611] {
+  margin: 19px 0;
+  gap: 32px;
+}
+.pairs[_ngcontent-ng-c2546667611]   b[_ngcontent-ng-c2546667611] {
+  display: block;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -.03em;
+}
+.pairs[_ngcontent-ng-c2546667611]    > div[_ngcontent-ng-c2546667611]:first-child   b[_ngcontent-ng-c2546667611] {
+  color: var(--mint);
+}
+.track[_ngcontent-ng-c2546667611] {
+  position: relative;
+  height: 7px;
+  border-radius: 20px;
+  background: #2b3b51;
+  margin: 12px 0;
+}
+.track[_ngcontent-ng-c2546667611]   i[_ngcontent-ng-c2546667611] {
+  display: block;
+  background: var(--mint);
+  height: 100%;
+  border-radius: inherit;
+}
+.track[_ngcontent-ng-c2546667611]   u[_ngcontent-ng-c2546667611] {
+  position: absolute;
+  height: 17px;
+  width: 2px;
+  background: #ffc775;
+  top: -5px;
+}
+.reason[_ngcontent-ng-c2546667611], 
+.note[_ngcontent-ng-c2546667611] {
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.reason[_ngcontent-ng-c2546667611] {
+  margin: 16px 0;
+  font-weight: 600;
+}
+.reason[_ngcontent-ng-c2546667611]   small[_ngcontent-ng-c2546667611] {
+  margin-top: 6px;
+  color: #e6bc83;
+  font-weight: 400;
+}
+small[_ngcontent-ng-c2546667611] {
+  display: block;
+  color: #97a9c1;
+  font-size: 11px;
+}
+p[_ngcontent-ng-c2546667611] {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.note[_ngcontent-ng-c2546667611] {
+  margin: 0 0 14px;
+}
+.panel[_ngcontent-ng-c2546667611]   .note[_ngcontent-ng-c2546667611] {
+  margin-top: 14px;
+}
+dl[_ngcontent-ng-c2546667611] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 15px 0 0;
+  min-width: 0;
+}
+dd[_ngcontent-ng-c2546667611] {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ribbon[_ngcontent-ng-c2546667611] {
+  margin: 16px 0 8px;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+}
+.ribbon[_ngcontent-ng-c2546667611]    > div[_ngcontent-ng-c2546667611] {
+  flex: 1;
+  min-width: 125px;
+}
+.ribbon[_ngcontent-ng-c2546667611]   strong[_ngcontent-ng-c2546667611] {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.tabs[_ngcontent-ng-c2546667611] {
+  gap: 21px;
+  overflow: auto;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 16px;
+}
+.tabs[_ngcontent-ng-c2546667611]   button[_ngcontent-ng-c2546667611] {
+  color: #adbed2;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 13px 1px;
+  border-bottom: 2px solid transparent;
+  font-weight: 550;
+}
+.tabs[_ngcontent-ng-c2546667611]   button[aria-pressed=true][_ngcontent-ng-c2546667611] {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.tape[_ngcontent-ng-c2546667611] {
+  max-height: 274px;
+  overflow: auto;
+  margin-top: 9px;
+  scrollbar-width: thin;
+}
+.tape[_ngcontent-ng-c2546667611]   button[_ngcontent-ng-c2546667611] {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  background: none;
+  width: 100%;
+  text-align: left;
+  padding: 9px 2px;
+}
+.tape[_ngcontent-ng-c2546667611]   button[_ngcontent-ng-c2546667611]:disabled {
+  opacity: 1;
+}
+.mark[_ngcontent-ng-c2546667611]:not(.down) {
+  color: var(--mint);
+}
+.amber[_ngcontent-ng-c2546667611] {
+  color: #ffc775;
+}
+time[_ngcontent-ng-c2546667611] {
+  color: #99afc8;
+}
+.scroll[_ngcontent-ng-c2546667611] {
+  overflow: auto;
+  max-height: 340px;
+}
+table[_ngcontent-ng-c2546667611] {
+  color: var(--white);
+}
+td[_ngcontent-ng-c2546667611], 
+th[_ngcontent-ng-c2546667611] {
+  border-color: var(--edge);
+  padding: 10px 6px;
+}
+th[_ngcontent-ng-c2546667611] {
+  color: #a6bdd9;
+  font-weight: 500;
+}
+@media (max-width: 1050px) {
+  .grid[_ngcontent-ng-c2546667611] {
+    grid-template-columns: 1fr;
+  }
+  .panels[_ngcontent-ng-c2546667611] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panels[_ngcontent-ng-c2546667611]    > [_ngcontent-ng-c2546667611]:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 670px) {
+  .panels[_ngcontent-ng-c2546667611] {
+    grid-template-columns: 1fr;
+  }
+  .panel[_ngcontent-ng-c2546667611] {
+    padding: 14px;
+  }
+  .controls[_ngcontent-ng-c2546667611] {
+    gap: 7px;
+  }
+  .scrub[_ngcontent-ng-c2546667611] {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .tabs[_ngcontent-ng-c2546667611] {
+    gap: 16px;
+  }
+  .page[_ngcontent-ng-c2546667611] {
+    padding-top: 17px;
+  }
+  .controls[_ngcontent-ng-c2546667611]   .modes[_ngcontent-ng-c2546667611] {
+    flex-basis: 100%;
+  }
+  .modes[_ngcontent-ng-c2546667611]   button[_ngcontent-ng-c2546667611] {
+    flex: 1;
+  }
+  .clock[_ngcontent-ng-c2546667611] {
+    padding: 8px;
+  }
+  .compact[_ngcontent-ng-c2546667611] {
+    gap: 6px;
+  }
+  .ribbon[_ngcontent-ng-c2546667611] {
+    gap: 14px;
+  }
+}
+/*# sourceMappingURL=/bel-intelligence.component.css.map */</style><style>
+
+[_nghost-ng-c1534085375] {
+  display: block;
+  min-width: 0;
+}
+svg[_ngcontent-ng-c1534085375] {
+  width: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+  min-width: 650px;
+}
+.canvas[_ngcontent-ng-c1534085375] {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+text[_ngcontent-ng-c1534085375] {
+  fill: #99abc1;
+  font: 12px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 670px) {
+  svg[_ngcontent-ng-c1534085375] {
+    min-width: 0;
+  }
+  text[_ngcontent-ng-c1534085375] {
+    font-size: 21px;
+  }
+}
+.tools[_ngcontent-ng-c1534085375], 
+.ohlc[_ngcontent-ng-c1534085375], 
+.lines[_ngcontent-ng-c1534085375] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #9ab0c7;
+  font-size: 12px;
+}
+.tools[_ngcontent-ng-c1534085375] {
+  justify-content: space-between;
+}
+.ohlc[_ngcontent-ng-c1534085375] {
+  gap: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.ohlc[_ngcontent-ng-c1534085375]   b[_ngcontent-ng-c1534085375] {
+  font-weight: 500;
+  color: #e3eef8;
+}
+.zoom[_ngcontent-ng-c1534085375] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.zoom[_ngcontent-ng-c1534085375]   button[_ngcontent-ng-c1534085375] {
+  border: 1px solid #2a3b50;
+  background: #121f30;
+  padding: 4px 9px;
+  font-size: 13px;
+}
+button[_ngcontent-ng-c1534085375]:disabled {
+  cursor: default;
+  opacity: .45;
+}
+.lines[_ngcontent-ng-c1534085375]   button[_ngcontent-ng-c1534085375] {
+  background: none;
+  padding: 4px 0;
+  color: inherit;
+  font-size: 11px;
+}
+i[_ngcontent-ng-c1534085375] {
+  display: inline-block;
+  height: 2px;
+  width: 14px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.lines[_ngcontent-ng-c1534085375]   button[aria-pressed=false][_ngcontent-ng-c1534085375] {
+  text-decoration: line-through;
+  opacity: .5;
+}
+.key[_ngcontent-ng-c1534085375] {
+  color: #ffbc67;
+}
+.tip[_ngcontent-ng-c1534085375] {
+  min-height: 22px;
+  color: #dceaf8;
+  font-size: 12px;
+  padding-top: 4px;
+}
+input[_ngcontent-ng-c1534085375] {
+  width: 100%;
+  accent-color: #50dcc2;
+}
+.tick[_ngcontent-ng-c1534085375] {
+  stroke: #243449;
+  stroke-dasharray: 3 5;
+}
+/*# sourceMappingURL=/bel-session-chart.component.css.map */</style></head>
+<body>
+  <app-root ng-version="20.3.36"><header class="desk"><div class="shell header"><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#64eac4"></rect><path stroke="#0a2025" stroke-width="2" d="M8 12v12m7-18v15m7-14v10"></path><path stroke="#0a2025" stroke-width="4" d="M8 15v6m7-11v7m7-7v4"></path></svg><strong>NIFTY Research</strong><!--container--></div><nav aria-label="Main navigation"><a routerlink="/" routerlinkactive="active" href="/">Dashboard</a><a routerlink="/bel-intelligence" routerlinkactive="active" href="/bel-intelligence" class="active">BEL Intelligence</a><a routerlink="/demo" routerlinkactive="active" href="/demo">Demo</a><a routerlink="/history" routerlinkactive="active" href="/history">History</a><a routerlink="/paper-trading" routerlinkactive="active" href="/paper-trading">Paper Trading</a><a routerlink="/market-data" routerlinkactive="active" href="/market-data">Market Data</a></nav></div></header><main class="desk"><!--container--><router-outlet></router-outlet><bel-intelligence _nghost-ng-c2546667611=""><section _ngcontent-ng-c2546667611="" class="page"><div _ngcontent-ng-c2546667611="" class="heading row"><div _ngcontent-ng-c2546667611=""><div _ngcontent-ng-c2546667611="" class="eyebrow">NSE / CASH EQUITY <span _ngcontent-ng-c2546667611="">·</span> BEL V2</div><h1 _ngcontent-ng-c2546667611="">BEL Intelligence</h1></div><div _ngcontent-ng-c2546667611="" class="tags"><b _ngcontent-ng-c2546667611="">RESEARCH_ONLY</b><b _ngcontent-ng-c2546667611="" class="lock">NO_TRADE</b></div></div><div _ngcontent-ng-c2546667611="" class="controls row"><div _ngcontent-ng-c2546667611="" class="modes"><button _ngcontent-ng-c2546667611="" aria-pressed="true">HISTORICAL</button><button _ngcontent-ng-c2546667611="" aria-pressed="false">REPLAY</button><button _ngcontent-ng-c2546667611="" aria-pressed="false">LIVE</button><!--container--></div><input _ngcontent-ng-c2546667611="" type="date" aria-label="Trading date" min="2000-01-01" max="2026-12-30"><input _ngcontent-ng-c2546667611="" type="time" aria-label="Decision time IST" class="clock" min="09:16" max="15:30"><span _ngcontent-ng-c2546667611="">IST</span><!--container--><div _ngcontent-ng-c2546667611="" class="scrub"><button _ngcontent-ng-c2546667611="" aria-label="Previous minute">−</button><input _ngcontent-ng-c2546667611="" type="range" aria-label="Session replay" min="1" max="375"><button _ngcontent-ng-c2546667611="" aria-label="Next minute">+</button></div><!--container--><!--container--><button _ngcontent-ng-c2546667611="" aria-label="Refresh session">↻ Refresh</button></div><!--container--><!--container--><div _ngcontent-ng-c2546667611="" class="grid"><section _ngcontent-ng-c2546667611="" class="panel chart"><div _ngcontent-ng-c2546667611="" class="row"><div _ngcontent-ng-c2546667611=""><div _ngcontent-ng-c2546667611="" class="row compact"><strong _ngcontent-ng-c2546667611="">BEL · 5 min</strong><span _ngcontent-ng-c2546667611="">70 bars</span><span _ngcontent-ng-c2546667611="" class="amber">4 gaps</span><!--container--></div><div _ngcontent-ng-c2546667611="" class="quote">₹399.00 <!--container--></div><!--container--></div><div _ngcontent-ng-c2546667611="" class="row compact"><select _ngcontent-ng-c2546667611="" aria-label="Event overlay"><option _ngcontent-ng-c2546667611="" value="Key events">Key events</option><option _ngcontent-ng-c2546667611="" value="Move">Move</option><option _ngcontent-ng-c2546667611="" value="Recovery">Recovery</option><option _ngcontent-ng-c2546667611="" value="Base">Base</option><option _ngcontent-ng-c2546667611="" value="Break">Break</option><option _ngcontent-ng-c2546667611="" value="Trap">Trap</option><option _ngcontent-ng-c2546667611="" value="All">All</option><!--container--></select><div _ngcontent-ng-c2546667611="" class="modes"><button _ngcontent-ng-c2546667611="" aria-pressed="false">1m</button><button _ngcontent-ng-c2546667611="" aria-pressed="true">5m</button><!--container--></div></div></div><bel-session-chart _ngcontent-ng-c2546667611="" _nghost-ng-c1534085375=""><div _ngcontent-ng-c1534085375="" class="tools"><div _ngcontent-ng-c1534085375="" class="ohlc"><b _ngcontent-ng-c1534085375="">15:20 IST</b><span _ngcontent-ng-c1534085375="">O <b _ngcontent-ng-c1534085375="">398.65</b></span><span _ngcontent-ng-c1534085375="">H <b _ngcontent-ng-c1534085375="">399.30</b></span><span _ngcontent-ng-c1534085375="">L <b _ngcontent-ng-c1534085375="">398.60</b></span><span _ngcontent-ng-c1534085375="">C <b _ngcontent-ng-c1534085375="">399.00</b></span><!--container--><span _ngcontent-ng-c1534085375="">Vol <b _ngcontent-ng-c1534085375="">451,775</b></span></div><!--container--><div _ngcontent-ng-c1534085375="" class="zoom"><button _ngcontent-ng-c1534085375="" aria-label="Zoom out" disabled="">−</button><button _ngcontent-ng-c1534085375="" aria-label="Reset zoom">1×</button><button _ngcontent-ng-c1534085375="" aria-label="Zoom in">+</button></div></div><div _ngcontent-ng-c1534085375="" class="canvas"><svg _ngcontent-ng-c1534085375="" viewBox="0 0 900 365" role="img" aria-label="BEL candlesticks, volume and event markers in IST"><defs _ngcontent-ng-c1534085375=""><clipPath _ngcontent-ng-c1534085375="" id="pricePane"><rect _ngcontent-ng-c1534085375="" x="6" width="821" height="272"></rect></clipPath></defs><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="40" y2="40"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="44">405.10</text><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="89.24999999999972" y2="89.24999999999972"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="93.24999999999972">402.65</text><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="138.49999999999943" y2="138.49999999999943"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="142.49999999999943">400.20</text><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="187.75000000000028" y2="187.75000000000028"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="191.75000000000028">397.75</text><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="237" y2="237"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="241">395.30</text><!--container--><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="8" x2="8"></line><text _ngcontent-ng-c1534085375="" y="355" x="8" text-anchor="start">09:15</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="140.64864864864865" x2="140.64864864864865"></line><text _ngcontent-ng-c1534085375="" y="355" x="140.64864864864865" text-anchor="middle">10:15</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="284.35135135135135" x2="284.35135135135135"></line><text _ngcontent-ng-c1534085375="" y="355" x="284.35135135135135" text-anchor="middle">11:20</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="417" x2="417"></line><text _ngcontent-ng-c1534085375="" y="355" x="417" text-anchor="middle">12:20</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="549.6486486486486" x2="549.6486486486486"></line><text _ngcontent-ng-c1534085375="" y="355" x="549.6486486486486" text-anchor="middle">13:20</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="693.3513513513514" x2="693.3513513513514"></line><text _ngcontent-ng-c1534085375="" y="355" x="693.3513513513514" text-anchor="middle">14:25</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="826" x2="826"></line><text _ngcontent-ng-c1534085375="" y="355" x="826" text-anchor="end">15:25</text><!--container--><line _ngcontent-ng-c1534085375="" x1="24.58108108108108" x2="24.58108108108108" y1="79.1989795918376" y2="110.35714285714278" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="20.933243243243243" y="86.2346938775512" width="7.295675675675676" height="24.12244897959158" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="20.933243243243243" width="7.295675675675676" y="320.0383593785356" height="10.961640621464403" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="35.63513513513514" x2="35.63513513513514" y1="54.07142857142947" y2="88.2448979591843" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="31.9872972972973" y="64.12244897959272" width="7.295675675675676" height="24.12244897959158" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="31.9872972972973" width="7.295675675675676" y="319.9734384192552" height="11.026561580744769" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="46.68918918918919" x2="46.68918918918919" y1="54.07142857142947" y2="77.1887755102045" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="43.04135135135135" y="54.07142857142947" width="7.295675675675676" height="8.040816326530141" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="43.04135135135135" width="7.295675675675676" y="320.2089174502275" height="10.791082549772504" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="57.74324324324324" x2="57.74324324324324" y1="40" y2="62.11224489795961" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="54.0954054054054" y="42.010204081633105" width="7.295675675675676" height="14.071428571428328" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="54.0954054054054" width="7.295675675675676" y="321.06218125232806" height="9.937818747671946" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="68.79729729729729" x2="68.79729729729729" y1="40" y2="80.20408163265301" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="65.14945945945945" y="40" width="7.295675675675676" height="40.204081632653015" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="65.14945945945945" width="7.295675675675676" y="311.3171132470227" height="19.6828867529773" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="79.85135135135135" x2="79.85135135135135" y1="66.13265306122469" y2="107.34183673469425" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="76.20351351351351" y="77.1887755102045" width="7.295675675675676" height="3.0153061224485214" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="76.20351351351351" width="7.295675675675676" y="280" height="51" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="90.9054054054054" x2="90.9054054054054" y1="56.08163265306143" y2="94.27551020408248" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="87.25756756756756" y="62.11224489795961" width="7.295675675675676" height="16.081632653061433" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="87.25756756756756" width="7.295675675675676" y="323.77377052604464" height="7.226229473955378" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="101.95945945945947" x2="101.95945945945947" y1="55.07653061224488" y2="69.14795918367435" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="98.31162162162163" y="62.11224489795961" width="7.295675675675676" height="1" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="98.31162162162163" width="7.295675675675676" y="321.42821236732266" height="9.571787632677358" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="113.01351351351352" x2="113.01351351351352" y1="59.09693877551109" y2="77.1887755102045" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="109.36567567567567" y="64.12244897959272" width="7.295675675675676" height="7.0357142857135955" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="109.36567567567567" width="7.295675675675676" y="325.7798104136714" height="5.220189586328619" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="124.06756756756756" x2="124.06756756756756" y1="63.117346938776166" y2="76.18367346938794" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="120.41972972972972" y="63.117346938776166" width="7.295675675675676" height="7.0357142857135955" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="120.41972972972972" width="7.295675675675676" y="326.83446530458787" height="4.165534695412123" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="135.1216216216216" x2="135.1216216216216" y1="59.09693877551109" y2="74.17346938775597" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="131.47378378378377" y="62.11224489795961" width="7.295675675675676" height="7.035714285714732" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="131.47378378378377" width="7.295675675675676" y="326.4538757976307" height="4.546124202369307" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="146.17567567567568" x2="146.17567567567568" y1="67.13775510204124" y2="76.18367346938794" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="142.52783783783784" y="69.14795918367435" width="7.295675675675676" height="5.025510204081627" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="142.52783783783784" width="7.295675675675676" y="328.1524140403889" height="2.84758595961108" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="157.22972972972974" x2="157.22972972972974" y1="66.13265306122469" y2="76.18367346938794" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="153.5818918918919" y="71.15816326530631" width="7.295675675675676" height="3.0153061224496582" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="153.5818918918919" width="7.295675675675676" y="328.51945122312077" height="2.4805487768792402" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="168.28378378378378" x2="168.28378378378378" y1="71.15816326530631" y2="81.20918367346957" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="164.63594594594593" y="71.15816326530631" width="7.295675675675676" height="9.045918367346701" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="164.63594594594593" width="7.295675675675676" y="326.10009503684853" height="4.899904963151464" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="179.33783783783784" x2="179.33783783783784" y1="76.18367346938794" y2="89.25000000000085" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="175.69" y="80.20408163265301" width="7.295675675675676" height="7.035714285714732" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="175.69" width="7.295675675675676" y="326.72918327490714" height="4.270816725092861" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="190.3918918918919" x2="190.3918918918919" y1="86.2346938775512" y2="101.31122448979607" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="186.74405405405406" y="90.25510204081627" width="7.295675675675676" height="4.020408163266211" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="186.74405405405406" width="7.295675675675676" y="326.55838848139473" height="4.441611518605291" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="201.44594594594597" x2="201.44594594594597" y1="83.21938775510267" y2="96.28571428571445" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="197.79810810810812" y="91.26020408163282" width="7.295675675675676" height="3.0153061224496582" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="197.79810810810812" width="7.295675675675676" y="328.19632593809723" height="2.8036740619027563" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="212.5" x2="212.5" y1="84.22448979591923" y2="95.2806122448979" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="208.85216216216216" y="87.23979591836775" width="7.295675675675676" height="3.0153061224485214" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="208.85216216216216" width="7.295675675675676" y="326.8459463128836" height="4.154053687116415" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="223.55405405405406" x2="223.55405405405406" y1="81.20918367346957" y2="89.25000000000085" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="219.90621621621622" y="84.22448979591923" width="7.295675675675676" height="1.0051020408154159" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="219.90621621621622" width="7.295675675675676" y="327.8904221655173" height="3.1095778344827107" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="234.60810810810813" x2="234.60810810810813" y1="81.20918367346957" y2="94.27551020408248" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="230.96027027027029" y="81.20918367346957" width="7.295675675675676" height="6.03061224489818" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="230.96027027027029" width="7.295675675675676" y="327.46751863314034" height="3.5324813668596415" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="245.66216216216216" x2="245.66216216216216" y1="83.21938775510267" y2="99.3010204081641" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="242.01432432432432" y="85.22959183673464" width="7.295675675675676" height="13.066326530612912" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="242.01432432432432" width="7.295675675675676" y="328.11353248136686" height="2.8864675186331405" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="256.71621621621625" x2="256.71621621621625" y1="92.26530612244937" y2="105.33163265306115" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="253.0683783783784" y="96.28571428571445" width="7.295675675675676" height="5.025510204081627" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="253.0683783783784" width="7.295675675675676" y="318.3608301973494" height="12.639169802650589" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="267.77027027027026" x2="267.77027027027026" y1="92.26530612244937" y2="104.32653061224573" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="264.12243243243245" y="99.3010204081641" width="7.295675675675676" height="3.0153061224485214" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="264.12243243243245" width="7.295675675675676" y="308.72968456817415" height="22.270315431825857" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="278.8243243243243" x2="278.8243243243243" y1="103.32142857142918" y2="131.46428571428584" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="275.1764864864865" y="105.33163265306115" width="7.295675675675676" height="20.102040816326507" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="275.1764864864865" width="7.295675675675676" y="324.306749704968" height="6.693250295031976" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="289.8783783783784" x2="289.8783783783784" y1="106.3367346938777" y2="125.43367346938766" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="286.2305405405406" y="109.35204081632736" width="7.295675675675676" height="16.081632653060296" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="286.2305405405406" width="7.295675675675676" y="312.435091224931" height="18.564908775069014" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="300.93243243243245" x2="300.93243243243245" y1="98.29591836734755" y2="116.38775510204096" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="297.28459459459464" y="99.3010204081641" width="7.295675675675676" height="3.0153061224485214" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="297.28459459459464" width="7.295675675675676" y="300.465666633015" height="30.534333366984967" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="311.9864864864865" x2="311.9864864864865" y1="99.3010204081641" y2="115.3826530612244" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="308.3386486486487" y="101.31122448979607" width="7.295675675675676" height="14.071428571428328" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="308.3386486486487" width="7.295675675675676" y="328.76061157778577" height="2.239388422214254" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="323.0405405405406" x2="323.0405405405406" y1="102.31632653061263" y2="115.3826530612244" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="319.39270270270276" y="104.32653061224573" width="7.295675675675676" height="11.05612244897867" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="319.39270270270276" width="7.295675675675676" y="313.1342491218665" height="17.865750878133518" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="334.0945945945946" x2="334.0945945945946" y1="94.27551020408248" y2="106.3367346938777" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="330.44675675675677" y="98.29591836734755" width="7.295675675675676" height="8.040816326530148" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="330.44675675675677" width="7.295675675675676" y="329.360523851464" height="1.63947614853598" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="345.14864864864865" x2="345.14864864864865" y1="85.22959183673464" y2="102.31632653061263" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="341.50081081081083" y="88.2448979591843" width="7.295675675675676" height="10.051020408163254" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="341.50081081081083" width="7.295675675675676" y="327.80224328736983" height="3.1977567126301536" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="356.2027027027027" x2="356.2027027027027" y1="87.23979591836775" y2="102.31632653061263" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="352.5548648648649" y="88.2448979591843" width="7.295675675675676" height="10.051020408163254" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="352.5548648648649" width="7.295675675675676" y="328.29734697500845" height="2.702653024991558" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="367.2567567567568" x2="367.2567567567568" y1="94.27551020408248" y2="109.35204081632736" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="363.60891891891896" y="99.3010204081641" width="7.295675675675676" height="7.0357142857135955" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="363.60891891891896" width="7.295675675675676" y="327.988543360127" height="3.0114566398730056" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="378.31081081081084" x2="378.31081081081084" y1="98.29591836734755" y2="110.35714285714278" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="374.662972972973" y="102.31632653061263" width="7.295675675675676" height="6.030612244898194" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="374.662972972973" width="7.295675675675676" y="328.1474428821578" height="2.852557117842211" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="389.3648648648649" x2="389.3648648648649" y1="99.3010204081641" y2="115.3826530612244" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="385.7170270270271" y="100.30612244897952" width="7.295675675675676" height="15.07653061224488" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="385.7170270270271" width="7.295675675675676" y="327.9178227162436" height="3.0821772837563577" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="400.4189189189189" x2="400.4189189189189" y1="114.37755102040899" y2="136.48979591836746" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="396.7710810810811" y="114.37755102040899" width="7.295675675675676" height="11.05612244897867" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="396.7710810810811" width="7.295675675675676" y="323.2506153026732" height="7.749384697326784" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="411.47297297297297" x2="411.47297297297297" y1="119.40306122449061" y2="131.46428571428584" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="407.82513513513516" y="123.4234693877557" width="7.295675675675676" height="5.025510204081613" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="407.82513513513516" width="7.295675675675676" y="324.98862690900484" height="6.011373090995171" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="422.52702702702703" x2="422.52702702702703" y1="127.44387755102076" y2="138.50000000000057" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="418.8791891891892" y="128.44897959183731" width="7.295675675675676" height="9.045918367346701" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="418.8791891891892" width="7.295675675675676" y="325.3131133444964" height="5.686886655503608" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="433.5810810810811" x2="433.5810810810811" y1="133.47448979591894" y2="149.55612244898037" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="429.9332432432433" y="136.48979591836746" width="7.295675675675676" height="7.035714285714732" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="429.9332432432433" width="7.295675675675676" y="318.485700957679" height="12.514299042320987" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="444.63513513513516" x2="444.63513513513516" y1="132.4693877551024" y2="162.62244897959215" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="440.98729729729735" y="145.53571428571416" width="7.295675675675676" height="16.081632653061433" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="440.98729729729735" width="7.295675675675676" y="317.94118159000476" height="13.05881840999523" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="455.6891891891892" x2="455.6891891891892" y1="159.60714285714363" y2="167.64795918367378" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="452.0413513513514" y="162.62244897959215" width="7.295675675675676" height="1.0051020408165527" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="452.0413513513514" width="7.295675675675676" y="323.86289629147416" height="7.137103708525815" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="466.7432432432433" x2="466.7432432432433" y1="155.58673469387742" y2="171.66836734693885" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="463.0954054054055" y="166.64285714285722" width="7.295675675675676" height="1.0051020408165527" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="463.0954054054055" width="7.295675675675676" y="324.64319059239637" height="6.356809407603644" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="477.7972972972973" x2="477.7972972972973" y1="162.62244897959215" y2="178.70408163265358" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="474.1494594594595" y="162.62244897959215" width="7.295675675675676" height="16.081632653061433" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="474.1494594594595" width="7.295675675675676" y="325.46047267777635" height="5.539527322223654" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="488.85135135135135" x2="488.85135135135135" y1="175.68877551020393" y2="182.72448979591866" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="485.20351351351354" y="177.69897959183703" width="7.295675675675676" height="4.020408163265074" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="485.20351351351354" width="7.295675675675676" y="323.92000543067707" height="7.07999456932294" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="499.9054054054054" x2="499.9054054054054" y1="178.70408163265358" y2="191.77040816326536" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="496.2575675675676" y="181.7193877551021" width="7.295675675675676" height="5.025510204081627" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="496.2575675675676" width="7.295675675675676" y="324.2047817807747" height="6.795218219225293" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="510.9594594594595" x2="510.9594594594595" y1="182.72448979591866" y2="198.8061224489801" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="507.31162162162167" y="183.7295918367352" width="7.295675675675676" height="5.025510204081627" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="507.31162162162167" width="7.295675675675676" y="324.6462087956081" height="6.353791204391886" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="522.0135135135135" x2="522.0135135135135" y1="184.73469387755176" y2="199.81122448979664" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="518.3656756756757" y="188.75510204081684" width="7.295675675675676" height="7.0357142857135955" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="518.3656756756757" width="7.295675675675676" y="324.08943907372145" height="6.910560926278558" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="533.0675675675676" x2="533.0675675675676" y1="186.74489795918373" y2="202.82653061224516" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="529.4197297297297" y="194.78571428571502" width="7.295675675675676" height="5.025510204081627" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="529.4197297297297" width="7.295675675675676" y="322.49067907831665" height="8.50932092168337" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="544.1216216216217" x2="544.1216216216217" y1="194.78571428571502" y2="205.8418367346937" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="540.4737837837838" y="199.81122448979664" width="7.295675675675676" height="1.0051020408154159" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="540.4737837837838" width="7.295675675675676" y="322.7748636238629" height="8.22513637613705" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="555.1756756756757" x2="555.1756756756757" y1="184.73469387755176" y2="201.8214285714286" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="551.5278378378379" y="191.77040816326536" width="7.295675675675676" height="8.040816326531285" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="551.5278378378379" width="7.295675675675676" y="324.4217373292905" height="6.578262670709504" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="566.2297297297298" x2="566.2297297297298" y1="195.79081632653043" y2="204.83673469387827" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="562.5818918918919" y="195.79081632653043" width="7.295675675675676" height="4.020408163266211" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="562.5818918918919" width="7.295675675675676" y="325.14415314509307" height="5.855846854906931" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="577.2837837837837" x2="577.2837837837837" y1="188.75510204081684" y2="209.8622448979599" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="573.6359459459459" y="204.83673469387827" width="7.295675675675676" height="1.0051020408154159" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="573.6359459459459" width="7.295675675675676" y="323.3332903984933" height="7.666709601506664" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="588.3378378378378" x2="588.3378378378378" y1="202.82653061224516" y2="212.87755102040842" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="584.6899999999999" y="205.8418367346937" width="7.295675675675676" height="2.0102040816331055" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="584.6899999999999" width="7.295675675675676" y="324.4515050982221" height="6.54849490177785" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="599.3918918918919" x2="599.3918918918919" y1="196.79591836734699" y2="209.8622448979599" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="595.744054054054" y="196.79591836734699" width="7.295675675675676" height="11.056122448979806" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="595.744054054054" width="7.295675675675676" y="322.7007105135819" height="8.299289486418086" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="632.5540540540541" x2="632.5540540540541" y1="186.74489795918373" y2="224.93877551020478" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="628.9062162162162" y="191.77040816326536" width="7.295675675675676" height="25.127551020408134" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="628.9062162162162" width="7.295675675675676" y="307.5649540307112" height="23.435045969288822" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="643.6081081081081" x2="643.6081081081081" y1="173.67857142857196" y2="195.79081632653043" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="639.9602702702703" y="188.75510204081684" width="7.295675675675676" height="2.0102040816319686" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="639.9602702702703" width="7.295675675675676" y="322.97909537452523" height="8.02090462547475" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="654.6621621621622" x2="654.6621621621622" y1="174.6836734693885" y2="197.80102040816354" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="651.0143243243243" y="182.72448979591866" width="7.295675675675676" height="7.035714285714732" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="651.0143243243243" width="7.295675675675676" y="321.91278193394766" height="9.087218066052351" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="665.7162162162163" x2="665.7162162162163" y1="172.6734693877554" y2="186.74489795918373" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="662.0683783783784" y="179.70918367347014" width="7.295675675675676" height="4.020408163265074" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="662.0683783783784" width="7.295675675675676" y="322.86446283293355" height="8.135537167066424" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="676.7702702702703" x2="676.7702702702703" y1="185.73979591836718" y2="197.80102040816354" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="673.1224324324324" y="186.74489795918373" width="7.295675675675676" height="6.03061224489818" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="673.1224324324324" width="7.295675675675676" y="325.7709333454015" height="5.229066654598495" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="687.8243243243244" x2="687.8243243243244" y1="187.75000000000028" y2="205.8418367346937" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="684.1764864864865" y="193.78061224489846" width="7.295675675675676" height="3.0153061224485214" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="684.1764864864865" width="7.295675675675676" y="321.78761527134236" height="9.212384728657613" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="698.8783783783784" x2="698.8783783783784" y1="189.7602040816334" y2="201.8214285714286" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="695.2305405405406" y="192.7755102040819" width="7.295675675675676" height="4.020408163265074" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="695.2305405405406" width="7.295675675675676" y="319.05738415425907" height="11.94261584574092" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="709.9324324324325" x2="709.9324324324325" y1="178.70408163265358" y2="196.79591836734699" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="706.2845945945946" y="181.7193877551021" width="7.295675675675676" height="7.035714285714732" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="706.2845945945946" width="7.295675675675676" y="328.18064311748714" height="2.8193568825128716" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="720.9864864864865" x2="720.9864864864865" y1="185.73979591836718" y2="192.7755102040819" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="717.3386486486486" y="186.74489795918373" width="7.295675675675676" height="3.0153061224496582" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="717.3386486486486" width="7.295675675675676" y="327.81502626567845" height="3.184973734321531" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="732.0405405405405" x2="732.0405405405405" y1="184.73469387755176" y2="192.7755102040819" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="728.3927027027026" y="189.7602040816334" width="7.295675675675676" height="3.0153061224485214" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="728.3927027027026" width="7.295675675675676" y="329.1622693267701" height="1.8377306732298953" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="743.0945945945946" x2="743.0945945945946" y1="185.73979591836718" y2="195.79081632653043" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="739.4467567567567" y="187.75000000000028" width="7.295675675675676" height="7.035714285714732" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="739.4467567567567" width="7.295675675675676" y="328.3678900775264" height="2.6321099224736035" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="754.1486486486486" x2="754.1486486486486" y1="192.7755102040819" y2="198.8061224489801" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="750.5008108108108" y="195.79081632653043" width="7.295675675675676" height="1.0051020408165527" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="750.5008108108108" width="7.295675675675676" y="326.1821191476622" height="4.817880852337802" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="765.2027027027027" x2="765.2027027027027" y1="202.82653061224516" y2="220.91836734693857" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="761.5548648648648" y="202.82653061224516" width="7.295675675675676" height="7.035714285714732" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="761.5548648648648" width="7.295675675675676" y="317.64445078797036" height="13.355549212029645" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="776.2567567567568" x2="776.2567567567568" y1="224.93877551020478" y2="237" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="772.6089189189189" y="226.94897959183675" width="7.295675675675676" height="3.0153061224496582" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="772.6089189189189" width="7.295675675675676" y="303.70650671698166" height="27.293493283018343" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="787.3108108108108" x2="787.3108108108108" y1="218.9081632653066" y2="228.95918367346985" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="783.662972972973" y="218.9081632653066" width="7.295675675675676" height="10.051020408163254" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="783.662972972973" width="7.295675675675676" y="306.2582495813853" height="24.74175041861469" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="809.418918918919" x2="809.418918918919" y1="168.65306122449033" y2="206.84693877551024" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="805.7710810810811" y="169.65816326530688" width="7.295675675675676" height="37.18877551020336" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="805.7710810810811" width="7.295675675675676" y="299.8491246514445" height="31.150875348555473" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="820.472972972973" x2="820.472972972973" y1="156.59183673469397" y2="170.6632653061223" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="816.8251351351352" y="162.62244897959215" width="7.295675675675676" height="7.035714285714732" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="816.8251351351352" width="7.295675675675676" y="304.2637498825094" height="26.73625011749061" fill="#44dcb9"></rect><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--></svg></div><!--container--><div _ngcontent-ng-c1534085375="" class="lines"><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(244, 195, 118);"></i>VWAP</button><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(105, 185, 252);"></i>EMA 9</button><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(188, 150, 255);"></i>EMA 20</button><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(57, 213, 171);"></i>Support</button><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(255, 132, 152);"></i>Resistance</button><!--container--><span _ngcontent-ng-c1534085375="" class="key">△ Warning / setup</span><span _ngcontent-ng-c1534085375="">◆ Confirmed</span></div><div _ngcontent-ng-c1534085375="" class="tip"></div></bel-session-chart><!--container--><!--container--></section><aside _ngcontent-ng-c2546667611="" class="panel decision"><div _ngcontent-ng-c2546667611="" class="row"><h2 _ngcontent-ng-c2546667611="">Model signal</h2><span _ngcontent-ng-c2546667611="" class="lock">NO_TRADE</span></div><select _ngcontent-ng-c2546667611="" aria-label="Research release" class="model"><option _ngcontent-ng-c2546667611="" value="V3">V3 · SEL-R02-01 · R02</option><option _ngcontent-ng-c2546667611="" value="V2">V2 · WF01R/CAL01 · R01</option></select><select _ngcontent-ng-c2546667611="" aria-label="V3 research target" class="model"><option _ngcontent-ng-c2546667611="" value="FALL_excursion_pct_5">Sudden fall · 5m</option><option _ngcontent-ng-c2546667611="" value="VOLATILITY_EXPANSION_range_atr_5">ATR expansion · 5m</option><option _ngcontent-ng-c2546667611="" value="base_3">Base formation · 3m</option><option _ngcontent-ng-c2546667611="" value="bull_Percent_3">Bull trap · 3m</option><option _ngcontent-ng-c2546667611="" value="failure_5">Failed recovery · 5m</option><!--container--></select><!--container--><div _ngcontent-ng-c2546667611="" class="reason">DATA UNAVAILABLE<small _ngcontent-ng-c2546667611="">Historical and replay views are isolated from live V3 observations.</small></div><!--container--><!--container--><!--container--><p _ngcontent-ng-c2546667611="">1m model input · Completed 5m context. Changing chart intervals does not change the model. No candidate qualified.</p></aside></div><div _ngcontent-ng-c2546667611="" class="ribbon panel"><div _ngcontent-ng-c2546667611="">Market regime<strong _ngcontent-ng-c2546667611="">Unavailable</strong></div><div _ngcontent-ng-c2546667611="">Sector<strong _ngcontent-ng-c2546667611="">Unavailable</strong></div><div _ngcontent-ng-c2546667611="">Fall / rise score<strong _ngcontent-ng-c2546667611="">Unavailable / Unavailable</strong></div><div _ngcontent-ng-c2546667611="">Feature quality<strong _ngcontent-ng-c2546667611="">Unavailable</strong></div><div _ngcontent-ng-c2546667611="">Close proxy<strong _ngcontent-ng-c2546667611="">Unavailable</strong></div></div><div _ngcontent-ng-c2546667611="" role="group" aria-label="Intelligence panels" class="tabs"><button _ngcontent-ng-c2546667611="" aria-pressed="true">Session</button><button _ngcontent-ng-c2546667611="" aria-pressed="false">Order flow</button><button _ngcontent-ng-c2546667611="" aria-pressed="false">Derivatives</button><button _ngcontent-ng-c2546667611="" aria-pressed="false">Model review</button><button _ngcontent-ng-c2546667611="" aria-pressed="false">System</button><!--container--></div><div _ngcontent-ng-c2546667611="" class="panels"><section _ngcontent-ng-c2546667611="" class="panel"><h2 _ngcontent-ng-c2546667611="">Market context</h2><dl _ngcontent-ng-c2546667611=""><dt _ngcontent-ng-c2546667611="">Trend</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Volatility</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Structure</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Broad market</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Sector</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Alignment</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><!--container--></dl><!--container--><dl _ngcontent-ng-c2546667611=""><dt _ngcontent-ng-c2546667611="">vs NIFTY</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">vs BANKNIFTY</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">vs NIFTY PSE</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><!--container--></dl></section><section _ngcontent-ng-c2546667611="" class="panel"><h2 _ngcontent-ng-c2546667611="">Movement &amp; recovery</h2><dl _ngcontent-ng-c2546667611=""><dt _ngcontent-ng-c2546667611="">Fall</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Rise</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Recovery</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Base</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Upside · ATR</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Downside · ATR</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Upside · %</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><dt _ngcontent-ng-c2546667611="">Downside · %</dt><dd _ngcontent-ng-c2546667611="">Unavailable</dd><!--container--></dl><!--container--></section><section _ngcontent-ng-c2546667611="" class="panel"><div _ngcontent-ng-c2546667611="" class="row"><h2 _ngcontent-ng-c2546667611="">Event timeline</h2><span _ngcontent-ng-c2546667611="">0 · IST</span></div><div _ngcontent-ng-c2546667611="" class="tape"><!--container--><p _ngcontent-ng-c2546667611="">No matching transitions at this time.</p><!--container--></div></section></div><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--></section></bel-intelligence><!--container--></main></app-root>
+<script src="polyfills.js" type="module"></script><script src="main.js" type="module"></script>
+
+</body></html>

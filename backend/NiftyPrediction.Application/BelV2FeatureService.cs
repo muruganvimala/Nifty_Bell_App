@@ -96,7 +96,7 @@ public sealed class BelV2FeatureService(BelMovementService movements,RecoveryOpt
             q.ReceivedTimestampUtc<=q.AvailableAtUtc && Valid(q.ExchangeTimestampUtc,q.AvailableAtUtc);
         var future=d?.Futures.Current;
         if(future==null || !future.Quality.FreshQuote || !Quote(future.Quote) || !Quote(d?.Spot)) future=null;
-        var chain=d?.Options.OrderBy(o=>o.Chain.Expiry).FirstOrDefault(o=>o.Chain.Expiry>=day &&
+        var chain=d?.Options.OrderBy(o=>o.Chain.Expiry).FirstOrDefault(o=>o.Chain.Expiry>=day && o.Chain.SpotFresh &&
             o.Chain.Contracts.All(c=>c.Quality?.FreshQuote==true && Quote(c.Quote) &&
                 (c.Greeks?.ImpliedVolatility is not {} v || Valid(v.ExchangeTimestampUtc,v.AvailableAtUtc) &&
                     v.AvailableAtUtc<=d!.DecisionUtc)));

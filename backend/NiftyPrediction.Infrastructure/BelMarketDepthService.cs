@@ -30,6 +30,13 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
     private MarketDepthQuality _quality,_last;
     private int _epoch;
     private long _lost,_seenLoss,_gaps,_connections,_errors;
+    private readonly Dictionary<string,long> _rejections=[];
+    private string? _lastRejection;
+    private void RecordRejection(string reason)
+    {
+        _lastRejection=reason;
+        _rejections[reason]=_rejections.GetValueOrDefault(reason)+1;
+    }
     private DateTimeOffset? _lastExchange,_lastReceived;
     public bool Enabled=>options.Enabled;
     private void Capture(string? reason,MarketDepthSnapshot? book=null,long count=1)
@@ -50,6 +57,17 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
         _result=null;
         _quality=quality;
         statistics.Reset();
+    }
+
+    private void Reject(MarketDepthQuality quality,string reason)
+    {
+        RecordRejection(reason);
+        // The last accepted snapshot remains usable only until its original freshness deadline.
+        flow?.Reset(reason);
+        liquidity?.Reset(reason);
+        statistics.Reset();
+        Capture(reason);
+        if(store.Latest("BEL")==null) _quality=quality;
     }
 
     public void Connected(string token)
@@ -116,11 +134,12 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
                         _last=quality;
                         _counts[(int)quality]++;
                         if(quality is MarketDepthQuality.DUPLICATE or MarketDepthQuality.OUT_OF_ORDER)
-                        { Capture(quality.ToString()); continue; }
+                        { var reason=_parser.LastRejectionReason??quality.ToString();RecordRejection(reason);Capture(reason);continue; }
                         if(snapshot==null)
                         {
                             if(quality==MarketDepthQuality.INVALID) _errors++;
-                            Clear(quality);
+                            if(quality==MarketDepthQuality.MARKET_CLOSED) {RecordRejection(quality.ToString());Clear(quality);}
+                            else Reject(quality,_parser.LastRejectionReason??quality.ToString());
                             continue;
                         }
                         if(gap || (item.Received-_lastReceived)?.TotalMilliseconds>options.StaleAfterMilliseconds)
@@ -146,7 +165,7 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
                     {
                         _errors++;
                         _last=MarketDepthQuality.INVALID;
-                        Clear(_last);
+                        Reject(_last,"INVALID_PROCESSING");
                     }
                 }
             }
@@ -216,7 +235,8 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
             var status=new BelDepthStatus("BEL",state,quality,classification,age,
                 (_lastReceived-_lastExchange)?.TotalMilliseconds,
                 _counts[(int)MarketDepthQuality.VALID]+_counts[(int)MarketDepthQuality.PARTIAL],
-                dropped,_gaps,Math.Max(0,_connections-1),_errors,_last,counts,statistics.Evicted);
+                dropped,_gaps,Math.Max(0,_connections-1),_errors,_last,counts,statistics.Evicted)
+                {RejectionCounts=new Dictionary<string,long>(_rejections),LastRejectionReason=_lastRejection};
             return new(status,usable?snapshot:null,usable?_result:null,
                 includeStatistics && usable?statistics.Read(now):[]);
         }

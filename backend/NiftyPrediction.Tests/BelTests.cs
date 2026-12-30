@@ -60,6 +60,43 @@ public class BelTests
         Assert.Null(Quote(301,1000)!.IncrementalVolume);
     }
 
+    [Fact]
+    public void OpeningVolumeRequiresObservedPreOpenBaseline()
+    {
+        var decoder=new BelQuoteDecoder(new Dictionary<string,string>{{"7","BEL"}},Open.AddMinutes(-2));
+        byte[] Packet(DateTimeOffset time,long total)
+        {
+            var bytes=new byte[123];bytes[0]=2;bytes[1]=1;bytes[2]=(byte)'7';
+            BinaryPrimitives.WriteInt64LittleEndian(bytes.AsSpan(35),time.ToUnixTimeMilliseconds());
+            BinaryPrimitives.WriteInt64LittleEndian(bytes.AsSpan(43),12345);
+            BinaryPrimitives.WriteInt64LittleEndian(bytes.AsSpan(67),total);
+            return bytes;
+        }
+        var before=Open.AddSeconds(-10);
+        Assert.Null(decoder.Decode(Packet(before,900),before));
+        Assert.Equal(900,decoder.LastPreOpenBaseline!.Value.CumulativeVolume);
+        var first=Open.AddSeconds(5);
+        Assert.Equal(10m,decoder.Decode(Packet(first,910),first)!.IncrementalVolume);
+        var noBaseline=new BelQuoteDecoder(new Dictionary<string,string>{{"7","BEL"}},Open.AddMinutes(-2));
+        Assert.Null(noBaseline.Decode(Packet(first,910),first)!.IncrementalVolume);
+    }
+
+    [Fact]
+    public void IndexQuoteAcceptsChangedPriceWithoutProviderSequence()
+    {
+        var decoder=new BelQuoteDecoder(new Dictionary<string,string>{{"7","PSE"}},Open);
+        var bytes=new byte[123];bytes[0]=2;bytes[1]=1;bytes[2]=(byte)'7';
+        var time=Open.AddSeconds(10);
+        BinaryPrimitives.WriteInt64LittleEndian(bytes.AsSpan(35),time.ToUnixTimeMilliseconds());
+        BinaryPrimitives.WriteInt64LittleEndian(bytes.AsSpan(43),12345);
+        var first=decoder.Decode(bytes,time)!;
+        Assert.Null(first.SequenceNumber);Assert.Null(first.IncrementalVolume);
+        Assert.Null(decoder.Decode(bytes,time));
+        BinaryPrimitives.WriteInt64LittleEndian(bytes.AsSpan(43),12346);
+        var changed=decoder.Decode(bytes,time)!;
+        Assert.Equal(123.46m,changed.Price);Assert.NotEqual(first.EventId,changed.EventId);
+    }
+
     [Theory]
     [InlineData("BEL")]
     [InlineData("NIFTY")]

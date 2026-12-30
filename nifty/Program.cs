@@ -120,6 +120,7 @@ if(derivatives.Enabled)
 var features=builder.Configuration.GetSection("BelV2:Features").Get<FeatureOptions>()??new();
 builder.Services.AddSingleton(features);
 builder.Services.AddScoped<BelV2FeatureService>();
+builder.Services.AddScoped<NseMcpApi.Controllers.BelV3ReplayService>();
 builder.Services.AddSingleton<BelFeaturePublisher>();
 builder.Services.AddHttpClient<BelSignalDecisionService>(client=>
 {
@@ -128,6 +129,13 @@ builder.Services.AddHttpClient<BelSignalDecisionService>(client=>
 }).ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false,UseProxy=false});
 builder.Services.AddSingleton<BelDecisionWorker>();
 builder.Services.AddHostedService(sp=>sp.GetRequiredService<BelDecisionWorker>());
+builder.Services.AddHttpClient<BelV3ResearchService>(client=>
+{
+    client.BaseAddress=new Uri("http://127.0.0.1:8193/");
+    client.Timeout=TimeSpan.FromSeconds(5);
+}).ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false,UseProxy=false});
+builder.Services.AddSingleton<BelV3DecisionWorker>();
+builder.Services.AddHostedService(sp=>sp.GetRequiredService<BelV3DecisionWorker>());
 builder.Services.AddScoped<BelGapRecovery>();
 var traps=builder.Configuration.GetSection("BelV2:Traps").Get<TrapOptions>()??new();
 traps.Validate();
@@ -262,6 +270,8 @@ if(builder.Configuration.GetValue<bool>("Observation:BindingOnly"))
        profile.Archive!=archive.Enabled || derivatives.Enabled!=(profile.Futures||profile.Options) ||
        derivatives.EnableGreeks) throw new InvalidOperationException("Observation binding mismatch");
     var prospective=builder.Configuration.GetValue<bool>("Observation:Prospective");
+    if(builder.Configuration.GetValue<bool>("Observation:V3Prospective") &&
+        !app.Services.GetRequiredService<BelV3DecisionWorker>().Enabled) throw new InvalidOperationException("Missing V3 research pipeline");
     if(prospective && !(features.Enabled && features.Live && features.Archive && movements.Enabled && movements.Live &&
         regime.Enabled && regime.Live && traps.Enabled && traps.Live && recovery.Enabled && recovery.Live &&
         builder.Configuration.GetValue<bool>("BelV2:Decisions:Observe"))) throw new InvalidOperationException("Missing research pipeline");
@@ -280,6 +290,10 @@ if(profile.Live || builder.Configuration.GetValue<bool>("Observation:CheckOnly")
     if(builder.Configuration.GetValue<bool>("Observation:CheckOnly")) return;
 }
 app.MapGet("/api/bel/v2/system/status",(ObservationMonitor monitor)=>monitor.Status);
+app.MapGet("/api/bel/v3/observation/status",(BelV3DecisionWorker worker)=>worker.Stats);
+app.MapGet("/api/bel/v3/observation/latest",(BelV3DecisionWorker worker)=>worker.Latest);
+app.MapGet("/api/bel/v3/review",async (BelV3ResearchService service,CancellationToken ct)=>
+    await service.Review(ct) is {} review ? Results.Ok(review):Results.StatusCode(503));
 if(app.Environment.IsDevelopment())
 {
     app.UseSwagger();

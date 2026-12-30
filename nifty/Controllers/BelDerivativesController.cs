@@ -29,7 +29,7 @@ public sealed class BelDerivativesController(BelDerivativesService service):Cont
             "pcr"=>x?.Positioning,
             "iv"=>x?.Volatility.Status=="AVAILABLE"?x.Volatility:null,
             "divergence"=>v==null?null:new {v.Divergence,v.Futures,v.Options},
-            "coverage"=>x==null?null:new {x.Chain.ExpectedLegs,x.Chain.FreshLegs,x.Chain.Strikes,Subscribed=x.Chain.Contracts.Length},
+            "coverage"=>x==null?null:new {x.Chain.ExpectedLegs,x.Chain.FreshLegs,x.Chain.FreshQuoteLegs,x.Chain.StaleOrMissingLegs,x.Chain.SpotFresh,x.Chain.Strikes,Subscribed=x.Chain.Contracts.Length},
             _=>v
         };
         var status=!service.Enabled?"DISABLED":value==null?"UNAVAILABLE":"AVAILABLE";

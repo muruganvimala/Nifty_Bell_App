@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.SignalR;
 using NiftyPrediction.Application;
 using NiftyPrediction.Domain;
+using NseMcpApi.Controllers;
+using Microsoft.AspNetCore.Mvc;
 
 namespace NseMcpApi.Hubs;
 
@@ -27,6 +29,14 @@ public sealed class MarketHub : Hub
 
     public Task SubscribeNifty() => Groups.AddToGroupAsync(Context.ConnectionId, NiftyGroup);
     public Task UnsubscribeNifty() => Groups.RemoveFromGroupAsync(Context.ConnectionId, NiftyGroup);
+
+    public async Task ReplayBelV3(DateTimeOffset asOfUtc,[FromServices] BelV3ReplayService replay)
+    {
+        if(!replay.Allowed(asOfUtc,"REPLAY"))throw new HubException("Completed offline historical cutoff required.");
+        var result=await replay.Run(asOfUtc,"REPLAY",false,Context.ConnectionAborted);
+        // Caller-only replay event. Never broadcast retrospective scores to subscribed live clients.
+        await Clients.Caller.SendAsync("BelV3ReplayPrediction",result,Context.ConnectionAborted);
+    }
 }
 
 public sealed class SignalRMarketRealtimePublisher(IHubContext<MarketHub> hub) : IMarketRealtimePublisher, IPredictionPublisher, IBelPublisher, IBelPressurePublisher, IBelWarningPublisher, IBelPaperPublisher

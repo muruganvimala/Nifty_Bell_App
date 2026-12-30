@@ -28,10 +28,14 @@ function Test-NiftyService([int]$Port,[string]$Mode){
         }
         if($Port -eq 5193){
             $health=Invoke-RestMethod $apiUrl -TimeoutSec 4
-            return ($health.mode -eq $Mode -and $health.sql -eq 'HEALTHY' -and $health.python.nifty -and $health.python.bel5 -and $health.python.bel1 -and $health.python.cal01)
+            return ($health.mode -eq $Mode -and $health.sql -eq 'HEALTHY' -and $health.python.nifty -and $health.python.bel5 -and $health.python.bel1 -and $health.python.cal01 -and (!$V3Prospective -or ($health.python.v3 -and $health.researchV3.enabled -and !$health.researchV3.reviewRequired)))
         }
         if($Port -eq 8193){
             $v=Invoke-RestMethod 'http://127.0.0.1:8193/model-status' -TimeoutSec 5 -MaximumRedirection 0
+            if($V3Prospective){
+                $v3=Invoke-RestMethod 'http://127.0.0.1:8193/v3/model-status' -TimeoutSec 5 -MaximumRedirection 0
+                if($v3.release -ne 'cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a' -or $v3.decision -ne 'NO_TRADE' -or !$v3.researchOnly -or $v3.activation -or $v3.plans.Count -ne 5){return $false}
+            }
             return ($v.release -eq '4abae9b5fb33cbe5de31e5288691bfd9f3c425c522deda11009dc266e192de2e' -and
                 $v.researchOnly -eq $true -and $v.activation -eq $false -and $v.decision -eq 'NO_TRADE' -and $v.plans.Count -eq 71)
         }
