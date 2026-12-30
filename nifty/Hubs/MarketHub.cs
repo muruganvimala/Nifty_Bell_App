@@ -30,6 +30,8 @@ public sealed class MarketHub : Hub
     public Task SubscribeNifty() => Groups.AddToGroupAsync(Context.ConnectionId, NiftyGroup);
     public Task UnsubscribeNifty() => Groups.RemoveFromGroupAsync(Context.ConnectionId, NiftyGroup);
 
+    public bool AcknowledgeBelV3(string signalId,[FromServices] BelV3DecisionWorker worker)=>worker.Acknowledge(signalId);
+
     public async Task ReplayBelV3(DateTimeOffset asOfUtc,[FromServices] BelV3ReplayService replay)
     {
         if(!replay.Allowed(asOfUtc,"REPLAY"))throw new HubException("Completed offline historical cutoff required.");

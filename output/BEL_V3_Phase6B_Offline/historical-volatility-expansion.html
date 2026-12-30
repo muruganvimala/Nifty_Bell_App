@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head>
+  <script type="module" src="/@vite/client"></script>
+
+  <meta charset="utf-8">
+  <title>NIFTY Research Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%2364eac4'/%3E%3Cpath stroke='%230a2025' stroke-width='4' d='M8 15v6m7-11v7m7-7v4'/%3E%3C/svg%3E">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css"><style>
+
+[_nghost-ng-c3969532995] {
+  display: block;
+  color: #99adc5;
+  --mint:#5be3c2;
+  --edge:#263549;
+  --white:#ebf3fe;
+  font: 13px/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.page[_ngcontent-ng-c3969532995] {
+  max-width: 1550px;
+  margin: auto;
+  padding: 24px clamp(16px, 3vw, 48px);
+}
+.row[_ngcontent-ng-c3969532995], 
+.tags[_ngcontent-ng-c3969532995], 
+.controls[_ngcontent-ng-c3969532995], 
+.scrub[_ngcontent-ng-c3969532995], 
+.modes[_ngcontent-ng-c3969532995], 
+.tabs[_ngcontent-ng-c3969532995], 
+.ribbon[_ngcontent-ng-c3969532995], 
+.pairs[_ngcontent-ng-c3969532995] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row[_ngcontent-ng-c3969532995] {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.compact[_ngcontent-ng-c3969532995] {
+  justify-content: flex-start;
+  gap: 9px;
+}
+h1[_ngcontent-ng-c3969532995], 
+h2[_ngcontent-ng-c3969532995], 
+h3[_ngcontent-ng-c3969532995], 
+strong[_ngcontent-ng-c3969532995], 
+b[_ngcontent-ng-c3969532995], 
+dd[_ngcontent-ng-c3969532995] {
+  color: var(--white);
+}
+h1[_ngcontent-ng-c3969532995], 
+h2[_ngcontent-ng-c3969532995], 
+h3[_ngcontent-ng-c3969532995] {
+  margin: 0;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+h1[_ngcontent-ng-c3969532995] {
+  font-size: clamp(25px, 2.1vw, 36px);
+}
+h2[_ngcontent-ng-c3969532995] {
+  font-size: 16px;
+}
+h3[_ngcontent-ng-c3969532995] {
+  font-size: 14px;
+  margin-top: 14px;
+}
+.eyebrow[_ngcontent-ng-c3969532995] {
+  color: var(--mint);
+  font-size: 10px;
+  letter-spacing: .17em;
+  font-weight: 650;
+}
+.eyebrow[_ngcontent-ng-c3969532995]   span[_ngcontent-ng-c3969532995] {
+  margin: 0 5px;
+}
+.tags[_ngcontent-ng-c3969532995]   b[_ngcontent-ng-c3969532995], 
+.lock[_ngcontent-ng-c3969532995] {
+  font: 600 11px system-ui;
+  letter-spacing: .06em;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #172b3d;
+  color: #9ecaf6;
+  border: 1px solid #28445d;
+}
+.lock[_ngcontent-ng-c3969532995], 
+.tags[_ngcontent-ng-c3969532995]   .lock[_ngcontent-ng-c3969532995], 
+.reason[_ngcontent-ng-c3969532995], 
+.note[_ngcontent-ng-c3969532995] {
+  background: #30281e;
+  color: #ffcb87;
+  border: 1px solid #59412b;
+}
+.lock[_ngcontent-ng-c3969532995] {
+  white-space: nowrap;
+}
+button[_ngcontent-ng-c3969532995], 
+select[_ngcontent-ng-c3969532995], 
+input[_ngcontent-ng-c3969532995] {
+  font: inherit;
+  background: #142032;
+  color: #ceddee;
+  border: 1px solid #304157;
+  border-radius: 7px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+button[_ngcontent-ng-c3969532995]:hover:not(:disabled), 
+select[_ngcontent-ng-c3969532995]:hover {
+  color: white;
+  border-color: var(--mint);
+}
+button[_ngcontent-ng-c3969532995]:disabled {
+  cursor: default;
+}
+button[_ngcontent-ng-c3969532995]:focus-visible, 
+select[_ngcontent-ng-c3969532995]:focus-visible, 
+input[_ngcontent-ng-c3969532995]:focus-visible {
+  outline: 2px solid var(--mint);
+}
+.controls[_ngcontent-ng-c3969532995] {
+  margin: 19px 0;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.modes[_ngcontent-ng-c3969532995] {
+  gap: 2px;
+  background: #0e1826;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+}
+.modes[_ngcontent-ng-c3969532995]   button[_ngcontent-ng-c3969532995] {
+  color: #9bacc2;
+  background: none;
+  border: 0;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.modes[_ngcontent-ng-c3969532995]   button[aria-pressed=true][_ngcontent-ng-c3969532995], 
+.play[_ngcontent-ng-c3969532995] {
+  background: #173c3a;
+  color: var(--mint);
+}
+.scrub[_ngcontent-ng-c3969532995] {
+  flex: 1;
+  min-width: 175px;
+  gap: 8px;
+}
+.scrub[_ngcontent-ng-c3969532995]   input[_ngcontent-ng-c3969532995] {
+  flex: 1;
+  min-width: 60px;
+  padding: 0;
+  accent-color: var(--mint);
+}
+.scrub[_ngcontent-ng-c3969532995]   button[_ngcontent-ng-c3969532995] {
+  padding: 4px 9px;
+}
+.row[_ngcontent-ng-c3969532995]   input[type=time][_ngcontent-ng-c3969532995] {
+  width: 116px;
+}
+.grid[_ngcontent-ng-c3969532995], 
+.panels[_ngcontent-ng-c3969532995] {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(310px, 1fr);
+  gap: 16px;
+}
+.panels[_ngcontent-ng-c3969532995] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.panel[_ngcontent-ng-c3969532995] {
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: #101a29;
+  padding: 19px;
+}
+.chart[_ngcontent-ng-c3969532995]    > .row[_ngcontent-ng-c3969532995] {
+  margin-bottom: 8px;
+}
+.chart[_ngcontent-ng-c3969532995]   strong[_ngcontent-ng-c3969532995] {
+  font-size: 15px;
+}
+.chart[_ngcontent-ng-c3969532995]   select[_ngcontent-ng-c3969532995] {
+  font-size: 12px;
+}
+.quote[_ngcontent-ng-c3969532995] {
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.45;
+}
+.quote[_ngcontent-ng-c3969532995]   span[_ngcontent-ng-c3969532995] {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--mint);
+  margin-left: 6px;
+}
+.down[_ngcontent-ng-c3969532995], 
+.quote[_ngcontent-ng-c3969532995]   span.down[_ngcontent-ng-c3969532995] {
+  color: #ff8495;
+}
+.empty[_ngcontent-ng-c3969532995] {
+  height: 340px;
+  display: grid;
+  place-items: center;
+}
+.decision[_ngcontent-ng-c3969532995] {
+  background:
+    linear-gradient(
+      145deg,
+      #142238,
+      #101a29 68%);
+}
+.model[_ngcontent-ng-c3969532995] {
+  width: 100%;
+  margin-top: 22px;
+  padding: 11px;
+}
+.pairs[_ngcontent-ng-c3969532995] {
+  margin: 19px 0;
+  gap: 32px;
+}
+.pairs[_ngcontent-ng-c3969532995]   b[_ngcontent-ng-c3969532995] {
+  display: block;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -.03em;
+}
+.pairs[_ngcontent-ng-c3969532995]    > div[_ngcontent-ng-c3969532995]:first-child   b[_ngcontent-ng-c3969532995] {
+  color: var(--mint);
+}
+.track[_ngcontent-ng-c3969532995] {
+  position: relative;
+  height: 7px;
+  border-radius: 20px;
+  background: #2b3b51;
+  margin: 12px 0;
+}
+.track[_ngcontent-ng-c3969532995]   i[_ngcontent-ng-c3969532995] {
+  display: block;
+  background: var(--mint);
+  height: 100%;
+  border-radius: inherit;
+}
+.track[_ngcontent-ng-c3969532995]   u[_ngcontent-ng-c3969532995] {
+  position: absolute;
+  height: 17px;
+  width: 2px;
+  background: #ffc775;
+  top: -5px;
+}
+.reason[_ngcontent-ng-c3969532995], 
+.note[_ngcontent-ng-c3969532995] {
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.reason[_ngcontent-ng-c3969532995] {
+  margin: 16px 0;
+  font-weight: 600;
+}
+.reason[_ngcontent-ng-c3969532995]   small[_ngcontent-ng-c3969532995] {
+  margin-top: 6px;
+  color: #e6bc83;
+  font-weight: 400;
+}
+small[_ngcontent-ng-c3969532995] {
+  display: block;
+  color: #97a9c1;
+  font-size: 11px;
+}
+p[_ngcontent-ng-c3969532995] {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.note[_ngcontent-ng-c3969532995] {
+  margin: 0 0 14px;
+}
+.panel[_ngcontent-ng-c3969532995]   .note[_ngcontent-ng-c3969532995] {
+  margin-top: 14px;
+}
+dl[_ngcontent-ng-c3969532995] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 15px 0 0;
+  min-width: 0;
+}
+dd[_ngcontent-ng-c3969532995] {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ribbon[_ngcontent-ng-c3969532995] {
+  margin: 16px 0 8px;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+}
+.ribbon[_ngcontent-ng-c3969532995]    > div[_ngcontent-ng-c3969532995] {
+  flex: 1;
+  min-width: 125px;
+}
+.ribbon[_ngcontent-ng-c3969532995]   strong[_ngcontent-ng-c3969532995] {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.tabs[_ngcontent-ng-c3969532995] {
+  gap: 21px;
+  overflow: auto;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 16px;
+}
+.tabs[_ngcontent-ng-c3969532995]   button[_ngcontent-ng-c3969532995] {
+  color: #adbed2;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 13px 1px;
+  border-bottom: 2px solid transparent;
+  font-weight: 550;
+}
+.tabs[_ngcontent-ng-c3969532995]   button[aria-pressed=true][_ngcontent-ng-c3969532995] {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.tape[_ngcontent-ng-c3969532995] {
+  max-height: 274px;
+  overflow: auto;
+  margin-top: 9px;
+  scrollbar-width: thin;
+}
+.tape[_ngcontent-ng-c3969532995]   button[_ngcontent-ng-c3969532995] {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  background: none;
+  width: 100%;
+  text-align: left;
+  padding: 9px 2px;
+}
+.tape[_ngcontent-ng-c3969532995]   button[_ngcontent-ng-c3969532995]:disabled {
+  opacity: 1;
+}
+.mark[_ngcontent-ng-c3969532995]:not(.down) {
+  color: var(--mint);
+}
+.amber[_ngcontent-ng-c3969532995] {
+  color: #ffc775;
+}
+time[_ngcontent-ng-c3969532995] {
+  color: #99afc8;
+}
+.scroll[_ngcontent-ng-c3969532995] {
+  overflow: auto;
+  max-height: 340px;
+}
+table[_ngcontent-ng-c3969532995] {
+  color: var(--white);
+}
+td[_ngcontent-ng-c3969532995], 
+th[_ngcontent-ng-c3969532995] {
+  border-color: var(--edge);
+  padding: 10px 6px;
+}
+th[_ngcontent-ng-c3969532995] {
+  color: #a6bdd9;
+  font-weight: 500;
+}
+@media (max-width: 1050px) {
+  .grid[_ngcontent-ng-c3969532995] {
+    grid-template-columns: 1fr;
+  }
+  .panels[_ngcontent-ng-c3969532995] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panels[_ngcontent-ng-c3969532995]    > [_ngcontent-ng-c3969532995]:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 670px) {
+  .panels[_ngcontent-ng-c3969532995] {
+    grid-template-columns: 1fr;
+  }
+  .panel[_ngcontent-ng-c3969532995] {
+    padding: 14px;
+  }
+  .controls[_ngcontent-ng-c3969532995] {
+    gap: 7px;
+  }
+  .scrub[_ngcontent-ng-c3969532995] {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .tabs[_ngcontent-ng-c3969532995] {
+    gap: 16px;
+  }
+  .page[_ngcontent-ng-c3969532995] {
+    padding-top: 17px;
+  }
+  .controls[_ngcontent-ng-c3969532995]   .modes[_ngcontent-ng-c3969532995] {
+    flex-basis: 100%;
+  }
+  .modes[_ngcontent-ng-c3969532995]   button[_ngcontent-ng-c3969532995] {
+    flex: 1;
+  }
+  .clock[_ngcontent-ng-c3969532995] {
+    padding: 8px;
+  }
+  .compact[_ngcontent-ng-c3969532995] {
+    gap: 6px;
+  }
+  .ribbon[_ngcontent-ng-c3969532995] {
+    gap: 14px;
+  }
+}
+/*# sourceMappingURL=/bel-intelligence.component.css.map */</style><style>
+
+[_nghost-ng-c1534085375] {
+  display: block;
+  min-width: 0;
+}
+svg[_ngcontent-ng-c1534085375] {
+  width: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+  min-width: 650px;
+}
+.canvas[_ngcontent-ng-c1534085375] {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+text[_ngcontent-ng-c1534085375] {
+  fill: #99abc1;
+  font: 12px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 670px) {
+  svg[_ngcontent-ng-c1534085375] {
+    min-width: 0;
+  }
+  text[_ngcontent-ng-c1534085375] {
+    font-size: 21px;
+  }
+}
+.tools[_ngcontent-ng-c1534085375], 
+.ohlc[_ngcontent-ng-c1534085375], 
+.lines[_ngcontent-ng-c1534085375] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #9ab0c7;
+  font-size: 12px;
+}
+.tools[_ngcontent-ng-c1534085375] {
+  justify-content: space-between;
+}
+.ohlc[_ngcontent-ng-c1534085375] {
+  gap: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.ohlc[_ngcontent-ng-c1534085375]   b[_ngcontent-ng-c1534085375] {
+  font-weight: 500;
+  color: #e3eef8;
+}
+.zoom[_ngcontent-ng-c1534085375] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.zoom[_ngcontent-ng-c1534085375]   button[_ngcontent-ng-c1534085375] {
+  border: 1px solid #2a3b50;
+  background: #121f30;
+  padding: 4px 9px;
+  font-size: 13px;
+}
+button[_ngcontent-ng-c1534085375]:disabled {
+  cursor: default;
+  opacity: .45;
+}
+.lines[_ngcontent-ng-c1534085375]   button[_ngcontent-ng-c1534085375] {
+  background: none;
+  padding: 4px 0;
+  color: inherit;
+  font-size: 11px;
+}
+i[_ngcontent-ng-c1534085375] {
+  display: inline-block;
+  height: 2px;
+  width: 14px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.lines[_ngcontent-ng-c1534085375]   button[aria-pressed=false][_ngcontent-ng-c1534085375] {
+  text-decoration: line-through;
+  opacity: .5;
+}
+.key[_ngcontent-ng-c1534085375] {
+  color: #ffbc67;
+}
+.tip[_ngcontent-ng-c1534085375] {
+  min-height: 22px;
+  color: #dceaf8;
+  font-size: 12px;
+  padding-top: 4px;
+}
+input[_ngcontent-ng-c1534085375] {
+  width: 100%;
+  accent-color: #50dcc2;
+}
+.tick[_ngcontent-ng-c1534085375] {
+  stroke: #243449;
+  stroke-dasharray: 3 5;
+}
+/*# sourceMappingURL=/bel-session-chart.component.css.map */</style></head>
+<body>
+  <app-root ng-version="20.3.36"><header class="desk"><div class="shell header"><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#64eac4"></rect><path stroke="#0a2025" stroke-width="2" d="M8 12v12m7-18v15m7-14v10"></path><path stroke="#0a2025" stroke-width="4" d="M8 15v6m7-11v7m7-7v4"></path></svg><strong>NIFTY Research</strong><!--container--></div><nav aria-label="Main navigation"><a routerlink="/" routerlinkactive="active" href="/">Dashboard</a><a routerlink="/bel-intelligence" routerlinkactive="active" href="/bel-intelligence" class="active">BEL Intelligence</a><a routerlink="/demo" routerlinkactive="active" href="/demo">Demo</a><a routerlink="/history" routerlinkactive="active" href="/history">History</a><a routerlink="/paper-trading" routerlinkactive="active" href="/paper-trading">Paper Trading</a><a routerlink="/market-data" routerlinkactive="active" href="/market-data">Market Data</a></nav></div></header><main class="desk"><!--container--><router-outlet></router-outlet><bel-intelligence _nghost-ng-c3969532995=""><section _ngcontent-ng-c3969532995="" class="page"><div _ngcontent-ng-c3969532995="" class="heading row"><div _ngcontent-ng-c3969532995=""><div _ngcontent-ng-c3969532995="" class="eyebrow">NSE / CASH EQUITY <span _ngcontent-ng-c3969532995="">·</span> BEL V3</div><h1 _ngcontent-ng-c3969532995="">BEL Intelligence</h1></div><div _ngcontent-ng-c3969532995="" class="tags"><b _ngcontent-ng-c3969532995="">RESEARCH_ONLY</b><b _ngcontent-ng-c3969532995="" class="lock">NO_TRADE</b></div></div><div _ngcontent-ng-c3969532995="" class="controls row"><div _ngcontent-ng-c3969532995="" class="modes"><button _ngcontent-ng-c3969532995="" aria-pressed="true">HISTORICAL</button><button _ngcontent-ng-c3969532995="" aria-pressed="false">REPLAY</button><button _ngcontent-ng-c3969532995="" aria-pressed="false">LIVE</button><!--container--></div><input _ngcontent-ng-c3969532995="" type="date" aria-label="Trading date" min="2000-01-01" max="2026-12-30"><input _ngcontent-ng-c3969532995="" type="time" aria-label="Decision time IST" class="clock" min="09:16" max="15:30"><span _ngcontent-ng-c3969532995="">IST</span><!--container--><div _ngcontent-ng-c3969532995="" class="scrub"><button _ngcontent-ng-c3969532995="" aria-label="Previous minute">−</button><input _ngcontent-ng-c3969532995="" type="range" aria-label="Session replay" min="1" max="375"><button _ngcontent-ng-c3969532995="" aria-label="Next minute">+</button></div><!--container--><!--container--><button _ngcontent-ng-c3969532995="" aria-label="Refresh session">↻ Refresh</button></div><!--container--><!--container--><div _ngcontent-ng-c3969532995="" class="grid"><section _ngcontent-ng-c3969532995="" class="panel chart"><div _ngcontent-ng-c3969532995="" class="row"><div _ngcontent-ng-c3969532995=""><div _ngcontent-ng-c3969532995="" class="row compact"><strong _ngcontent-ng-c3969532995="">BEL · 5 min</strong><span _ngcontent-ng-c3969532995="">11 bars</span><!--container--></div><div _ngcontent-ng-c3969532995="" class="quote">₹419.15 <span _ngcontent-ng-c3969532995="" class="down">-1.4%</span><!--container--></div><!--container--></div><div _ngcontent-ng-c3969532995="" class="row compact"><select _ngcontent-ng-c3969532995="" aria-label="Event overlay"><option _ngcontent-ng-c3969532995="" value="Key events">Key events</option><option _ngcontent-ng-c3969532995="" value="Move">Move</option><option _ngcontent-ng-c3969532995="" value="Recovery">Recovery</option><option _ngcontent-ng-c3969532995="" value="Base">Base</option><option _ngcontent-ng-c3969532995="" value="Break">Break</option><option _ngcontent-ng-c3969532995="" value="Trap">Trap</option><option _ngcontent-ng-c3969532995="" value="All">All</option><!--container--></select><div _ngcontent-ng-c3969532995="" class="modes"><button _ngcontent-ng-c3969532995="" aria-pressed="false">1m</button><button _ngcontent-ng-c3969532995="" aria-pressed="true">5m</button><!--container--></div></div></div><bel-session-chart _ngcontent-ng-c3969532995="" _nghost-ng-c1534085375=""><div _ngcontent-ng-c1534085375="" class="tools"><div _ngcontent-ng-c1534085375="" class="ohlc"><b _ngcontent-ng-c1534085375="">10:05 IST</b><span _ngcontent-ng-c1534085375="">O <b _ngcontent-ng-c1534085375="">419.85</b></span><span _ngcontent-ng-c1534085375="">H <b _ngcontent-ng-c1534085375="">420.05</b></span><span _ngcontent-ng-c1534085375="">L <b _ngcontent-ng-c1534085375="">419.10</b></span><span _ngcontent-ng-c1534085375="">C <b _ngcontent-ng-c1534085375="">419.15</b></span><!--container--><span _ngcontent-ng-c1534085375="">Vol <b _ngcontent-ng-c1534085375="">60,065</b></span></div><!--container--><div _ngcontent-ng-c1534085375="" class="zoom"><button _ngcontent-ng-c1534085375="" aria-label="Zoom out" disabled="">−</button><button _ngcontent-ng-c1534085375="" aria-label="Reset zoom">1×</button><button _ngcontent-ng-c1534085375="" aria-label="Zoom in">+</button></div></div><div _ngcontent-ng-c1534085375="" class="canvas"><svg _ngcontent-ng-c1534085375="" viewBox="0 0 900 365" role="img" aria-label="BEL candlesticks, volume and event markers in IST"><defs _ngcontent-ng-c1534085375=""><clipPath _ngcontent-ng-c1534085375="" id="pricePane"><rect _ngcontent-ng-c1534085375="" x="6" width="821" height="272"></rect></clipPath></defs><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="40" y2="40"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="44">425.20</text><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="89.25" y2="89.25"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="93.25">423.58</text><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="138.5" y2="138.5"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="142.5">421.95</text><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="187.75" y2="187.75"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="191.75">420.33</text><line _ngcontent-ng-c1534085375="" x1="7" x2="826" class="tick" y1="237" y2="237"></line><text _ngcontent-ng-c1534085375="" x="893" text-anchor="end" y="241">418.70</text><!--container--><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="8" x2="8"></line><text _ngcontent-ng-c1534085375="" y="355" x="8" text-anchor="start">09:15</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="156.72727272727272" x2="156.72727272727272"></line><text _ngcontent-ng-c1534085375="" y="355" x="156.72727272727272" text-anchor="middle">09:25</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="305.45454545454544" x2="305.45454545454544"></line><text _ngcontent-ng-c1534085375="" y="355" x="305.45454545454544" text-anchor="middle">09:35</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="454.18181818181813" x2="454.18181818181813"></line><text _ngcontent-ng-c1534085375="" y="355" x="454.18181818181813" text-anchor="middle">09:45</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="528.5454545454545" x2="528.5454545454545"></line><text _ngcontent-ng-c1534085375="" y="355" x="528.5454545454545" text-anchor="middle">09:50</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="677.2727272727273" x2="677.2727272727273"></line><text _ngcontent-ng-c1534085375="" y="355" x="677.2727272727273" text-anchor="middle">10:00</text><line _ngcontent-ng-c1534085375="" y1="19" y2="331" class="tick" x1="826" x2="826"></line><text _ngcontent-ng-c1534085375="" y="355" x="826" text-anchor="end">10:10</text><!--container--><line _ngcontent-ng-c1534085375="" x1="45.18181818181818" x2="45.18181818181818" y1="40" y2="208.20769230769264" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="29.18181818181818" y="46.06153846153812" width="32" height="154.56923076923147" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="29.18181818181818" width="32" y="280" height="51" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="119.54545454545453" x2="119.54545454545453" y1="149.10769230769125" y2="203.6615384615378" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="103.54545454545453" y="188.50769230769163" width="32" height="12.123076923077946" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="103.54545454545453" width="32" y="303.0634728434708" height="27.936527156529234" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="193.9090909090909" x2="193.9090909090909" y1="173.35384615384547" y2="202.1461538461528" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="177.9090909090909" y="182.44615384615352" width="32" height="6.061538461538106" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="177.9090909090909" width="32" y="308.96140485318307" height="22.038595146816938" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="268.27272727272725" x2="268.27272727272725" y1="168.80769230769232" y2="190.0230769230766" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="252.27272727272725" y="177.90000000000035" width="32" height="6.061538461538106" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="252.27272727272725" width="32" y="319.77989419781494" height="11.220105802185055" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="342.6363636363636" x2="342.6363636363636" y1="164.2615384615374" y2="186.99230769230664" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="326.6363636363636" y="170.32307692307725" width="32" height="9.09230769230632" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="326.6363636363636" width="32" y="317.7948076910864" height="13.205192308913592" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="417" x2="417" y1="159.71538461538427" y2="218.81538461538395" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="401" y="170.32307692307725" width="32" height="40.9153846153836" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="401" width="32" y="310.9798514366277" height="20.02014856337229" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="491.3636363636363" x2="491.3636363636363" y1="197.59999999999965" y2="221.84615384615384" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="475.3636363636363" y="205.17692307692275" width="32" height="4.546153846153146" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="475.3636363636363" width="32" y="322.9214633640353" height="8.0785366359647" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="565.7272727272727" x2="565.7272727272727" y1="205.17692307692275" y2="237" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="549.7272727272727" y="205.17692307692275" width="32" height="24.246153846154186" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="549.7272727272727" width="32" y="320.94598542309234" height="10.054014576907688" fill="#ff7385"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="640.090909090909" x2="640.090909090909" y1="205.17692307692275" y2="233.9692307692301" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="624.090909090909" y="208.20769230769264" width="32" height="21.215384615384295" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="624.090909090909" width="32" y="320.67759334957697" height="10.32240665042306" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="714.4545454545454" x2="714.4545454545454" y1="197.59999999999965" y2="218.81538461538395" stroke="#44dcb9"></line><rect _ngcontent-ng-c1534085375="" x="698.4545454545454" y="199.1153846153846" width="32" height="10.60769230769128" fill="#44dcb9"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="698.4545454545454" width="32" y="326.62507964800346" height="4.374920351996545" fill="#44dcb9"></rect><!--container--><line _ngcontent-ng-c1534085375="" x1="788.8181818181818" x2="788.8181818181818" y1="196.0846153846147" y2="224.87692307692203" stroke="#ff7385"></line><rect _ngcontent-ng-c1534085375="" x="772.8181818181818" y="202.1461538461528" width="32" height="21.215384615386" fill="#ff7385"></rect><rect _ngcontent-ng-c1534085375="" opacity=".54" x="772.8181818181818" width="32" y="324.5152977088895" height="6.484702291110542" fill="#ff7385"></rect><!--container--><!--container--><polyline _ngcontent-ng-c1534085375="" clip-path="url(#pricePane)" fill="none" stroke-width="1.6" stroke="#f4c376" points="45.18181818181818,149.61282051282075 119.54545454545453,160.51782517965336 193.9090909090909,166.07558789383847 268.27272727272725,167.3591214373032 342.6363636363636,168.04358331970116 417,171.97355260490647 491.3636363636363,173.8805267458371 565.7272727272727,176.95329832501278 640.090909090909,179.25858333402493 714.4545454545454,179.89471454052006 788.8181818181818,181.11908418974414" stroke-dasharray=""></polyline><!--container--><polyline _ngcontent-ng-c1534085375="" clip-path="url(#pricePane)" fill="none" stroke-width="1.6" stroke="#69b9fc" points="640.090909090909,202.98669235200143 714.4545454545454,202.21243080467775 788.8181818181818,206.44225233605027" stroke-dasharray=""></polyline><!--container--><!--container--><polyline _ngcontent-ng-c1534085375="" clip-path="url(#pricePane)" fill="none" stroke-width="1.6" stroke="#39d5ab" points="788.8181818181818,237" stroke-dasharray="5 5"></polyline><!--container--><polyline _ngcontent-ng-c1534085375="" clip-path="url(#pricePane)" fill="none" stroke-width="1.6" stroke="#ff8498" points="788.8181818181818,40" stroke-dasharray="5 5"></polyline><!--container--><!--container--><path _ngcontent-ng-c1534085375="" stroke-width="1.5" d="M0 -5L5 4H-5Z" transform="translate(788.8181818181818 185.0846153846147)" fill="#101a29" stroke="#ff8091"><title _ngcontent-ng-c1534085375="">10:10 Strong fall warning</title></path><!--container--><!--container--></svg></div><!--container--><div _ngcontent-ng-c1534085375="" class="lines"><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(244, 195, 118);"></i>VWAP</button><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(105, 185, 252);"></i>EMA 9</button><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(188, 150, 255);"></i>EMA 20</button><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(57, 213, 171);"></i>Support</button><button _ngcontent-ng-c1534085375="" aria-pressed="true"><i _ngcontent-ng-c1534085375="" style="background: rgb(255, 132, 152);"></i>Resistance</button><!--container--><span _ngcontent-ng-c1534085375="" class="key">△ Warning / setup</span><span _ngcontent-ng-c1534085375="">◆ Confirmed</span></div><div _ngcontent-ng-c1534085375="" class="tip"></div></bel-session-chart><!--container--><!--container--></section><aside _ngcontent-ng-c3969532995="" class="panel decision"><div _ngcontent-ng-c3969532995="" class="row"><h2 _ngcontent-ng-c3969532995="">Model signal</h2><span _ngcontent-ng-c3969532995="" class="lock">NO_TRADE</span></div><select _ngcontent-ng-c3969532995="" aria-label="Research release" class="model"><option _ngcontent-ng-c3969532995="" value="V3">V3 · SEL-R02-01 · R02</option><option _ngcontent-ng-c3969532995="" value="V2">V2 · WF01R/CAL01 · R01</option></select><select _ngcontent-ng-c3969532995="" aria-label="V3 research target" class="model"><option _ngcontent-ng-c3969532995="" value="FALL_excursion_pct_5">Sudden fall · 5m</option><option _ngcontent-ng-c3969532995="" value="VOLATILITY_EXPANSION_range_atr_5">ATR expansion · 5m</option><option _ngcontent-ng-c3969532995="" value="base_3">Base formation · 3m</option><option _ngcontent-ng-c3969532995="" value="bull_Percent_3">Bull trap · 3m</option><option _ngcontent-ng-c3969532995="" value="failure_5">Failed recovery · 5m</option><!--container--></select><p _ngcontent-ng-c3969532995="" class="note">HISTORICAL · RETROSPECTIVE RESEARCH · Historical close availability proxy</p><!--container--><div _ngcontent-ng-c3969532995="" class="pairs"><div _ngcontent-ng-c3969532995="">Calibrated<b _ngcontent-ng-c3969532995="">50.7%</b></div><div _ngcontent-ng-c3969532995="">Raw<b _ngcontent-ng-c3969532995="">50.7%</b></div></div><dl _ngcontent-ng-c3969532995=""><dt _ngcontent-ng-c3969532995="">Target</dt><dd _ngcontent-ng-c3969532995="">ATR expansion · 5m</dd><dt _ngcontent-ng-c3969532995="">Model</dt><dd _ngcontent-ng-c3969532995="">SEL-R02-01</dd><dt _ngcontent-ng-c3969532995="">Horizon</dt><dd _ngcontent-ng-c3969532995="">5 min</dd><dt _ngcontent-ng-c3969532995="">Calibration</dt><dd _ngcontent-ng-c3969532995="">raw</dd><dt _ngcontent-ng-c3969532995="">Diagnostic cut</dt><dd _ngcontent-ng-c3969532995="">40.0%</dd><dt _ngcontent-ng-c3969532995="">Quality</dt><dd _ngcontent-ng-c3969532995="">VALID</dd><dt _ngcontent-ng-c3969532995="">Observation</dt><dd _ngcontent-ng-c3969532995="">10:11 IST</dd><dt _ngcontent-ng-c3969532995="">Recorded</dt><dd _ngcontent-ng-c3969532995="">19:50 IST</dd><dt _ngcontent-ng-c3969532995="">Hash</dt><dd _ngcontent-ng-c3969532995="" title="70473c333517e468bbf55873a408c8e1649b2b7ae115b49b0638647f44761bcb">70473c333517e4…</dd></dl><p _ngcontent-ng-c3969532995="">NOT_QUALIFIED</p><!--container--><!--container--><!--container--><!--container--><p _ngcontent-ng-c3969532995="">1m model input · Completed 5m context. Changing chart intervals does not change the model. No candidate qualified.</p></aside></div><div _ngcontent-ng-c3969532995="" class="ribbon panel"><div _ngcontent-ng-c3969532995="">Market regime<strong _ngcontent-ng-c3969532995="">Strong downtrend</strong></div><div _ngcontent-ng-c3969532995="">Sector<strong _ngcontent-ng-c3969532995="">Falling</strong></div><div _ngcontent-ng-c3969532995="">Fall / rise score<strong _ngcontent-ng-c3969532995="">7 / 2</strong></div><div _ngcontent-ng-c3969532995="">Feature quality<strong _ngcontent-ng-c3969532995="">VALID</strong></div><div _ngcontent-ng-c3969532995="">Close proxy<strong _ngcontent-ng-c3969532995="">10:11 IST</strong></div></div><div _ngcontent-ng-c3969532995="" role="group" aria-label="Intelligence panels" class="tabs"><button _ngcontent-ng-c3969532995="" aria-pressed="true">Session</button><button _ngcontent-ng-c3969532995="" aria-pressed="false">Order flow</button><button _ngcontent-ng-c3969532995="" aria-pressed="false">Derivatives</button><button _ngcontent-ng-c3969532995="" aria-pressed="false">Model review</button><button _ngcontent-ng-c3969532995="" aria-pressed="false">System</button><!--container--></div><div _ngcontent-ng-c3969532995="" class="panels"><section _ngcontent-ng-c3969532995="" class="panel"><h2 _ngcontent-ng-c3969532995="">Market context</h2><dl _ngcontent-ng-c3969532995=""><dt _ngcontent-ng-c3969532995="">Trend</dt><dd _ngcontent-ng-c3969532995="">Strong downtrend</dd><dt _ngcontent-ng-c3969532995="">Volatility</dt><dd _ngcontent-ng-c3969532995="">Low volatility</dd><dt _ngcontent-ng-c3969532995="">Structure</dt><dd _ngcontent-ng-c3969532995="">Trend continuation</dd><dt _ngcontent-ng-c3969532995="">Broad market</dt><dd _ngcontent-ng-c3969532995="">Bearish</dd><dt _ngcontent-ng-c3969532995="">Sector</dt><dd _ngcontent-ng-c3969532995="">Falling</dd><dt _ngcontent-ng-c3969532995="">Alignment</dt><dd _ngcontent-ng-c3969532995="">Confirmed</dd><!--container--></dl><!--container--><dl _ngcontent-ng-c3969532995=""><dt _ngcontent-ng-c3969532995="">vs NIFTY</dt><dd _ngcontent-ng-c3969532995="">-0.0%</dd><dt _ngcontent-ng-c3969532995="">vs BANKNIFTY</dt><dd _ngcontent-ng-c3969532995="">-0.0%</dd><dt _ngcontent-ng-c3969532995="">vs NIFTY PSE</dt><dd _ngcontent-ng-c3969532995="">0.0%</dd><!--container--></dl></section><section _ngcontent-ng-c3969532995="" class="panel"><h2 _ngcontent-ng-c3969532995="">Movement &amp; recovery</h2><dl _ngcontent-ng-c3969532995=""><dt _ngcontent-ng-c3969532995="">Fall</dt><dd _ngcontent-ng-c3969532995="">Strong fall warning</dd><dt _ngcontent-ng-c3969532995="">Rise</dt><dd _ngcontent-ng-c3969532995="">Normal</dd><dt _ngcontent-ng-c3969532995="">Recovery</dt><dd _ngcontent-ng-c3969532995="">No setup</dd><dt _ngcontent-ng-c3969532995="">Base</dt><dd _ngcontent-ng-c3969532995="">None</dd><dt _ngcontent-ng-c3969532995="">Upside · ATR</dt><dd _ngcontent-ng-c3969532995="">No breakout</dd><dt _ngcontent-ng-c3969532995="">Downside · ATR</dt><dd _ngcontent-ng-c3969532995="">Breakdown candidate</dd><dt _ngcontent-ng-c3969532995="">Upside · %</dt><dd _ngcontent-ng-c3969532995="">No breakout</dd><dt _ngcontent-ng-c3969532995="">Downside · %</dt><dd _ngcontent-ng-c3969532995="">Breakdown candidate</dd><!--container--></dl><!--container--></section><section _ngcontent-ng-c3969532995="" class="panel"><div _ngcontent-ng-c3969532995="" class="row"><h2 _ngcontent-ng-c3969532995="">Event timeline</h2><span _ngcontent-ng-c3969532995="">1 · IST</span></div><div _ngcontent-ng-c3969532995="" class="tape"><button _ngcontent-ng-c3969532995=""><time _ngcontent-ng-c3969532995="">10:10</time><span _ngcontent-ng-c3969532995="" class="mark down">△</span> Strong fall warning <small _ngcontent-ng-c3969532995=""></small></button><!--container--><!--container--></div></section></div><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--></section></bel-intelligence><!--container--></main></app-root>
+<script src="polyfills.js" type="module"></script><script src="main.js" type="module"></script>
+
+</body></html>

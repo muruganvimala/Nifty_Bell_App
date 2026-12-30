@@ -214,3 +214,81 @@ Registered one Windows scheduled task `BEL-Research-2026-12-31` with one trigger
 Get-ScheduledTaskInfo -TaskName 'BEL-Research-2026-12-31'
 .\Check-NiftySystem.ps1
 ```
+
+## December 30 offline end-to-end V3 inference acceptance
+
+**OFFLINE_VERIFIED: all five frozen SEL-R02-01 classifiers generated actual raw and calibrated probabilities on eligible SQL-backed historical inputs. LIVE_VALIDATION_PENDING / RESEARCH_ONLY / NO_TRADE.** The December 31 task is unchanged. The December 30 live observation remains REVIEW_REQUIRED and excluded from qualification.
+
+### SQL population and chronological replay
+
+Read-only SQL verification selected December 15, 16 and 24, 2026. Each date has 375/375 unique finalized positive-volume BEL one-minute candles, 75/75 valid BEL five-minute candles, and 75/75 aligned five-minute candles for each required NIFTY, BANKNIFTY and PSE context. DEFENCE remains unavailable and the existing PSE fallback is preserved. All dates are previously inspected R02 research sessions. These runs use SQL_CLOSE_PROXY historical availability, not verified historical feed publication time.
+
+`GET /api/bel/v3/replay/session?tradingDate=...` rebuilt all 375 feature rows per date through the corrected existing BelV2FeatureService, then invoked the existing five-plan Python V3 batch scorer for each causal prefix. `GET /api/bel/v3/replay?asOfUtc=...&mode=HISTORICAL|REPLAY` independently computes one historical completed-minute decision; both endpoints are disabled in the live observation host and have no persistence or publication to live groups. The API refuses future, outside-session and LIVE-mode requests with HTTP 400. The caller-only SignalR `ReplayBelV3` invocation returned `BelV3ReplayPrediction` with five records, two actual scores at the tested 14:00 cursor and no event delivered to a separate client subscribed to the BEL live group. Neither the live archive nor the live V3 latest-record dictionary is used for these results.
+
+| Trading date | Frames | Successful fall / volatility / base / bull trap / failed recovery | Successful total | Unavailable total |
+|---|---:|---|---:|---:|
+| 2026-12-15 | 375 | 300 / 300 / 200 / 9 / 200 | 1,009 | 866 |
+| 2026-12-16 | 375 | 296 / 296 / 194 / 5 / 194 | 985 | 890 |
+| 2026-12-24 | 375 | 290 / 290 / 118 / 7 / 118 | 823 | 1,052 |
+| **Total** | **1,125** | **886 / 886 / 512 / 21 / 512** | **2,817** | **2,808** |
+
+All 5,625 plan evaluations returned a research result or explicit abstention, with zero sidecar/network/hash-verification failures. Of the 2,808 unavailable records, 750 are WARMUP (150 minutes across the three sessions), 445 INVALID_FEATURES_OR_CLOCK and 1,613 INELIGIBLE_COHORT. The 445 are exactly 89 otherwise valid feature rows with missing `recoveryState` and `baseState` and an unavailable Recovery clock (25/29/35 minutes respectively). This is the frozen profile-C eligibility requirement, matching the original research population; it must not be bypassed. No synthetic cohort, missing state or candle was filled. Conditional base/failure/bull-trap cohorts were computed using the original causal prefix rules only.
+
+### Real inference samples and independent outcomes
+
+Chronologically first eligible example per plan on December 15; probabilities are actual model outputs, not fixtures or placeholders. All decisions remain NO_TRADE.
+
+| Model / horizon | IST observation | Raw probability | Calibrated probability | Method | Frozen threshold | Scored / unavailable |
+|---|---|---:|---:|---|---:|---:|
+| Sudden fall 5m | 10:11 | 0.38265686845462715 | 0.0413498784139695 | sigmoid | 0.10 | 886 / 239 |
+| Volatility expansion 5m | 10:11 | 0.507280192883087 | 0.507280192883087 | raw | 0.40 | 886 / 239 |
+| Base formation 3m | 10:39 | 0.276450835944654 | 0.5185926498781716 | sigmoid | 0.70 | 512 / 613 |
+| Bull trap 3m | 10:18 | 0.2100808388327759 | 0.2100808388327759 | raw | 0.30 | 21 / 1,104 |
+| Failed recovery 5m | 10:39 | 0.704660423702007 | 0.20415255624746653 | sigmoid | 0.20 | 512 / 613 |
+
+All 107 feature names matched the exact pinned input order, and each plan's frozen ordered subset, model, calibrator, threshold and release hashes matched the manifest. All successful probabilities were finite within [0,1], with correct source, observation, availability, historical decision cutoff and distinct actual computation time. Five independent single-prefix API checks (one per model) reproduced identical feature rows and scores from the full session. Matched stored SEL-R02-01 historical comparison predictions (875 fall, 875 volatility, 509 base, 21 bull, 506 failure) had **zero maximum absolute difference** for both raw and calibrated probabilities. The other 31 scored rows near session end lack complete future outcome windows; no label is assumed.
+
+Outcome labels were evaluated independently after all predictions, via existing `prospective_v3.labels` on the observed eligible historical features. These row-level diagnostic calls are not trading returns or prospective performance.
+
+| Target | Matured scored rows | Positive outcomes | Diagnostic calls | Calls with positive outcomes |
+|---|---:|---:|---:|---:|
+| Fall 5m | 875 | 34 | 29 | 5 |
+| Volatility 5m | 875 | 392 | 672 | 312 |
+| Base 3m | 509 | 383 | 372 | 305 |
+| Bull trap 3m | 21 | 1 | 8 | 1 |
+| Failed recovery 5m | 506 | 43 | 90 | 24 |
+
+### Browser verification and evidence
+
+Angular now requests actual V3 historical/replay scores at the selected completed-minute cutoff, without invoking a live decision worker. An integration defect in the first headless screenshot rejected a valid replay response because the browser clock was compared against the server's actual execution time. Corrected the historical validation to check historical feature clocks separately from actual calculation time while retaining the strict live freshness guard. Also corrected the asynchronously rendered target selector to display the actual scored target; the score's target is explicitly labelled. Reproducible URL queries restrict selection to HISTORICAL/REPLAY and verified completed-minute session bounds. No live subscription is initiated by a query link.
+
+All five actual browser screenshots were captured again after the fixes. DOM checks verified the selected model, expected rounded raw/calibrated probabilities, separate retrospective mode labels and NO_TRADE. Screenshots include live-style historical charts backed by the actual SQL data:
+
+- [Historical sudden fall](../output/BEL_V3_Phase6B_Offline/historical-sudden-fall.png) and [Historical volatility expansion](../output/BEL_V3_Phase6B_Offline/historical-volatility-expansion.png).
+- [Replay base formation](../output/BEL_V3_Phase6B_Offline/replay-base-formation.png), [Replay bull trap](../output/BEL_V3_Phase6B_Offline/replay-bull-trap.png) and [Replay failed recovery](../output/BEL_V3_Phase6B_Offline/replay-failed-recovery.png).
+- Detailed machine-readable results: [validation summary](../output/BEL_V3_Phase6B_Offline/validation-summary.json) and complete per-session compressed API outputs in the same directory. These are isolated retrospective artifacts, not prospective journals.
+
+Changed `backend/NiftyPrediction.Application/BelV3ResearchService.cs`, `nifty/Controllers/BelV3ReplayController.cs`, `nifty/Program.cs`, `nifty/Hubs/MarketHub.cs`, `backend/NiftyPrediction.Tests/BelV3ObservationTests.cs`, and Angular `bel-intelligence.ts`, `bel-intelligence.component.ts`, `bel-intelligence.component.html`, `bel-intelligence.spec.ts`. Python models and scorer were reused unchanged. Production readiness remains conditional on genuinely available live features. The prior day remains excluded; all six offline services were stopped. The existing `BEL-Research-2026-12-31` task remains Ready, one trigger, 08:55 IST, same authorized scope and shutdown window.
+
+Final verification: Release build 0 warnings/0 errors; complete .NET suite 336 passed/5 skipped; Python V3 targeted suite 10 passed/1 skipped (existing Starlette TestClient deprecation warning); Angular suite 43 passed and production build passed. Read-only SQL verification found the same 499,329 candles, 37 PredictionHistory, zero BelPaperSignals and six migration history rows as the post-close baseline, zero candle duplicate groups and identical protected pre-session SQL hash. Entire original data and model tree hashes matched. Today's original archive still has 19 manifests, 19,803 files and 326,978 physical rows. The retrospective results did not change the prospective review (included=[], incomplete=[2026-12-30]). All five-model offline acceptance gates passed; corrected live inference remains unverified. No orders, provider requests, retraining, threshold changes, migrations or prospective records were created.
+
+## Final automated readiness and qualification audit (2026-12-30)
+
+The existing V3 worker now exposes per-plan observation counts, candidate and successfully scored counts, unavailability reasons, latest successful model timestamp, batch inference duration, queue delay and decision latency. The existing monitoring sampler and daily runtime report capture these fields alongside actual candle quality and feature availability. SignalR records server dispatches and deduplicated client acknowledgements from Angular's validated live V3 events. Acknowledgement latency is measured at server receipt; a disconnected or absent dashboard leaves delivery unobserved. Historical and replay envelopes cannot acknowledge live signals.
+
+The independent post-close `prospective_v3.py` evaluator checks each archived decision against the frozen profile C, original feature clocks, cohort, model/release/calibrator/threshold hashes and one-minute freshness limit. It records inference coverage and latency distributions separately from the immutable dated outcome journal. The existing chronological outcome and event calculations now include raw/calibrated PR-AUC, ROC-AUC, Brier score, precision, recall, event precision, event confidence intervals, false alerts/session and lead times. Metrics without sufficient observed outcomes remain unavailable. Cumulative qualification excludes explicitly reviewed failures, incomplete candle/decision grids, non-drained or lossy workers/archives, missing telemetry and sessions without matured actual model scores. The original qualification criteria, frozen thresholds and decision protection are retained.
+
+The existing `Invoke-BelObservationDay.ps1` wrapper runs the dated audit even after a failed startup or evaluation. A daily inference PASS requires successful exercise of all five plans and complete required candle/runtime evidence. A valid session without a rare eligible trap/recovery cohort can contribute observed evidence for other targets, with the unexercised target explicitly marked `NOT_EXERCISED`; it cannot establish that target's live inference or qualification. Daily JSON/Markdown and cumulative `review.json` are saved under `%LOCALAPPDATA%\NiftySystem\reports\SEL-R02-01-prospective\`. Original dated journals remain unchanged.
+
+Actual December 30 daily audit: **FAIL, REVIEW_REQUIRED**. All 370 archived feature observations were unavailable, all five plans had 370 decisions and zero eligible/scored inputs, 1,850 server publications and no recorded client acknowledgement (the acknowledgement instrumentation was introduced after the session). BEL, BANKNIFTY and PSE coverage remains incomplete. No actual probability or matured outcome metric is available for that date. Cumulative prospective qualification is 0/30 required genuinely unseen sessions. The 2,817 retrospective successful probabilities from the three-session offline acceptance remain separate.
+
+### Independent historical session availability
+
+SQL contains 743 distinct BEL one-minute dates from January 1, 2024 through December 30, 2026. R02 contains 739 eligible dates (495 development, 60 tuning, 60 calibration, 124 historical comparison). The four SQL dates absent from eligible R02 are March 2 and May 18, 2024 (105 candles each, special split sessions), July 31, 2025 (374 candles, incomplete), and December 30, 2026 (370 candles, 366 valid, already inspected and excluded). R02's raw source coverage and preceding audits already encompass the pre-freeze dates. No verifiably untouched historical session suitable for independent qualification was found. Additional genuinely unseen prospective sessions are required.
+
+### Verification and authorized schedule
+
+- Changed `nifty/Hubs/BelV3DecisionWorker.cs`, `nifty/Hubs/MarketHub.cs`, `backend/NiftyPrediction.Tests/BelV3ObservationTests.cs`, `Invoke-BelObservationDay.ps1`, Python `src/bel_v2/prospective_v3.py`, `tests/test_bel_v3_observation.py`, and Angular `market-feed.service.ts`, `bel-intelligence.spec.ts`.
+- Release build succeeded with zero warnings/errors; targeted .NET 4 passed; Python 13 passed/1 skipped (isolated archive fixture, existing TestClient warning); Angular 44 passed and production build passed. PowerShell syntax verified. All five frozen plans verified. The complete data/model tree hashes and pre-session SQL hash match baseline, 499,329 candle rows, 37 prediction rows, zero paper signals, six migrations, zero duplicate groups for December 30.
+- Existing task `BEL-Research-2026-12-31` is Ready, one non-repeating trigger at 08:55 IST, one action using the V3-enabled wrapper. No duplicate schedule or service started during this audit. The scheduled session will produce original inference, abstention, latency and delivery evidence and independent outcomes through the existing post-close workflow.
+- Status: **OFFLINE_VERIFIED / LIVE_VALIDATION_PENDING / DATA_COLLECTION_REQUIRED / MODEL_QUALIFICATION_PENDING / RESEARCH_ONLY / NO_TRADE**. No authenticated provider requests, SQL writes, broker orders, model changes or threshold changes during this audit.

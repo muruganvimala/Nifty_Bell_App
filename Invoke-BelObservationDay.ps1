@@ -86,12 +86,34 @@ try{
             $v3Exit=$LASTEXITCODE
         }
         if($v2Exit -or $v3Exit){throw 'Review archive before evaluation'}
+        if($V3Prospective){
+            $v3Day=Get-Content -Raw -LiteralPath (Join-Path $reports "SEL-R02-01-prospective\$RegularSession.json")|ConvertFrom-Json
+            $v3Audit=Get-Content -Raw -LiteralPath (Join-Path $reports "SEL-R02-01-prospective\$RegularSession-inference-audit.json")|ConvertFrom-Json
+            $plans=@($v3Audit.plans.PSObject.Properties|ForEach-Object {$_.Value})
+            if(!$v3Day.complete -or !$v3Day.eligibleMinutes -or !($plans|Where-Object scored -gt 0) -or
+                ($plans|Where-Object {$_.eligibleUnavailable -or $_.scoredOutsideEligible -or $_.lateScores})){
+                throw 'Review incomplete or unverified V3 inference before qualification'
+            }
+            foreach($pair in @('BEL:1','BEL:5','NIFTY:5','BANKNIFTY:5','PSE:5')){
+                $slot=@($daily.System.Coverage|Where-Object {"$($_.Symbol):$($_.Minutes)" -eq $pair})
+                if($slot.Count -ne 1 -or !$slot[0].Expected -or $slot[0].Valid -ne $slot[0].Expected){
+                    throw 'Review incomplete required candle coverage before qualification'
+                }
+            }
+        }
     }finally{Pop-Location}
     Write-BelCheckpoint 'REVIEW_RECORDED'
 }catch{
     Write-BelCheckpoint 'REVIEW_REQUIRED'
     throw
 }finally{
+    if($V3Prospective){
+        Push-Location $pythonRoot
+        try{
+            & .\.venv\Scripts\python.exe -B -m src.bel_v2.prospective_v3 --daily-audit --archive $archive --reports $reports --day $RegularSession *> (Join-Path $reports "BEL-V3-$RegularSession-daily-audit.log")
+            if($LASTEXITCODE){Write-BelCheckpoint 'V3_DAILY_REPORT_FAILED'}
+        }finally{Pop-Location}
+    }
     if($Phase6BReport){
         Push-Location $pythonRoot
         try{

@@ -51,7 +51,7 @@ public sealed partial class BelDepthTests
         Assert.Equal(record.SignalId,BelV3DecisionWorker.Record(row,score,true,T.AddSeconds(1)).SignalId);
     }
 
-    private sealed class V3BatchHandler(V3Score[] result):HttpMessageHandler
+    private sealed class V3BatchHandler(V3Score[] result,bool replay=false):HttpMessageHandler
     {
         public int Requests {get;private set;}
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct)
@@ -60,7 +60,8 @@ public sealed partial class BelDepthTests
             Assert.Equal("/v3/predict-batch",request.RequestUri!.AbsolutePath);
             using var body=JsonDocument.Parse(await request.Content!.ReadAsStringAsync(ct));
             Assert.Equal(107,body.RootElement.GetProperty("names").GetArrayLength());
-            Assert.Equal("LIVE_OBSERVATION",body.RootElement.GetProperty("row").GetProperty("source").GetString());
+            Assert.Equal(replay?"SQL_CLOSE_PROXY":"LIVE_OBSERVATION",body.RootElement.GetProperty("row").GetProperty("source").GetString());
+            Assert.Equal(replay,body.RootElement.GetProperty("replay").GetBoolean());
             return new(HttpStatusCode.OK){Content=JsonContent.Create(result)};
         }
     }
@@ -90,6 +91,30 @@ public sealed partial class BelDepthTests
     }
 
     [Fact]
+    public async Task V3ReplayUsesExplicitAsOfAndRejectsLiveOrFutureInputs()
+    {
+        var stamp=new DateTimeOffset(2026,12,15,4,41,0,TimeSpan.Zero);
+        var clock=new Clock{Now=stamp.AddDays(15)};
+        var row=Vector11(Sample11()) with {ObservationUtc=stamp,AvailableAtUtc=stamp,DecisionUtc=stamp,
+            CalculationUtc=stamp,Source="SQL_CLOSE_PROXY",Quality="VALID",Values=new object?[107]};
+        var response=BelV3ResearchService.Plans.Select(kv=>{
+            var p=kv.Value;
+            return new V3Score(kv.Key,"RESEARCH_ONLY","NO_TRADE",false,p.ModelHash,p.FeatureOrderHash,
+                BelV3ResearchService.Release,p.CalibratorHash,p.ThresholdHash,p.Method,p.Horizon,p.Threshold,
+                true,true,"NOT_QUALIFIED",.95,.9,stamp,stamp);
+        }).ToArray();
+        using var handler=new V3BatchHandler(response,true);
+        using var http=new HttpClient(handler){BaseAddress=new Uri("http://127.0.0.1:8193/")};
+        var service=new BelV3ResearchService(http,clock);
+        var cohorts=BelV3ResearchService.Plans.Keys.ToDictionary(k=>k,k=>true);
+        Assert.All(await service.ScoreReplay(row,cohorts,stamp,default),r=>Assert.Equal("RESEARCH_ONLY",r.Status));
+        Assert.All(await service.ScoreReplay(row with{Source="LIVE_OBSERVATION"},cohorts,stamp,default),r=>Assert.Equal("UNAVAILABLE",r.Status));
+        Assert.All(await service.ScoreReplay(row,cohorts,stamp.AddMinutes(-1),default),r=>Assert.Equal("UNAVAILABLE",r.Status));
+        Assert.All(await service.Score(row,cohorts,default),r=>Assert.Equal("UNAVAILABLE",r.Status));
+        Assert.Equal(1,handler.Requests);
+    }
+
+    [Fact]
     public async Task V3ArchiveAndSignalRNoDuplicate()
     {
         using var h=new Harness();
@@ -107,6 +132,14 @@ public sealed partial class BelDepthTests
         worker.Offer(row,"fixture-v3");
         worker.Offer(row,"fixture-v3");
         await WaitFor(()=>hub.Events.Count==5);
+        Assert.False(worker.Acknowledge("unknown"));
+        var observation=worker.Latest[0];
+        Assert.True(worker.Acknowledge(observation.SignalId));
+        Assert.True(worker.Acknowledge(observation.SignalId)); // one distinct client-receipt proof per signal
+        var stats=JsonSerializer.SerializeToElement(worker.Stats);
+        Assert.Equal(1,stats.GetProperty("Acknowledged").GetInt32());
+        Assert.Equal(5,stats.GetProperty("Plans").GetArrayLength());
+        Assert.All(worker.Latest,r=>Assert.NotNull(r.InferenceDurationMs));
         await worker.StopAsync(default);
         await h.Worker.StopAsync(default);
         Assert.Equal(0,worker.Drops);
