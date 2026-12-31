@@ -6,7 +6,7 @@ namespace NseMcpApi.Hubs;
 
 // Single writer on the finalized movement worker. No independent polling or provider connection.
 public sealed class BelFeaturePublisher(FeatureOptions options,MarketRegimeOptions regimes,TimeProvider clock,
-    BelMarketDataArchiveService archive,BelDecisionWorker? decisions=null,BelV3DecisionWorker? v3=null)
+    BelMarketDataArchiveService archive,BelDecisionWorker? decisions=null,BelV3DecisionWorker? v3=null,BelMinuteLiveWorker? minute=null)
 {
     private readonly List<BelFeatureRow> rows=[];
     private long drops;
@@ -36,6 +36,7 @@ public sealed class BelFeaturePublisher(FeatureOptions options,MarketRegimeOptio
             }
             decisions?.Offer(row,segment);
             v3?.Offer(row,segment);
+            minute?.Offer(row,segment);
             if(options.Archive && archive.Enabled && !archive.TryAppend(Packet(row,segment))) Interlocked.Increment(ref drops);
         }
         catch(Exception){Interlocked.Increment(ref drops);}

@@ -1,0 +1,195 @@
+{
+  "beforeCount": 500019,
+  "afterCount": 500251,
+  "insertedRows": 232,
+  "oldRowsPreserved": true,
+  "protectedFilesUnchanged": 207,
+  "migrations": 6,
+  "coverage": [
+    {
+      "symbol": "BEL",
+      "interval": 1,
+      "expected": 375,
+      "stored": 375,
+      "eligible": 375,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:59:00+00:00"
+    },
+    {
+      "symbol": "BEL",
+      "interval": 5,
+      "expected": 75,
+      "stored": 75,
+      "eligible": 75,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:55:00+00:00"
+    },
+    {
+      "symbol": "NIFTY",
+      "interval": 5,
+      "expected": 75,
+      "stored": 75,
+      "eligible": 75,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:55:00+00:00"
+    },
+    {
+      "symbol": "BANKNIFTY",
+      "interval": 5,
+      "expected": 75,
+      "stored": 75,
+      "eligible": 75,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:55:00+00:00"
+    },
+    {
+      "symbol": "PSE",
+      "interval": 5,
+      "expected": 75,
+      "stored": 75,
+      "eligible": 75,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:55:00+00:00"
+    }
+  ],
+  "belOhlcvMatches": 74,
+  "belOhlcvMismatches": [
+    {
+      "timestamp": "2026-12-31 08:20:00+00:00",
+      "aggregate": [
+        "401.3000",
+        "401.8000",
+        "401.1500",
+        "401.7000",
+        "37936.0000"
+      ],
+      "provider": [
+        "401.1500",
+        "401.8000",
+        "401.1000",
+        "401.7000",
+        "37936.0000"
+      ]
+    }
+  ],
+  "repair": {
+    "id": 499331,
+    "symbol": "BEL",
+    "interval": 1,
+    "time": "2026-12-31 04:14:00+00:00",
+    "open": "398.1500",
+    "high": "398.3500",
+    "low": "397.8000",
+    "close": "398.2000",
+    "volume": "7946.0000",
+    "final": true,
+    "quality": 4,
+    "offset": 0
+  },
+  "jobState": "Recomputing",
+  "researchStillRunning": true,
+  "results": [
+    {
+      "series": {
+        "symbol": "BEL",
+        "interval": 1
+      },
+      "status": "Completed",
+      "inserted": 128,
+      "repaired": 1,
+      "duplicates": 0,
+      "failedRequests": 0
+    },
+    {
+      "series": {
+        "symbol": "BEL",
+        "interval": 5
+      },
+      "status": "Completed",
+      "inserted": 26,
+      "repaired": 0,
+      "duplicates": 0,
+      "failedRequests": 0
+    },
+    {
+      "series": {
+        "symbol": "NIFTY",
+        "interval": 5
+      },
+      "status": "Completed",
+      "inserted": 26,
+      "repaired": 0,
+      "duplicates": 0,
+      "failedRequests": 0
+    },
+    {
+      "series": {
+        "symbol": "BANKNIFTY",
+        "interval": 5
+      },
+      "status": "Completed",
+      "inserted": 26,
+      "repaired": 0,
+      "duplicates": 0,
+      "failedRequests": 0
+    },
+    {
+      "series": {
+        "symbol": "PSE",
+        "interval": 5
+      },
+      "status": "Completed",
+      "inserted": 26,
+      "repaired": 0,
+      "duplicates": 0,
+      "failedRequests": 0
+    }
+  ],
+  "research": null,
+  "retrospectiveFrames": 348,
+  "scoredByTarget": {
+    "FALL_excursion_pct_5": 278,
+    "VOLATILITY_EXPANSION_range_atr_5": 278,
+    "VOLATILITY_EXPANSION_range_pct_1": 278,
+    "FALL_excursion_pct_1": 278,
+    "RISE_excursion_pct_1": 278,
+    "VOLATILITY_EXPANSION_range_atr_1": 278,
+    "FALL_excursion_atr_1": 278,
+    "RISE_excursion_atr_1": 278,
+    "direction_pct_1": 278,
+    "direction_atr_1": 278,
+    "bull_Percent_3": 10,
+    "base_3": 135,
+    "failure_5": 135,
+    "recovery_pct_1": 45,
+    "recovery_atr_1": 45
+  },
+  "unavailabilityReasons": {
+    "WARMUP": 750,
+    "INVALID_FEATURES_OR_CLOCK": 100,
+    "INELIGIBLE_COHORT": 554,
+    "NO_QUALIFYING_PRECEDING_DECLINE": 466
+  },
+  "researchOnly": true,
+  "decision": "NO_TRADE"
+}

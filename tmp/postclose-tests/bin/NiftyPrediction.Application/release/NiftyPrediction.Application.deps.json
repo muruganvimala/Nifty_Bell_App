@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "NiftyPrediction.Application/1.0.0": {
+        "dependencies": {
+          "NiftyPrediction.Domain": "1.0.0"
+        },
+        "runtime": {
+          "NiftyPrediction.Application.dll": {}
+        }
+      },
+      "NiftyPrediction.Domain/1.0.0": {
+        "runtime": {
+          "NiftyPrediction.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "NiftyPrediction.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "NiftyPrediction.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

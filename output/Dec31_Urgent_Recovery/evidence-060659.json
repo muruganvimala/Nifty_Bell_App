@@ -1,0 +1,1158 @@
+{
+  "capturedUtc": "2026-12-31T06:06:57.973424+00:00",
+  "system": {
+    "state": "DEGRADED",
+    "mode": "LiveObservation",
+    "day": "2026-12-31",
+    "startedUtc": "2026-12-31T04:13:54.8968859+00:00",
+    "checkedUtc": "2026-12-31T06:06:48.6727031+00:00",
+    "sessionOpenUtc": "2026-12-31T03:45:00+00:00",
+    "sessionCloseUtc": "2026-12-31T10:00:00+00:00",
+    "partialSession": true,
+    "sql": "HEALTHY",
+    "python": {
+      "nifty": true,
+      "bel5": true,
+      "bel1": true,
+      "cal01": true,
+      "v3": true
+    },
+    "authentication": "SESSION_OBTAINED",
+    "nifty": {
+      "connection": "CONNECTED",
+      "lastValidTickUtc": "2026-12-31T06:06:53+00:00",
+      "reconnects": 0,
+      "drops": 0,
+      "connectedSeconds": 6744.3377802,
+      "fresh": false
+    },
+    "bel": {
+      "connection": "CONNECTED",
+      "lastValidTickUtc": "2026-12-31T06:06:51+00:00",
+      "reconnects": 0,
+      "drops": 0,
+      "connectedSeconds": 6755.2690667,
+      "fresh": false
+    },
+    "signalR": {
+      "mapped": true,
+      "clients": 0
+    },
+    "depth": {
+      "symbol": "BEL",
+      "collectorStatus": "RECEIVING",
+      "dataQuality": "VALID",
+      "classification": "BUY_IMBALANCE",
+      "dataAgeMilliseconds": 2057.9367,
+      "arrivalDelayMilliseconds": 305.5152,
+      "accepted": 3281,
+      "dropped": 0,
+      "gaps": 585,
+      "reconnects": 0,
+      "processingErrors": 2198,
+      "lastPacketQuality": "INVALID",
+      "packetCounts": {
+        "UNAVAILABLE": 0,
+        "VALID": 3281,
+        "PARTIAL": 0,
+        "STALE": 0,
+        "DUPLICATE": 0,
+        "OUT_OF_ORDER": 0,
+        "INVALID": 2198,
+        "MARKET_CLOSED": 0
+      },
+      "windowEvictions": 0,
+      "researchOnly": true,
+      "rejectionCounts": {
+        "INVALID_EXCHANGE_CLOCK": 2198
+      },
+      "lastRejectionReason": "INVALID_EXCHANGE_CLOCK"
+    },
+    "obiSnapshots": 3281,
+    "ofi": {
+      "symbol": "BEL",
+      "collectorStatus": "RECEIVING",
+      "dataQuality": "UNAVAILABLE",
+      "featureAvailable": false,
+      "dataAgeMilliseconds": 2057.9759,
+      "classification": "UNAVAILABLE",
+      "classificationTimestampUtc": null,
+      "reason": "INVALID_EXCHANGE_CLOCK",
+      "triggeredConditions": [],
+      "conflictingMeasurements": [],
+      "diagnostics": {
+        "acceptedSnapshots": 3281,
+        "comparisons": 2019,
+        "resets": 1262,
+        "lastReset": "INVALID_EXCHANGE_CLOCK",
+        "processingErrors": 0,
+        "averageProcessingMicroseconds": 41.48753428832663,
+        "droppedPackets": 0,
+        "gaps": 585,
+        "duplicates": 0,
+        "outOfOrder": 0,
+        "reconnects": 0
+      },
+      "researchOnly": true
+    },
+    "liquidity": {
+      "symbol": "BEL",
+      "collectorStatus": "RECEIVING",
+      "dataQuality": "UNAVAILABLE",
+      "missingDataReason": "INVALID_EXCHANGE_CLOCK",
+      "dataAgeMilliseconds": 2057.9827,
+      "diagnostics": {
+        "processed": 3281,
+        "discontinuities": 1289,
+        "evictedObservations": 0,
+        "queueDrops": 0,
+        "processingErrors": 0,
+        "averageProcessingMicroseconds": 92.41764705882338,
+        "lastReset": "INVALID_EXCHANGE_CLOCK",
+        "eventsCreated": 2,
+        "suppressedDuplicates": 3,
+        "historyEvictions": 0
+      },
+      "researchOnly": true
+    },
+    "derivatives": {
+      "stats": {
+        "accepted": 0,
+        "rejected": 0,
+        "dropped": 0,
+        "queueDepth": 0,
+        "peakQueue": 0,
+        "planned": 0,
+        "archiveDrops": 0,
+        "lastReason": null,
+        "rejectionCounts": {},
+        "lastRejection": null
+      },
+      "futures": false,
+      "options": false,
+      "futureFresh": false,
+      "optionsFresh": false,
+      "futureUtc": null,
+      "optionsReceiving": false,
+      "chain": null,
+      "futuresPackets": 0,
+      "optionsPackets": 0,
+      "oiPackets": 0,
+      "ivPackets": 0
+    },
+    "archive": {
+      "enabled": true,
+      "writerStatus": "DEGRADED",
+      "accepted": 11800,
+      "queued": 11800,
+      "written": 11800,
+      "failed": 0,
+      "dropped": 0,
+      "pending": 0,
+      "queueUtilization": 0,
+      "peakUtilization": 0.00198,
+      "lastSuccessfulWrite": "2026-12-31T06:06:48.7142354+00:00",
+      "lastIntegrityVerification": "2026-12-31T04:15:47.9685154+00:00",
+      "integrityProblems": 6,
+      "missingRanges": []
+    },
+    "storage": {
+      "availableBytes": 217233014784,
+      "archiveBytes": 968598152,
+      "dailyBytes": 39992014,
+      "files": 24136,
+      "bytesPerSnapshot": 2098.0733932079706,
+      "compressionRatio": 2.7723993248700673,
+      "daysRemaining": 1590.4768551044774,
+      "sessions30": 3996241221.317542,
+      "sessions90": 11988723663.952625,
+      "sessions250": 33302010177.646183,
+      "projectionDate": "2026-12-31",
+      "observedSeconds": 6755,
+      "projectedSessionBytes": 133208040.71058473,
+      "datasets": [
+        {
+          "dataset": "bel_v2_decisions",
+          "bytes": 1033252,
+          "rows": 1232,
+          "bytesPerSecond": 152.96106587712805,
+          "projectedSessionBytes": 3441623.982235381
+        },
+        {
+          "dataset": "bel_v2_features",
+          "bytes": 976261,
+          "rows": 112,
+          "bytesPerSecond": 144.5242042931162,
+          "projectedSessionBytes": 3251794.596595115
+        },
+        {
+          "dataset": "bel_v3_decisions",
+          "bytes": 2072155,
+          "rows": 560,
+          "bytesPerSecond": 306.7586972612879,
+          "projectedSessionBytes": 6902070.6883789785
+        },
+        {
+          "dataset": "breakout_trap_features",
+          "bytes": 867602,
+          "rows": 112,
+          "bytesPerSecond": 128.43849000740192,
+          "projectedSessionBytes": 2889866.025166543
+        },
+        {
+          "dataset": "cash_quote_observations",
+          "bytes": 4000317,
+          "rows": 3273,
+          "bytesPerSecond": 592.20088823094,
+          "projectedSessionBytes": 13324519.985196149
+        },
+        {
+          "dataset": "diagnostics",
+          "bytes": 2897252,
+          "rows": 2783,
+          "bytesPerSecond": 428.90481125092526,
+          "projectedSessionBytes": 9650358.253145818
+        },
+        {
+          "dataset": "events",
+          "bytes": 6874,
+          "rows": 6,
+          "bytesPerSecond": 1.0176165803108808,
+          "projectedSessionBytes": 22896.373056994817
+        },
+        {
+          "dataset": "liquidity",
+          "bytes": 3591982,
+          "rows": 1991,
+          "bytesPerSecond": 531.7515914137675,
+          "projectedSessionBytes": 11964410.80680977
+        },
+        {
+          "dataset": "market_depth",
+          "bytes": 7023416,
+          "rows": 3280,
+          "bytesPerSecond": 1039.7358993338269,
+          "projectedSessionBytes": 23394057.735011104
+        },
+        {
+          "dataset": "market_regime_features",
+          "bytes": 3469998,
+          "rows": 112,
+          "bytesPerSecond": 513.6932642487046,
+          "projectedSessionBytes": 11558098.445595855
+        },
+        {
+          "dataset": "order_book",
+          "bytes": 6198194,
+          "rows": 3280,
+          "bytesPerSecond": 917.5712805329385,
+          "projectedSessionBytes": 20645353.811991118
+        },
+        {
+          "dataset": "order_flow",
+          "bytes": 4037989,
+          "rows": 2018,
+          "bytesPerSecond": 597.7777942264989,
+          "projectedSessionBytes": 13450000.370096225
+        },
+        {
+          "dataset": "recovery_features",
+          "bytes": 1437205,
+          "rows": 112,
+          "bytesPerSecond": 212.76165803108807,
+          "projectedSessionBytes": 4787137.305699482
+        },
+        {
+          "dataset": "sudden_movement_diagnostics",
+          "bytes": 858322,
+          "rows": 112,
+          "bytesPerSecond": 127.06469282013323,
+          "projectedSessionBytes": 2858955.5884529976
+        },
+        {
+          "dataset": "sudden_movement_features",
+          "bytes": 1521195,
+          "rows": 112,
+          "bytesPerSecond": 225.19541080680978,
+          "projectedSessionBytes": 5066896.74315322
+        }
+      ]
+    },
+    "research": {
+      "enabled": true,
+      "drops": 0,
+      "pending": 0,
+      "archived": 1232,
+      "unavailable": 1232,
+      "sent": 1232,
+      "lastServerPublishMs": 2966
+    },
+    "researchV3": {
+      "enabled": true,
+      "reviewRequired": false,
+      "drops": 0,
+      "pending": 0,
+      "archived": 560,
+      "unavailable": 560,
+      "sent": 560,
+      "acknowledged": 391,
+      "plans": [
+        {
+          "target": "FALL_excursion_pct_5",
+          "observations": 112,
+          "candidateRows": 0,
+          "scored": 0,
+          "unavailable": 112,
+          "latestSuccessfulUtc": null,
+          "rejections": {
+            "INVALID_OR_STALE_FEATURES": 112
+          },
+          "meanInferenceMs": 0.08533392857142862,
+          "meanSuccessfulInferenceMs": null,
+          "maxDecisionLatencyMs": 3012.2512,
+          "dispatched": 112,
+          "acknowledged": 74,
+          "meanAcknowledgementLatencyMs": 6.981027027027027
+        },
+        {
+          "target": "VOLATILITY_EXPANSION_range_atr_5",
+          "observations": 112,
+          "candidateRows": 0,
+          "scored": 0,
+          "unavailable": 112,
+          "latestSuccessfulUtc": null,
+          "rejections": {
+            "INVALID_OR_STALE_FEATURES": 112
+          },
+          "meanInferenceMs": 0.08533392857142859,
+          "meanSuccessfulInferenceMs": null,
+          "maxDecisionLatencyMs": 3012.586,
+          "dispatched": 112,
+          "acknowledged": 77,
+          "meanAcknowledgementLatencyMs": 8.216602597402598
+        },
+        {
+          "target": "base_3",
+          "observations": 112,
+          "candidateRows": 0,
+          "scored": 0,
+          "unavailable": 112,
+          "latestSuccessfulUtc": null,
+          "rejections": {
+            "INVALID_OR_STALE_FEATURES": 112
+          },
+          "meanInferenceMs": 0.08533392857142856,
+          "meanSuccessfulInferenceMs": null,
+          "maxDecisionLatencyMs": 3012.7603,
+          "dispatched": 112,
+          "acknowledged": 77,
+          "meanAcknowledgementLatencyMs": 10.086206493506491
+        },
+        {
+          "target": "bull_Percent_3",
+          "observations": 112,
+          "candidateRows": 0,
+          "scored": 0,
+          "unavailable": 112,
+          "latestSuccessfulUtc": null,
+          "rejections": {
+            "INVALID_OR_STALE_FEATURES": 112
+          },
+          "meanInferenceMs": 0.08533392857142859,
+          "meanSuccessfulInferenceMs": null,
+          "maxDecisionLatencyMs": 3012.9239,
+          "dispatched": 112,
+          "acknowledged": 81,
+          "meanAcknowledgementLatencyMs": 11.195407407407409
+        },
+        {
+          "target": "failure_5",
+          "observations": 112,
+          "candidateRows": 0,
+          "scored": 0,
+          "unavailable": 112,
+          "latestSuccessfulUtc": null,
+          "rejections": {
+            "INVALID_OR_STALE_FEATURES": 112
+          },
+          "meanInferenceMs": 0.08533392857142859,
+          "meanSuccessfulInferenceMs": null,
+          "maxDecisionLatencyMs": 3013.0691,
+          "dispatched": 112,
+          "acknowledged": 82,
+          "meanAcknowledgementLatencyMs": 12.304965853658539
+        }
+      ],
+      "release": "cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a",
+      "researchOnly": true,
+      "decision": "NO_TRADE"
+    },
+    "featureDrops": 0,
+    "freeDiskBytes": 18073092096,
+    "cpuPercent": 6.486716333637354,
+    "memoryBytes": 299528192,
+    "peakBytes": 971964416,
+    "coverage": [
+      {
+        "symbol": "BEL",
+        "minutes": 1,
+        "expected": 141,
+        "valid": 111,
+        "latestCloseUtc": "2026-12-31T06:06:00+00:00",
+        "missingStartsUtc": [
+          "2026-12-31T03:45:00+00:00",
+          "2026-12-31T03:46:00+00:00",
+          "2026-12-31T03:47:00+00:00",
+          "2026-12-31T03:48:00+00:00",
+          "2026-12-31T03:49:00+00:00",
+          "2026-12-31T03:50:00+00:00",
+          "2026-12-31T03:51:00+00:00",
+          "2026-12-31T03:52:00+00:00",
+          "2026-12-31T03:53:00+00:00",
+          "2026-12-31T03:54:00+00:00",
+          "2026-12-31T03:55:00+00:00",
+          "2026-12-31T03:56:00+00:00",
+          "2026-12-31T03:57:00+00:00",
+          "2026-12-31T03:58:00+00:00",
+          "2026-12-31T03:59:00+00:00",
+          "2026-12-31T04:00:00+00:00",
+          "2026-12-31T04:01:00+00:00",
+          "2026-12-31T04:02:00+00:00",
+          "2026-12-31T04:03:00+00:00",
+          "2026-12-31T04:04:00+00:00",
+          "2026-12-31T04:05:00+00:00",
+          "2026-12-31T04:06:00+00:00",
+          "2026-12-31T04:07:00+00:00",
+          "2026-12-31T04:08:00+00:00",
+          "2026-12-31T04:09:00+00:00",
+          "2026-12-31T04:10:00+00:00",
+          "2026-12-31T04:11:00+00:00",
+          "2026-12-31T04:12:00+00:00",
+          "2026-12-31T04:13:00+00:00",
+          "2026-12-31T04:14:00+00:00"
+        ]
+      },
+      {
+        "symbol": "BEL",
+        "minutes": 5,
+        "expected": 28,
+        "valid": 22,
+        "latestCloseUtc": "2026-12-31T06:05:00+00:00",
+        "missingStartsUtc": [
+          "2026-12-31T03:45:00+00:00",
+          "2026-12-31T03:50:00+00:00",
+          "2026-12-31T03:55:00+00:00",
+          "2026-12-31T04:00:00+00:00",
+          "2026-12-31T04:05:00+00:00",
+          "2026-12-31T04:10:00+00:00"
+        ]
+      },
+      {
+        "symbol": "NIFTY",
+        "minutes": 1,
+        "expected": 141,
+        "valid": 112,
+        "latestCloseUtc": "2026-12-31T06:06:00+00:00",
+        "missingStartsUtc": [
+          "2026-12-31T03:45:00+00:00",
+          "2026-12-31T03:46:00+00:00",
+          "2026-12-31T03:47:00+00:00",
+          "2026-12-31T03:48:00+00:00",
+          "2026-12-31T03:49:00+00:00",
+          "2026-12-31T03:50:00+00:00",
+          "2026-12-31T03:51:00+00:00",
+          "2026-12-31T03:52:00+00:00",
+          "2026-12-31T03:53:00+00:00",
+          "2026-12-31T03:54:00+00:00",
+          "2026-12-31T03:55:00+00:00",
+          "2026-12-31T03:56:00+00:00",
+          "2026-12-31T03:57:00+00:00",
+          "2026-12-31T03:58:00+00:00",
+          "2026-12-31T03:59:00+00:00",
+          "2026-12-31T04:00:00+00:00",
+          "2026-12-31T04:01:00+00:00",
+          "2026-12-31T04:02:00+00:00",
+          "2026-12-31T04:03:00+00:00",
+          "2026-12-31T04:04:00+00:00",
+          "2026-12-31T04:05:00+00:00",
+          "2026-12-31T04:06:00+00:00",
+          "2026-12-31T04:07:00+00:00",
+          "2026-12-31T04:08:00+00:00",
+          "2026-12-31T04:09:00+00:00",
+          "2026-12-31T04:10:00+00:00",
+          "2026-12-31T04:11:00+00:00",
+          "2026-12-31T04:12:00+00:00",
+          "2026-12-31T04:13:00+00:00"
+        ]
+      },
+      {
+        "symbol": "NIFTY",
+        "minutes": 5,
+        "expected": 28,
+        "valid": 22,
+        "latestCloseUtc": "2026-12-31T06:05:00+00:00",
+        "missingStartsUtc": [
+          "2026-12-31T03:45:00+00:00",
+          "2026-12-31T03:50:00+00:00",
+          "2026-12-31T03:55:00+00:00",
+          "2026-12-31T04:00:00+00:00",
+          "2026-12-31T04:05:00+00:00",
+          "2026-12-31T04:10:00+00:00"
+        ]
+      },
+      {
+        "symbol": "BANKNIFTY",
+        "minutes": 5,
+        "expected": 28,
+        "valid": 22,
+        "latestCloseUtc": "2026-12-31T06:05:00+00:00",
+        "missingStartsUtc": [
+          "2026-12-31T03:45:00+00:00",
+          "2026-12-31T03:50:00+00:00",
+          "2026-12-31T03:55:00+00:00",
+          "2026-12-31T04:00:00+00:00",
+          "2026-12-31T04:05:00+00:00",
+          "2026-12-31T04:10:00+00:00"
+        ]
+      },
+      {
+        "symbol": "PSE",
+        "minutes": 5,
+        "expected": 28,
+        "valid": 22,
+        "latestCloseUtc": "2026-12-31T06:05:00+00:00",
+        "missingStartsUtc": [
+          "2026-12-31T03:45:00+00:00",
+          "2026-12-31T03:50:00+00:00",
+          "2026-12-31T03:55:00+00:00",
+          "2026-12-31T04:00:00+00:00",
+          "2026-12-31T04:05:00+00:00",
+          "2026-12-31T04:10:00+00:00"
+        ]
+      },
+      {
+        "symbol": "DEFENCE",
+        "minutes": 5,
+        "expected": 28,
+        "valid": 0,
+        "latestCloseUtc": null,
+        "missingStartsUtc": [
+          "2026-12-31T03:45:00+00:00",
+          "2026-12-31T03:50:00+00:00",
+          "2026-12-31T03:55:00+00:00",
+          "2026-12-31T04:00:00+00:00",
+          "2026-12-31T04:05:00+00:00",
+          "2026-12-31T04:10:00+00:00",
+          "2026-12-31T04:15:00+00:00",
+          "2026-12-31T04:20:00+00:00",
+          "2026-12-31T04:25:00+00:00",
+          "2026-12-31T04:30:00+00:00",
+          "2026-12-31T04:35:00+00:00",
+          "2026-12-31T04:40:00+00:00",
+          "2026-12-31T04:45:00+00:00",
+          "2026-12-31T04:50:00+00:00",
+          "2026-12-31T04:55:00+00:00",
+          "2026-12-31T05:00:00+00:00",
+          "2026-12-31T05:05:00+00:00",
+          "2026-12-31T05:10:00+00:00",
+          "2026-12-31T05:15:00+00:00",
+          "2026-12-31T05:20:00+00:00",
+          "2026-12-31T05:25:00+00:00",
+          "2026-12-31T05:30:00+00:00",
+          "2026-12-31T05:35:00+00:00",
+          "2026-12-31T05:40:00+00:00",
+          "2026-12-31T05:45:00+00:00",
+          "2026-12-31T05:50:00+00:00",
+          "2026-12-31T05:55:00+00:00",
+          "2026-12-31T06:00:00+00:00"
+        ]
+      }
+    ],
+    "predictionFailures": 0,
+    "skipped": 156,
+    "completed": 0,
+    "monitorFailures": 0,
+    "researchOnly": true
+  },
+  "book": {
+    "status": {
+      "symbol": "BEL",
+      "collectorStatus": "RECEIVING",
+      "dataQuality": "VALID",
+      "classification": "NEUTRAL",
+      "dataAgeMilliseconds": 1020.2463,
+      "arrivalDelayMilliseconds": 313.5154,
+      "accepted": 3283,
+      "dropped": 0,
+      "gaps": 586,
+      "reconnects": 0,
+      "processingErrors": 2198,
+      "lastPacketQuality": "VALID",
+      "packetCounts": {
+        "UNAVAILABLE": 0,
+        "VALID": 3283,
+        "PARTIAL": 0,
+        "STALE": 0,
+        "DUPLICATE": 0,
+        "OUT_OF_ORDER": 0,
+        "INVALID": 2198,
+        "MARKET_CLOSED": 0
+      },
+      "windowEvictions": 0,
+      "researchOnly": true,
+      "rejectionCounts": {
+        "INVALID_EXCHANGE_CLOCK": 2198
+      },
+      "lastRejectionReason": "INVALID_EXCHANGE_CLOCK"
+    },
+    "snapshot": {
+      "symbol": "BEL",
+      "exchange": "NSE",
+      "instrumentToken": "383",
+      "exchangeTimestampUtc": "2026-12-31T06:06:57+00:00",
+      "receivedTimestampUtc": "2026-12-31T06:06:57.3135154+00:00",
+      "sequenceNumber": 7209611,
+      "lastTradedPrice": 398.6,
+      "lastTradedQuantity": 1,
+      "totalBuyQuantity": 807796,
+      "totalSellQuantity": 1151963,
+      "cumulativeTradedVolume": 3587837,
+      "bidLevels": [
+        {
+          "side": "Bid",
+          "level": 1,
+          "price": 398.8,
+          "quantity": 4,
+          "numberOfOrders": 1
+        },
+        {
+          "side": "Bid",
+          "level": 2,
+          "price": 398.7,
+          "quantity": 578,
+          "numberOfOrders": 4
+        },
+        {
+          "side": "Bid",
+          "level": 3,
+          "price": 398.65,
+          "quantity": 1183,
+          "numberOfOrders": 7
+        },
+        {
+          "side": "Bid",
+          "level": 4,
+          "price": 398.6,
+          "quantity": 3773,
+          "numberOfOrders": 11
+        },
+        {
+          "side": "Bid",
+          "level": 5,
+          "price": 398.55,
+          "quantity": 3102,
+          "numberOfOrders": 12
+        }
+      ],
+      "askLevels": [
+        {
+          "side": "Ask",
+          "level": 1,
+          "price": 398.85,
+          "quantity": 99,
+          "numberOfOrders": 1
+        },
+        {
+          "side": "Ask",
+          "level": 2,
+          "price": 399,
+          "quantity": 380,
+          "numberOfOrders": 5
+        },
+        {
+          "side": "Ask",
+          "level": 3,
+          "price": 399.05,
+          "quantity": 321,
+          "numberOfOrders": 3
+        },
+        {
+          "side": "Ask",
+          "level": 4,
+          "price": 399.1,
+          "quantity": 958,
+          "numberOfOrders": 8
+        },
+        {
+          "side": "Ask",
+          "level": 5,
+          "price": 399.15,
+          "quantity": 3937,
+          "numberOfOrders": 8
+        }
+      ],
+      "dataQuality": "VALID",
+      "source": "SmartAPI.SnapQuote"
+    },
+    "imbalance": {
+      "bestBid": 398.8,
+      "bestAsk": 398.85,
+      "spread": 0.05,
+      "midPrice": 398.825,
+      "spreadPercent": 0.012536826929104244,
+      "visibleBidQuantity": 8640,
+      "visibleAskQuantity": 5695,
+      "obi1": -0.9223300970873787,
+      "obi3": 0.3762183235867446,
+      "obi5": 0.20544122776421347,
+      "weightedImbalance": 0.30354889589905365,
+      "microprice": 398.8019417475728,
+      "micropriceDeviation": -0.023058252427184466,
+      "bidConcentration": 0.000462962962962963,
+      "askConcentration": 0.017383669885864792,
+      "largestBid": {
+        "side": "Bid",
+        "level": 4,
+        "price": 398.6,
+        "quantity": 3773,
+        "numberOfOrders": 11
+      },
+      "largestAsk": {
+        "side": "Ask",
+        "level": 5,
+        "price": 399.15,
+        "quantity": 3937,
+        "numberOfOrders": 8
+      },
+      "buySellQuantityRatio": 1.5171202809482003,
+      "providerTotalImbalance": -0.17561700188645646,
+      "classification": "NEUTRAL"
+    },
+    "statistics": []
+  },
+  "feature": {
+    "researchOnly": true,
+    "status": "UNAVAILABLE",
+    "result": null
+  },
+  "featureQuality": {
+    "researchOnly": true,
+    "counts": {
+      "GAP_OR_INVALID_SESSION_PREFIX": 112
+    }
+  },
+  "v3": [
+    {
+      "signalId": "BEL:base_3:6ab9028f18199c4e3603f6dfe852e2af074319a180b342b09413c7d94e261ff3:09a2d1bc089a01d02bd48968abe7c5083e5b1152e677002240bc3018a01fdf76:9786e28bdc6fd68db2fbdcb6c875708b2c70084ddd9e58a936b3b8b14d141b0c:639342939600000000",
+      "symbol": "BEL",
+      "modelVersion": "SEL-R02-01",
+      "featureVersion": "BEL-FEATURES-1",
+      "observationUtc": "2026-12-31T06:06:00+00:00",
+      "featureAvailableAtUtc": "2026-12-31T06:06:02.9001143+00:00",
+      "featureDecisionUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "featureCalculationUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "recordedAtUtc": "2026-12-31T06:06:02.9663447+00:00",
+      "source": "LIVE_OBSERVATION",
+      "quality": "UNAVAILABLE",
+      "cohort": false,
+      "score": {
+        "target": "base_3",
+        "status": "UNAVAILABLE",
+        "decision": "NO_TRADE",
+        "qualified": false,
+        "modelHash": "6ab9028f18199c4e3603f6dfe852e2af074319a180b342b09413c7d94e261ff3",
+        "featureOrderHash": "bb2bb6805f32aaa10acf84e6aabb3e6331bf8a254cad31189e8bf8cb3244395f",
+        "release": "cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a",
+        "calibratorHash": "09a2d1bc089a01d02bd48968abe7c5083e5b1152e677002240bc3018a01fdf76",
+        "thresholdHash": "9786e28bdc6fd68db2fbdcb6c875708b2c70084ddd9e58a936b3b8b14d141b0c",
+        "method": "sigmoid",
+        "horizon": 3,
+        "threshold": 0.7,
+        "gate": false,
+        "diagnosticCall": false,
+        "abstentionReason": "INVALID_OR_STALE_FEATURES",
+        "probability": null,
+        "raw": null,
+        "timestamp": null,
+        "availableAtUtc": null
+      },
+      "inferenceDurationMs": 0.0164,
+      "queueDelayMs": 0.1621,
+      "researchOnly": true,
+      "tradeCandidate": false,
+      "decision": "NO_TRADE",
+      "version": "BEL-V3-CAL-1"
+    },
+    {
+      "signalId": "BEL:bull_Percent_3:4cc01d6a3d4627fcb1c568d33ef0aa832d785a69a99c5c4f1b518328e7b037f1:ebefc3c0d6f7f1806a592ef956aabda67efb64900716de76e611ec37b5f33c7e:4a22b8ee2a683159f40acd593d7f05b89706a38b416d8c0c7f7438c89df5e312:639342939600000000",
+      "symbol": "BEL",
+      "modelVersion": "SEL-R02-01",
+      "featureVersion": "BEL-FEATURES-1",
+      "observationUtc": "2026-12-31T06:06:00+00:00",
+      "featureAvailableAtUtc": "2026-12-31T06:06:02.9001143+00:00",
+      "featureDecisionUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "featureCalculationUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "recordedAtUtc": "2026-12-31T06:06:02.9663721+00:00",
+      "source": "LIVE_OBSERVATION",
+      "quality": "UNAVAILABLE",
+      "cohort": false,
+      "score": {
+        "target": "bull_Percent_3",
+        "status": "UNAVAILABLE",
+        "decision": "NO_TRADE",
+        "qualified": false,
+        "modelHash": "4cc01d6a3d4627fcb1c568d33ef0aa832d785a69a99c5c4f1b518328e7b037f1",
+        "featureOrderHash": "bbb59b84daa2351662523c889e5da7890c5ac37ec4ed263af496aa43e6b425e4",
+        "release": "cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a",
+        "calibratorHash": "ebefc3c0d6f7f1806a592ef956aabda67efb64900716de76e611ec37b5f33c7e",
+        "thresholdHash": "4a22b8ee2a683159f40acd593d7f05b89706a38b416d8c0c7f7438c89df5e312",
+        "method": "raw",
+        "horizon": 3,
+        "threshold": 0.3,
+        "gate": false,
+        "diagnosticCall": false,
+        "abstentionReason": "INVALID_OR_STALE_FEATURES",
+        "probability": null,
+        "raw": null,
+        "timestamp": null,
+        "availableAtUtc": null
+      },
+      "inferenceDurationMs": 0.0164,
+      "queueDelayMs": 0.1621,
+      "researchOnly": true,
+      "tradeCandidate": false,
+      "decision": "NO_TRADE",
+      "version": "BEL-V3-CAL-1"
+    },
+    {
+      "signalId": "BEL:failure_5:d3955898a5d572f68af4ae830a3fbd4e1e46139e75477833544ff715863e21d8:aec8fe050540cd60f027fa2fd1020ad237b7ba55cf9849c30183a2a0f5fcb744:a1be0fc6188bc6751841ddf9fb9de4af9149d74554482f38449e5261173752b5:639342939600000000",
+      "symbol": "BEL",
+      "modelVersion": "SEL-R02-01",
+      "featureVersion": "BEL-FEATURES-1",
+      "observationUtc": "2026-12-31T06:06:00+00:00",
+      "featureAvailableAtUtc": "2026-12-31T06:06:02.9001143+00:00",
+      "featureDecisionUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "featureCalculationUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "recordedAtUtc": "2026-12-31T06:06:02.9663799+00:00",
+      "source": "LIVE_OBSERVATION",
+      "quality": "UNAVAILABLE",
+      "cohort": false,
+      "score": {
+        "target": "failure_5",
+        "status": "UNAVAILABLE",
+        "decision": "NO_TRADE",
+        "qualified": false,
+        "modelHash": "d3955898a5d572f68af4ae830a3fbd4e1e46139e75477833544ff715863e21d8",
+        "featureOrderHash": "0d3fafee9ea7f886b17b4462a7ded9db6732252bbf57edb5969ea6589990a666",
+        "release": "cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a",
+        "calibratorHash": "aec8fe050540cd60f027fa2fd1020ad237b7ba55cf9849c30183a2a0f5fcb744",
+        "thresholdHash": "a1be0fc6188bc6751841ddf9fb9de4af9149d74554482f38449e5261173752b5",
+        "method": "sigmoid",
+        "horizon": 5,
+        "threshold": 0.2,
+        "gate": false,
+        "diagnosticCall": false,
+        "abstentionReason": "INVALID_OR_STALE_FEATURES",
+        "probability": null,
+        "raw": null,
+        "timestamp": null,
+        "availableAtUtc": null
+      },
+      "inferenceDurationMs": 0.0164,
+      "queueDelayMs": 0.1621,
+      "researchOnly": true,
+      "tradeCandidate": false,
+      "decision": "NO_TRADE",
+      "version": "BEL-V3-CAL-1"
+    },
+    {
+      "signalId": "BEL:FALL_excursion_pct_5:e2edf9eada93f981c8d761c542620d005f6a6ec8875d04a3a0e30210149313bd:e19f8b03a19ef95c1062a1ddbcf3c617604367a1f972b5d85832efd7b0ba539d:d55e8c0c96520537667fcb96ae18e79cf8fad3bbfa970bc9f57d0fb4bdd4503a:639342939600000000",
+      "symbol": "BEL",
+      "modelVersion": "SEL-R02-01",
+      "featureVersion": "BEL-FEATURES-1",
+      "observationUtc": "2026-12-31T06:06:00+00:00",
+      "featureAvailableAtUtc": "2026-12-31T06:06:02.9001143+00:00",
+      "featureDecisionUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "featureCalculationUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "recordedAtUtc": "2026-12-31T06:06:02.9663006+00:00",
+      "source": "LIVE_OBSERVATION",
+      "quality": "UNAVAILABLE",
+      "cohort": true,
+      "score": {
+        "target": "FALL_excursion_pct_5",
+        "status": "UNAVAILABLE",
+        "decision": "NO_TRADE",
+        "qualified": false,
+        "modelHash": "e2edf9eada93f981c8d761c542620d005f6a6ec8875d04a3a0e30210149313bd",
+        "featureOrderHash": "9416d80ffef37d80a770a21d7b59095e2319e3d40995bf1199a06ac013ee5fc7",
+        "release": "cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a",
+        "calibratorHash": "e19f8b03a19ef95c1062a1ddbcf3c617604367a1f972b5d85832efd7b0ba539d",
+        "thresholdHash": "d55e8c0c96520537667fcb96ae18e79cf8fad3bbfa970bc9f57d0fb4bdd4503a",
+        "method": "sigmoid",
+        "horizon": 5,
+        "threshold": 0.1,
+        "gate": false,
+        "diagnosticCall": false,
+        "abstentionReason": "INVALID_OR_STALE_FEATURES",
+        "probability": null,
+        "raw": null,
+        "timestamp": null,
+        "availableAtUtc": null
+      },
+      "inferenceDurationMs": 0.0164,
+      "queueDelayMs": 0.1621,
+      "researchOnly": true,
+      "tradeCandidate": false,
+      "decision": "NO_TRADE",
+      "version": "BEL-V3-CAL-1"
+    },
+    {
+      "signalId": "BEL:VOLATILITY_EXPANSION_range_atr_5:70473c333517e468bbf55873a408c8e1649b2b7ae115b49b0638647f44761bcb:ebefc3c0d6f7f1806a592ef956aabda67efb64900716de76e611ec37b5f33c7e:654e2e3113c5851bff08db149c8ac5361f4c72243b5176f2df5514f5a0fd4ff4:639342939600000000",
+      "symbol": "BEL",
+      "modelVersion": "SEL-R02-01",
+      "featureVersion": "BEL-FEATURES-1",
+      "observationUtc": "2026-12-31T06:06:00+00:00",
+      "featureAvailableAtUtc": "2026-12-31T06:06:02.9001143+00:00",
+      "featureDecisionUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "featureCalculationUtc": "2026-12-31T06:06:02.9661222+00:00",
+      "recordedAtUtc": "2026-12-31T06:06:02.9663366+00:00",
+      "source": "LIVE_OBSERVATION",
+      "quality": "UNAVAILABLE",
+      "cohort": true,
+      "score": {
+        "target": "VOLATILITY_EXPANSION_range_atr_5",
+        "status": "UNAVAILABLE",
+        "decision": "NO_TRADE",
+        "qualified": false,
+        "modelHash": "70473c333517e468bbf55873a408c8e1649b2b7ae115b49b0638647f44761bcb",
+        "featureOrderHash": "e52ce9d3cfd916aa651441f0a1567e173cc21cc602163654c6a1029d9808f5d9",
+        "release": "cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a",
+        "calibratorHash": "ebefc3c0d6f7f1806a592ef956aabda67efb64900716de76e611ec37b5f33c7e",
+        "thresholdHash": "654e2e3113c5851bff08db149c8ac5361f4c72243b5176f2df5514f5a0fd4ff4",
+        "method": "raw",
+        "horizon": 5,
+        "threshold": 0.4,
+        "gate": false,
+        "diagnosticCall": false,
+        "abstentionReason": "INVALID_OR_STALE_FEATURES",
+        "probability": null,
+        "raw": null,
+        "timestamp": null,
+        "availableAtUtc": null
+      },
+      "inferenceDurationMs": 0.0164,
+      "queueDelayMs": 0.1621,
+      "researchOnly": true,
+      "tradeCandidate": false,
+      "decision": "NO_TRADE",
+      "version": "BEL-V3-CAL-1"
+    }
+  ],
+  "openingRows": [
+    [
+      "BEL",
+      1,
+      "2026-12-31T04:14:00Z",
+      "398.1500",
+      "398.1500",
+      "398.0500",
+      "398.1500",
+      null,
+      true,
+      1,
+      7
+    ],
+    [
+      "NIFTY",
+      1,
+      "2026-12-31T04:14:00Z",
+      "25114.2000",
+      "25117.4000",
+      "25112.1000",
+      "25112.5500",
+      null,
+      true,
+      2,
+      36
+    ]
+  ],
+  "todaySql": [
+    [
+      "BANKNIFTY",
+      5,
+      22,
+      "2026-12-31T04:15:00Z",
+      "2026-12-31T06:00:00Z",
+      22
+    ],
+    [
+      "BEL",
+      1,
+      112,
+      "2026-12-31T04:14:00Z",
+      "2026-12-31T06:05:00Z",
+      1
+    ],
+    [
+      "BEL",
+      5,
+      22,
+      "2026-12-31T04:15:00Z",
+      "2026-12-31T06:00:00Z",
+      0
+    ],
+    [
+      "NIFTY",
+      1,
+      112,
+      "2026-12-31T04:14:00Z",
+      "2026-12-31T06:05:00Z",
+      112
+    ],
+    [
+      "NIFTY",
+      5,
+      22,
+      "2026-12-31T04:15:00Z",
+      "2026-12-31T06:00:00Z",
+      22
+    ],
+    [
+      "PSE",
+      5,
+      22,
+      "2026-12-31T04:15:00Z",
+      "2026-12-31T06:00:00Z",
+      22
+    ]
+  ],
+  "archives": [
+    {
+      "Dataset": "bel_v2_decisions",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 1232,
+      "FirstTimestampUtc": 17986905000000000,
+      "LastTimestampUtc": 17986971600000000
+    },
+    {
+      "Dataset": "bel_v2_features",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 112,
+      "FirstTimestampUtc": 17986905000000000,
+      "LastTimestampUtc": 17986971600000000
+    },
+    {
+      "Dataset": "bel_v3_decisions",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 560,
+      "FirstTimestampUtc": 17986905000000000,
+      "LastTimestampUtc": 17986971600000000
+    },
+    {
+      "Dataset": "breakout_trap_features",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 112,
+      "FirstTimestampUtc": 17986905000000000,
+      "LastTimestampUtc": 17986971600000000
+    },
+    {
+      "Dataset": "cash_quote_observations",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 3276,
+      "FirstTimestampUtc": 17986904530000000,
+      "LastTimestampUtc": 17986972170000000
+    },
+    {
+      "Dataset": "diagnostics",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 2783,
+      "FirstTimestampUtc": 17986904533986955,
+      "LastTimestampUtc": 17986972069766307
+    },
+    {
+      "Dataset": "events",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 6,
+      "FirstTimestampUtc": 17986970030000000,
+      "LastTimestampUtc": 17986970069123544
+    },
+    {
+      "Dataset": "liquidity",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 1991,
+      "FirstTimestampUtc": 17986904950000000,
+      "LastTimestampUtc": 17986972080000000
+    },
+    {
+      "Dataset": "market_depth",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 3283,
+      "FirstTimestampUtc": 17986904530000000,
+      "LastTimestampUtc": 17986972170000000
+    },
+    {
+      "Dataset": "market_regime_features",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 112,
+      "FirstTimestampUtc": 17986905000000000,
+      "LastTimestampUtc": 17986971600000000
+    },
+    {
+      "Dataset": "order_book",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 3283,
+      "FirstTimestampUtc": 17986904530000000,
+      "LastTimestampUtc": 17986972170000000
+    },
+    {
+      "Dataset": "order_flow",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 2020,
+      "FirstTimestampUtc": 17986904950000000,
+      "LastTimestampUtc": 17986972170000000
+    },
+    {
+      "Dataset": "recovery_features",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 112,
+      "FirstTimestampUtc": 17986905000000000,
+      "LastTimestampUtc": 17986971600000000
+    },
+    {
+      "Dataset": "sudden_movement_diagnostics",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 112,
+      "FirstTimestampUtc": 17986905000000000,
+      "LastTimestampUtc": 17986971600000000
+    },
+    {
+      "Dataset": "sudden_movement_features",
+      "SessionId": "3735a7ede5d3486983cb6fe798193a88",
+      "CompletionStatus": "WRITING",
+      "TotalRows": 112,
+      "FirstTimestampUtc": 17986905000000000,
+      "LastTimestampUtc": 17986971600000000
+    }
+  ],
+  "protectedManifests": {
+    "CMP-R02-01\\manifest.json": "ee2c73a7ff5490b63155ede6989f636d8ce661f48d4204ee8bff036238676709",
+    "LGB-R02-01\\manifest.json": "cb328eb0e6f12ed5c898fedd75b09a1ecc98250b717a6eb3a7ab2640ccd0724c",
+    "MINUTE-R02-01\\manifest.json": "bb1e204c71c3132ffe5056e9b2807e3697f9da5db069d620533dce14015d10a8",
+    "OPT-R02-01\\manifest.json": "1e92275459b032a4690519bdfbd807612b1e70ca90b671a70213091841ceacfd",
+    "SEL-R02-01\\manifest.json": "cfb4d4a60e9d4ffb346a3c62f4c1fc906003fc10eff40538b1d367e18b43d59a"
+  }
+}

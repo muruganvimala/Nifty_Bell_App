@@ -1,0 +1,18 @@
+﻿{
+    "enabled":  true,
+    "writerStatus":  "DEGRADED",
+    "accepted":  21906,
+    "queued":  21906,
+    "written":  21902,
+    "failed":  0,
+    "dropped":  0,
+    "pending":  4,
+    "queueUtilization":  0,
+    "peakUtilization":  0.00198,
+    "lastSuccessfulWrite":  "2026-12-31T07:38:28.8493124+00:00",
+    "lastIntegrityVerification":  "2026-12-31T04:15:47.9685154+00:00",
+    "integrityProblems":  6,
+    "missingRanges":  [
+
+                      ]
+}

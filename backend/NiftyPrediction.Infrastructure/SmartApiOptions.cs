@@ -45,7 +45,10 @@ public sealed class SmartApiException(
     public string? ProviderErrorCode { get; } = providerErrorCode;
     public string? RequestPath { get; } = requestPath;
     public string? SanitizedRequestBody { get; } = sanitizedRequestBody;
+    public HistoricalFailureDiagnostics? HistoricalDiagnostics { get; init; }
 }
+
+public sealed record HistoricalFailureDiagnostics(string ResponseKind,string BodySha256,bool ExplicitThrottle,double ElapsedMs);
 
 public sealed class SmartApiSession(string jwtToken, string refreshToken, string feedToken, DateTimeOffset expiresAtUtc)
 {

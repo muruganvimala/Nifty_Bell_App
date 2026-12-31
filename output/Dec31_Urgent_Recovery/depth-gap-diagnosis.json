@@ -1,0 +1,156 @@
+{
+  "capturedUtc": "2026-12-31T07:14:33.082600+00:00",
+  "priorIncomplete": [
+    {
+      "Dataset": "diagnostics",
+      "SessionId": "9bae5ecbaba14ee9a87a33bc27dbe577",
+      "CompletionStatus": "INCOMPLETE",
+      "TotalRows": 18151,
+      "GapCount": 10972,
+      "InvalidCount": 7089,
+      "DroppedCount": 0
+    },
+    {
+      "Dataset": "events",
+      "SessionId": "9bae5ecbaba14ee9a87a33bc27dbe577",
+      "CompletionStatus": "INCOMPLETE",
+      "TotalRows": 0,
+      "GapCount": 10972,
+      "InvalidCount": 7089,
+      "DroppedCount": 0
+    },
+    {
+      "Dataset": "liquidity",
+      "SessionId": "9bae5ecbaba14ee9a87a33bc27dbe577",
+      "CompletionStatus": "INCOMPLETE",
+      "TotalRows": 0,
+      "GapCount": 10972,
+      "InvalidCount": 7089,
+      "DroppedCount": 0
+    },
+    {
+      "Dataset": "market_depth",
+      "SessionId": "9bae5ecbaba14ee9a87a33bc27dbe577",
+      "CompletionStatus": "INCOMPLETE",
+      "TotalRows": 10972,
+      "GapCount": 10972,
+      "InvalidCount": 7089,
+      "DroppedCount": 0
+    },
+    {
+      "Dataset": "order_book",
+      "SessionId": "9bae5ecbaba14ee9a87a33bc27dbe577",
+      "CompletionStatus": "INCOMPLETE",
+      "TotalRows": 10972,
+      "GapCount": 10972,
+      "InvalidCount": 7089,
+      "DroppedCount": 0
+    },
+    {
+      "Dataset": "order_flow",
+      "SessionId": "9bae5ecbaba14ee9a87a33bc27dbe577",
+      "CompletionStatus": "INCOMPLETE",
+      "TotalRows": 0,
+      "GapCount": 10972,
+      "InvalidCount": 7089,
+      "DroppedCount": 0
+    }
+  ],
+  "market_depth": {
+    "rows": 5624,
+    "verifiedParts": 1023,
+    "columns": [
+      "ExchangeTimestampUtc",
+      "ReceivedTimestampUtc",
+      "AvailableAtUtc",
+      "SequenceNumber"
+    ]
+  },
+  "diagnostics": {
+    "rows": 3806,
+    "verifiedParts": 942,
+    "columns": [
+      "ExchangeTimestampUtc",
+      "ReceivedTimestampUtc",
+      "AvailableAtUtc",
+      "SequenceNumber",
+      "Reason",
+      "Count"
+    ],
+    "reasons": {
+      "CONNECTED": 1,
+      "DEPTH_GAP": 863,
+      "INVALID_EXCHANGE_CLOCK": 2942
+    }
+  },
+  "through1239": {
+    "accepted": 5421,
+    "receiptGapOver3s": 835,
+    "exchangeGapOver3s": 449,
+    "combinedTimeGaps": 835,
+    "receiptMedianSeconds": 1.67695835,
+    "receiptP95Seconds": 4.967528820000004,
+    "receiptMaximumSeconds": 36.3488506,
+    "nonConsecutiveForwardSequencePairs": 5420,
+    "sequenceBackwards": 0,
+    "arrivalDelayMedianMs": 319.63750000000005,
+    "timeGapsWithClockRejectionsBetween": 488
+  },
+  "captured": {
+    "accepted": 5624,
+    "receiptGapOver3s": 863,
+    "exchangeGapOver3s": 449,
+    "combinedTimeGaps": 863,
+    "receiptMedianSeconds": 1.6757205,
+    "receiptP95Seconds": 4.9003728899999945,
+    "receiptMaximumSeconds": 36.3488506,
+    "nonConsecutiveForwardSequencePairs": 5623,
+    "sequenceBackwards": 0,
+    "arrivalDelayMedianMs": 315.56190000000004,
+    "timeGapsWithClockRejectionsBetween": 496
+  },
+  "flowWindowSample": [
+    {
+      "windowSeconds": 5,
+      "observationCount": 6,
+      "coverage": 0.980475,
+      "dataQuality": "INSUFFICIENT_DATA",
+      "missingReason": "SAMPLE_COUNT"
+    },
+    {
+      "windowSeconds": 15,
+      "observationCount": 10,
+      "coverage": 0.7038618133333333,
+      "dataQuality": "INSUFFICIENT_DATA",
+      "missingReason": "COVERAGE"
+    },
+    {
+      "windowSeconds": 30,
+      "observationCount": 10,
+      "coverage": 0.35193090666666665,
+      "dataQuality": "INSUFFICIENT_DATA",
+      "missingReason": "COVERAGE"
+    },
+    {
+      "windowSeconds": 60,
+      "observationCount": 10,
+      "coverage": 0.17596545333333333,
+      "dataQuality": "INSUFFICIENT_DATA",
+      "missingReason": "COVERAGE"
+    },
+    {
+      "windowSeconds": 180,
+      "observationCount": 10,
+      "coverage": 0.05865515111111111,
+      "dataQuality": "INSUFFICIENT_DATA",
+      "missingReason": "COVERAGE"
+    },
+    {
+      "windowSeconds": 300,
+      "observationCount": 10,
+      "coverage": 0.03519309066666667,
+      "dataQuality": "INSUFFICIENT_DATA",
+      "missingReason": "COVERAGE"
+    }
+  ]
+}

@@ -12,6 +12,54 @@ namespace NiftyPrediction.Tests;
 public sealed partial class BelDepthTests
 {
     [Fact]
+    public async Task MinuteLiveObserverIntegrityFailureDoesNotStopCollectors()
+    {
+        using var h=new Harness();
+        var day=NseCalendar.Date(T);
+        var profile=new ObservationProfile("LiveObservation",day,true,false,false,true,"",null);
+        ConfigurationManager config=new();
+        config["BelV3:Minute:ApprovedDay"]=day.ToString("yyyy-MM-dd");
+        config["BelV3:Minute:ArtifactPath"]=Path.Combine(h.Options.RootPath,"missing-release");
+        var worker=new BelMinuteLiveWorker(profile,config,null!,h.Archive,null!,new Clock{Now=T});
+        await worker.StartAsync(default);
+        await worker.StopAsync(default);
+        var stats=JsonSerializer.SerializeToElement(worker.Stats);
+        Assert.Equal("EXPERIMENTAL_RELEASE_UNAVAILABLE_OR_UNVERIFIED",stats.GetProperty("StartupReason").GetString());
+        Assert.False(stats.GetProperty("Ready").GetBoolean());
+        worker.Dispose();
+    }
+    [Fact]
+    public async Task MinuteLiveDecisionArchiveRoundTripUsesSeparateVersion()
+    {
+        using var h=new Harness();
+        await h.Worker.StartAsync(default);
+        var row=Vector11(Sample11());
+        Assert.True(h.Archive.TryAppend(new(null,null,null,null,null,[],row.DecisionUtc,
+            Regime:new("bel_v3_minute_decisions",row.ObservationUtc,row.DecisionUtc,"VALID","LIVE_OBSERVATION","test",
+                new{ModelVersion=BelMinuteLiveWorker.Version,Decision="NO_TRADE",ResearchOnly=true,Probability=.123},null))));
+        await h.Worker.StopAsync(default);
+        var manifest=h.Store.Scan().Single(x=>x.Manifest.Dataset=="bel_v3_minute_decisions");
+        Assert.Equal(BelMinuteLiveWorker.Version,manifest.Manifest.FeatureVersion);
+        var rows=await h.Files.ReadAsync(manifest.Directory,manifest.Manifest,manifest.Manifest.Files.Single(),default);
+        Assert.Single(rows);
+    }
+    [Fact]
+    public void MinuteLiveObserverRetainsSourceQualityFreshnessAndSessionGuards()
+    {
+        var row=Vector11(Sample11());
+        var now=row.DecisionUtc.AddMilliseconds(1);
+        row=row with{Source="LIVE_OBSERVATION"};
+        var day=NseCalendar.Date(row.ObservationUtc);
+        Assert.True(BelMinuteLiveWorker.Eligible(row,day,now));
+        Assert.False(BelMinuteLiveWorker.Eligible(row with{Quality="UNKNOWN"},day,now));
+        Assert.False(BelMinuteLiveWorker.Eligible(row with{Source="SQL_CLOSE_PROXY"},day,now));
+        Assert.False(BelMinuteLiveWorker.Eligible(row,day,row.ObservationUtc.AddMinutes(1)));
+        Assert.False(BelMinuteLiveWorker.Eligible(row,day.AddDays(1),now));
+        Assert.False(BelMinuteLiveWorker.Eligible(row with{AvailableAtUtc=now.AddMinutes(1)},day,now));
+        Assert.False(BelMinuteLiveWorker.Eligible(row with{Values=[]},day,now));
+        Assert.Equal("BEL-V3-1M-R01",NiftyPrediction.Infrastructure.ParquetFiles.VersionFor("bel_v3_minute_decisions"));
+    }
+    [Fact]
     public void V3MinuteReplayRejectsLiveFutureAndNonSessionInputs()
     {
         var clock=new Clock{Now=new DateTimeOffset(2026,12,31,0,0,0,TimeSpan.Zero)};

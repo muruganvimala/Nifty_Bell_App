@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NseMcpApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5ca5755612980d6d3f5b884e243862755f76d610")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+682a80234683787741692421c53e95b0d5a39a1d")]
 [assembly: System.Reflection.AssemblyProductAttribute("NseMcpApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NseMcpApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

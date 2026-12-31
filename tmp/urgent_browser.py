@@ -1,0 +1,43 @@
+import json,tempfile,subprocess,requests,time,websocket,base64
+from pathlib import Path
+OUT=Path(r'D:\Project\nifty\nifty\output\Dec31_Urgent_Recovery');OUT.mkdir(parents=True,exist_ok=True)
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+    proc=subprocess.Popen([r'C:\Program Files\Google\Chrome\Application\chrome.exe','--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],creationflags=subprocess.CREATE_NO_WINDOW,stderr=subprocess.DEVNULL)
+    try:
+        for _ in range(100):
+            if Path(profile,'DevToolsActivePort').exists():break
+            time.sleep(.1)
+        port=Path(profile,'DevToolsActivePort').read_text().splitlines()[0]
+        ws=websocket.create_connection(next(p['webSocketDebuggerUrl'] for p in requests.get('http://127.0.0.1:'+port+'/json').json() if p['type']=='page'),suppress_origin=True,timeout=60)
+        serial=0
+        def call(method,**params):
+            global serial
+            serial+=1;ws.send(json.dumps(dict(id=serial,method=method,params=params)))
+            while True:
+                v=json.loads(ws.recv())
+                if v.get('id')==serial:
+                    if 'error' in v:raise ValueError(v['error'])
+                    return v['result']
+        def js(s):return call('Runtime.evaluate',expression=s,returnByValue=True)['result'].get('value')
+        call('Emulation.setDeviceMetricsOverride',width=1440,height=1400,deviceScaleFactor=1,mobile=False)
+        call('Page.navigate',url='http://127.0.0.1:4200/bel-intelligence')
+        for _ in range(150):
+            if js("!!document.querySelector('.modes button')"):break
+            time.sleep(.2)
+        js("[...document.querySelectorAll('.modes button')].find(b=>b.textContent.trim()==='Live').click()")
+        time.sleep(4)
+        js("(()=>{const s=document.querySelector('#horizon');s.value='1';s.dispatchEvent(new Event('change',{bubbles:true}));})()")
+        time.sleep(2)
+        evidence=[dict(case='one-minute-live',text=js("document.querySelector('.decision').innerText"))]
+        (OUT/'live-one-minute-blocked.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',format='png')['data']))
+        js("[...document.querySelectorAll('.tabs button')].find(b=>b.textContent.trim()==='Order flow').click()")
+        time.sleep(4)
+        evidence.append(dict(case='live-order-book',text=js("document.body.innerText").split('Order imbalance')[-1][:2200]))
+        call('Runtime.evaluate',expression="document.querySelector('.tabs').scrollIntoView()")
+        (OUT/'live-order-book-freshness.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',format='png')['data']))
+        (OUT/'browser.json').write_text(json.dumps(evidence,indent=2))
+        print(json.dumps(evidence))
+        call('Browser.close')
+    finally:
+        try:proc.wait(timeout=3)
+        except subprocess.TimeoutExpired:proc.terminate()

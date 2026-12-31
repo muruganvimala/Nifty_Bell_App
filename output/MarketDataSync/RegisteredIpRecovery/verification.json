@@ -1,0 +1,249 @@
+{
+  "beforeCount": 500019,
+  "currentGlobalCount": 500943,
+  "requestedJobInserted": 232,
+  "requestedJobRepaired": 1,
+  "oldRowsStillUnchanged": false,
+  "additionalLaterJobs": [
+    {
+      "id": "406e876f846848b98d139ead829a1dff",
+      "state": "Recomputing",
+      "fromDate": "2026-12-25",
+      "toDate": "2026-12-31",
+      "actionable": 699
+    }
+  ],
+  "firstPostCollectionPreservationSnapshot": "verified-postcollection-before-other-sync.json",
+  "protectedFilesUnchanged": 207,
+  "migrations": 6,
+  "coverage": [
+    {
+      "symbol": "BEL",
+      "interval": 1,
+      "expected": 375,
+      "stored": 375,
+      "eligible": 375,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:59:00+00:00"
+    },
+    {
+      "symbol": "BEL",
+      "interval": 5,
+      "expected": 75,
+      "stored": 75,
+      "eligible": 75,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:55:00+00:00"
+    },
+    {
+      "symbol": "NIFTY",
+      "interval": 5,
+      "expected": 75,
+      "stored": 75,
+      "eligible": 75,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:55:00+00:00"
+    },
+    {
+      "symbol": "BANKNIFTY",
+      "interval": 5,
+      "expected": 75,
+      "stored": 75,
+      "eligible": 75,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:55:00+00:00"
+    },
+    {
+      "symbol": "PSE",
+      "interval": 5,
+      "expected": 75,
+      "stored": 75,
+      "eligible": 75,
+      "missing": 0,
+      "invalid": 0,
+      "duplicateGroups": 0,
+      "nonUtc": 0,
+      "first": "2026-12-31 03:45:00+00:00",
+      "last": "2026-12-31 09:55:00+00:00"
+    }
+  ],
+  "belOhlcvMatches": 74,
+  "belOhlcvMismatches": [
+    {
+      "timestamp": "2026-12-31 08:20:00+00:00",
+      "aggregate": [
+        "401.3000",
+        "401.8000",
+        "401.1500",
+        "401.7000",
+        "37936.0000"
+      ],
+      "provider": [
+        "401.1500",
+        "401.8000",
+        "401.1000",
+        "401.7000",
+        "37936.0000"
+      ],
+      "minuteInputs": [
+        {
+          "id": 500018,
+          "time": "2026-12-31 08:20:00+00:00",
+          "quality": 2,
+          "existingBeforeRecovery": true
+        },
+        {
+          "id": 500049,
+          "time": "2026-12-31 08:21:00+00:00",
+          "quality": 4,
+          "existingBeforeRecovery": false
+        },
+        {
+          "id": 500050,
+          "time": "2026-12-31 08:22:00+00:00",
+          "quality": 4,
+          "existingBeforeRecovery": false
+        },
+        {
+          "id": 500051,
+          "time": "2026-12-31 08:23:00+00:00",
+          "quality": 4,
+          "existingBeforeRecovery": false
+        },
+        {
+          "id": 500052,
+          "time": "2026-12-31 08:24:00+00:00",
+          "quality": 4,
+          "existingBeforeRecovery": false
+        }
+      ],
+      "fiveMinute": {
+        "id": 500154,
+        "quality": 4,
+        "existingBeforeRecovery": false
+      }
+    }
+  ],
+  "repair": {
+    "id": 499331,
+    "symbol": "BEL",
+    "interval": 1,
+    "time": "2026-12-31 04:14:00+00:00",
+    "open": "398.1500",
+    "high": "398.3500",
+    "low": "397.8000",
+    "close": "398.2000",
+    "volume": "7946.0000",
+    "final": true,
+    "quality": 4,
+    "offset": 0
+  },
+  "jobState": "Completed",
+  "researchStillRunning": false,
+  "results": [
+    {
+      "series": {
+        "symbol": "BEL",
+        "interval": 1
+      },
+      "status": "Completed",
+      "inserted": 128,
+      "repaired": 1,
+      "duplicates": 0,
+      "failedRequests": 0
+    },
+    {
+      "series": {
+        "symbol": "BEL",
+        "interval": 5
+      },
+      "status": "Completed",
+      "inserted": 26,
+      "repaired": 0,
+      "duplicates": 0,
+      "failedRequests": 0
+    },
+    {
+      "series": {
+        "symbol": "NIFTY",
+        "interval": 5
+      },
+      "status": "Completed",
+      "inserted": 26,
+      "repaired": 0,
+      "duplicates": 0,
+      "failedRequests": 0
+    },
+    {
+      "series": {
+        "symbol": "BANKNIFTY",
+        "interval": 5
+      },
+      "status": "Completed",
+      "inserted": 26,
+      "repaired": 0,
+      "duplicates": 0,
+      "failedRequests": 0
+    },
+    {
+      "series": {
+        "symbol": "PSE",
+        "interval": 5
+      },
+      "status": "Completed",
+      "inserted": 26,
+      "repaired": 0,
+      "duplicates": 0,
+      "failedRequests": 0
+    }
+  ],
+  "research": {
+    "featureRows": 375,
+    "eligibleRows": 325,
+    "scoredTargets": 3421,
+    "unavailableTargets": 2204,
+    "classification": "RETROSPECTIVE"
+  },
+  "retrospectiveFrames": 375,
+  "scoredByTarget": {
+    "FALL_excursion_pct_5": 305,
+    "VOLATILITY_EXPANSION_range_atr_5": 305,
+    "VOLATILITY_EXPANSION_range_pct_1": 305,
+    "FALL_excursion_pct_1": 305,
+    "RISE_excursion_pct_1": 305,
+    "VOLATILITY_EXPANSION_range_atr_1": 305,
+    "FALL_excursion_atr_1": 305,
+    "RISE_excursion_atr_1": 305,
+    "direction_pct_1": 305,
+    "direction_atr_1": 305,
+    "bull_Percent_3": 11,
+    "base_3": 135,
+    "failure_5": 135,
+    "recovery_pct_1": 45,
+    "recovery_atr_1": 45
+  },
+  "unavailabilityReasons": {
+    "WARMUP": 750,
+    "INVALID_FEATURES_OR_CLOCK": 100,
+    "INELIGIBLE_COHORT": 634,
+    "NO_QUALIFYING_PRECEDING_DECLINE": 520
+  },
+  "researchOnly": true,
+  "decision": "NO_TRADE"
+}

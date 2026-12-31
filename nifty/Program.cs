@@ -124,6 +124,8 @@ builder.Services.AddScoped<NseMcpApi.Controllers.BelV3ReplayService>();
 builder.Services.AddSingleton(builder.Configuration.GetSection("BelV3:Microstructure").Get<BelMicrostructureFeatureOptions>()??new());
 builder.Services.AddSingleton<BelMicrostructureFeatureService>();
 builder.Services.AddScoped<NseMcpApi.Controllers.BelMinuteReplayService>();
+builder.Services.AddSingleton<BelMinuteLiveWorker>();
+builder.Services.AddHostedService(sp=>sp.GetRequiredService<BelMinuteLiveWorker>());
 builder.Services.AddSingleton<BelFeaturePublisher>();
 builder.Services.AddHttpClient<BelSignalDecisionService>(client=>
 {
@@ -234,6 +236,13 @@ if (!string.IsNullOrWhiteSpace(marketConnection))
             "NiftyPrediction", "historical-raw");
     builder.Services.AddSingleton<IHistoricalRawResponseArchive>(_ => new FileHistoricalRawResponseArchive(rawArchivePath));
     builder.Services.AddScoped<HistoricalCandleBackfillService>();
+    var syncOptions=builder.Configuration.GetSection("MarketData:Sync").Get<MarketSyncOptions>()??new();
+    builder.Services.AddSingleton(syncOptions);
+    builder.Services.AddSingleton<IMarketSyncStore>(_=>new FileMarketSyncStore(
+        builder.Configuration["MarketData:Sync:Path"]??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"NiftyPrediction","market-sync")));
+    builder.Services.AddScoped<MarketSyncPlanner>();
+    builder.Services.AddSingleton<MarketSyncWorker>();
+    builder.Services.AddHostedService(s=>s.GetRequiredService<MarketSyncWorker>());
     builder.Services.AddScoped<ILiveCollectorStatusStore, EfLiveCollectorStatusStore>();
     builder.Services.AddSingleton<LiveCandlePersistence>();
     builder.Services.AddSingleton<PredictionSchedule>();
@@ -295,6 +304,8 @@ if(profile.Live || builder.Configuration.GetValue<bool>("Observation:CheckOnly")
 app.MapGet("/api/bel/v2/system/status",(ObservationMonitor monitor)=>monitor.Status);
 app.MapGet("/api/bel/v3/observation/status",(BelV3DecisionWorker worker)=>worker.Stats);
 app.MapGet("/api/bel/v3/observation/latest",(BelV3DecisionWorker worker)=>worker.Latest);
+app.MapGet("/api/bel/v3/minute-research/observation/status",(BelMinuteLiveWorker worker)=>worker.Stats);
+app.MapGet("/api/bel/v3/minute-research/observation/latest",(BelMinuteLiveWorker worker)=>worker.Latest);
 app.MapGet("/api/bel/v3/review",async (BelV3ResearchService service,CancellationToken ct)=>
     await service.Review(ct) is {} review ? Results.Ok(review):Results.StatusCode(503));
 if(app.Environment.IsDevelopment())

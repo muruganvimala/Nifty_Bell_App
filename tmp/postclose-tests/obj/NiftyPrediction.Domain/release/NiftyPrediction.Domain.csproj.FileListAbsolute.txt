@@ -1,0 +1,12 @@
+D:\Project\nifty\nifty\tmp\postclose-tests\bin\NiftyPrediction.Domain\release\NiftyPrediction.Domain.deps.json
+D:\Project\nifty\nifty\tmp\postclose-tests\bin\NiftyPrediction.Domain\release\NiftyPrediction.Domain.dll
+D:\Project\nifty\nifty\tmp\postclose-tests\bin\NiftyPrediction.Domain\release\NiftyPrediction.Domain.pdb
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\NiftyPrediction.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\NiftyPrediction.Domain.AssemblyInfoInputs.cache
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\NiftyPrediction.Domain.AssemblyInfo.cs
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\NiftyPrediction.Domain.csproj.CoreCompileInputs.cache
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\NiftyPrediction.Domain.sourcelink.json
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\NiftyPrediction.Domain.dll
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\refint\NiftyPrediction.Domain.dll
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\NiftyPrediction.Domain.pdb
+D:\Project\nifty\nifty\tmp\postclose-tests\obj\NiftyPrediction.Domain\release\ref\NiftyPrediction.Domain.dll

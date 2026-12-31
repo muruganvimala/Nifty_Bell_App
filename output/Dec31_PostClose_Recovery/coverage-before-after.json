@@ -1,0 +1,91 @@
+{
+  "before": [
+    {
+      "symbol": "BANKNIFTY",
+      "interval": 5,
+      "stored": 49,
+      "expected": 75,
+      "absent": 26,
+      "invalidVolume": null
+    },
+    {
+      "symbol": "BEL",
+      "interval": 1,
+      "stored": 247,
+      "expected": 375,
+      "absent": 128,
+      "invalidVolume": 1
+    },
+    {
+      "symbol": "BEL",
+      "interval": 5,
+      "stored": 49,
+      "expected": 75,
+      "absent": 26,
+      "invalidVolume": 0
+    },
+    {
+      "symbol": "NIFTY",
+      "interval": 5,
+      "stored": 49,
+      "expected": 75,
+      "absent": 26,
+      "invalidVolume": null
+    },
+    {
+      "symbol": "PSE",
+      "interval": 5,
+      "stored": 49,
+      "expected": 75,
+      "absent": 26,
+      "invalidVolume": null
+    }
+  ],
+  "after": [
+    {
+      "symbol": "BANKNIFTY",
+      "interval": 5,
+      "stored": 49,
+      "expected": 75,
+      "absent": 26,
+      "invalidVolume": null
+    },
+    {
+      "symbol": "BEL",
+      "interval": 1,
+      "stored": 247,
+      "expected": 375,
+      "absent": 128,
+      "invalidVolume": 1
+    },
+    {
+      "symbol": "BEL",
+      "interval": 5,
+      "stored": 49,
+      "expected": 75,
+      "absent": 26,
+      "invalidVolume": 0
+    },
+    {
+      "symbol": "NIFTY",
+      "interval": 5,
+      "stored": 49,
+      "expected": 75,
+      "absent": 26,
+      "invalidVolume": null
+    },
+    {
+      "symbol": "PSE",
+      "interval": 5,
+      "stored": 49,
+      "expected": 75,
+      "absent": 26,
+      "invalidVolume": null
+    }
+  ],
+  "repairsApplied": false,
+  "sqlRowsBefore": 690,
+  "sqlRowsAfter": 690,
+  "classification": "RETROSPECTIVE",
+  "reason": "REGISTERED_IP_UNVERIFIED"
+}

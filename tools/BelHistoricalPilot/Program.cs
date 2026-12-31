@@ -7,7 +7,7 @@ using NiftyPrediction.Domain;
 using NiftyPrediction.Infrastructure;
 
 // Fixed, explicitly approved pilot. No SQL repository or hosted workers are registered.
-if (args.Length != 1 || args[0] is not ("--approved-phase3-pilot" or "--production-plan" or "--approved-phase3-production" or "--approved-phase3a-connectivity")) return 2;
+if (args.Length != 1 || args[0] is not ("--approved-phase3-pilot" or "--production-plan" or "--approved-phase3-production" or "--approved-phase3a-connectivity" or "--approved-dec31-opening-recovery" or "--approved-dec31-opening-retry" or "--approved-dec31-opening-diagnostic" or "--dec31-network-preflight")) return 2;
 var config = new ConfigurationBuilder().SetBasePath(Path.GetFullPath("nifty"))
     .AddJsonFile("appsettings.json").AddJsonFile("appsettings.Development.json", true)
     .AddUserSecrets("5be1f060-b968-4e46-aa16-d43d472b3cdc").AddEnvironmentVariables().Build();
@@ -26,6 +26,22 @@ var universe = new BelUniverse(http, options);
 var client = new SmartApiHistoricalCandleClient(http, auth, new HistoricalRequestRateLimiter(TimeProvider.System), new ExponentialBackoffDelay(TimeProvider.System), options, NullLogger<SmartApiHistoricalCandleClient>.Instance, new NseCalendar(), archive);
 try
 {
+    if(args[0]=="--dec31-network-preflight")
+    {
+        var address=(await http.GetStringAsync("https://api.ipify.org",ct)).Trim();
+        var apiUri=new Uri(settings.BaseUrl);var checkUri=new Uri("https://api.ipify.org");
+        var apiProxy=HttpClient.DefaultProxy.GetProxy(apiUri);var checkProxy=HttpClient.DefaultProxy.GetProxy(checkUri);
+        var matches=SmartApiOptionsConfiguration.PublicIpv4MatchesObserved(settings.ClientPublicIp,address);
+        var local=System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().SelectMany(n=>n.GetIPProperties().UnicastAddresses).Any(a=>a.Address.ToString()==settings.ClientLocalIp);
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new{HttpStack="DOTNET",ConfiguredPublicIpMatchesObserved=matches,ConfiguredLocalIpMatchesAdapter=local,
+            ApiProxyBypassed=HttpClient.DefaultProxy.IsBypassed(apiUri),IpCheckProxyBypassed=HttpClient.DefaultProxy.IsBypassed(checkUri),
+            ApiProxySpecified=apiProxy!=null&&apiProxy!=apiUri,IpCheckProxySpecified=checkProxy!=null&&checkProxy!=checkUri,
+            ProviderRequests=0,SqlWrites=0,CredentialsPrinted=false}));
+        return matches?0:6;
+    }
+    if (args[0] == "--approved-dec31-opening-recovery") return await OpeningRecovery.Run(config, options, http, archiveRoot, ct);
+    if (args[0] is "--approved-dec31-opening-retry" or "--approved-dec31-opening-diagnostic")
+        return await OpeningRecovery.Run(config,options,http,archiveRoot,ct,retryApproval:true,diagnosticOnly:args[0].EndsWith("diagnostic"));
     if (args[0] == "--approved-phase3a-connectivity")
     {
         var instrument = await new SmartApiInstrumentResolver(http, options, NullLogger<SmartApiInstrumentResolver>.Instance).ResolveAsync("NIFTY",ct);
@@ -62,10 +78,14 @@ catch (SmartApiException error)
     var code = error.ProviderErrorCode ?? error.Code;
     var safeCode = System.Text.RegularExpressions.Regex.IsMatch(code, "^[A-Z]{2}[0-9]{3,6}$") || code is "ACCESS_DENIED" or "HISTORICAL_HTTP_ERROR" or "HTTP_ERROR" ? code : "UNAVAILABLE";
     Console.WriteLine($"PROVIDER_STOP HTTP={error.HttpStatusCode} transient={error.IsTransient} providerCode={safeCode} type=SmartApiException");
+    if(args[0].StartsWith("--approved-dec31-"))
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new{error.HttpStatusCode,error.Code,error.ProviderErrorCode,
+            SanitizedMessage=error.Message,error.RequestPath,error.SanitizedRequestBody,error.HistoricalDiagnostics}));
     return 3;
 }
 catch (Exception error)
 {
+    if(error is Microsoft.Data.SqlClient.SqlException sqlError) Console.WriteLine($"SQL_STOP number={sqlError.Number} state={sqlError.State} class={sqlError.Class}");
     Console.WriteLine($"PILOT_STOP type={error.GetType().Name}");
     return 4;
 }

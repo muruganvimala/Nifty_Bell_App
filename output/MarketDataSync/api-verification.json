@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "missing consent",
+      "httpStatus": 400,
+      "body": {
+        "message": "Explicit historical API/SQL repair authorization and registered-IP confirmation are required."
+      }
+    },
+    {
+      "name": "foreign origin",
+      "httpStatus": 403,
+      "body": {
+        "message": "Historical provider access and SQL repair require a local authorized request."
+      }
+    },
+    {
+      "name": "unsupported pair",
+      "httpStatus": 400,
+      "body": {
+        "message": "Select supported unique symbol/interval pairs."
+      }
+    }
+  ],
+  "startupActionable": 233,
+  "jobCount": 2,
+  "activeJob": null,
+  "states": [
+    "Blocked",
+    "Blocked"
+  ],
+  "noAuthorizedJobSubmittedByTest": true
+}

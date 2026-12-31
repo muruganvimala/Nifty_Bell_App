@@ -1,0 +1,12 @@
+{
+  "credentials": {
+    "ApiKey": "PRESENT",
+    "ClientCode": "PRESENT",
+    "Pin": "PRESENT",
+    "TotpSecret": "PRESENT"
+  },
+  "configuredPublicIp": "PRESENT",
+  "observedIPv4": true,
+  "configuredIPv4": true,
+  "configuredMatchesObserved": false
+}

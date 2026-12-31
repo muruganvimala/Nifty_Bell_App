@@ -12,7 +12,7 @@ public sealed class BelMinuteReplayService(BelV2FeatureService features,Observat
     public bool Allowed(DateTimeOffset asOfUtc)=>!profile.Live && asOfUtc.Offset==TimeSpan.Zero && asOfUtc<=clock.GetUtcNow() &&
         calendar.IsTradingDay(NseCalendar.Date(asOfUtc)) && NseCalendar.Contains(asOfUtc.AddMinutes(-1),"BEL",1);
 
-    private async Task<JsonElement> Score(BelFeatureRow row,CancellationToken ct)
+    public async Task<JsonElement> Score(BelFeatureRow row,CancellationToken ct)
     {
         using var client=clients.CreateClient();client.Timeout=TimeSpan.FromSeconds(30);
         using var response=await client.PostAsJsonAsync("http://127.0.0.1:8193/v3/minute-research/predict",new {

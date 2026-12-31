@@ -14,6 +14,22 @@ namespace NiftyPrediction.Tests;
 public sealed class SmartApiTests
 {
     [Fact]
+    public async Task ExplicitSyncStopsOnThrottled403WithoutRetrying()
+    {
+        var handler=new QueueHandler(Json(HttpStatusCode.Forbidden,"{\"status\":false,\"message\":\"Too many requests\",\"errorcode\":\"AB1004\"}"));
+        var client=new SmartApiHistoricalCandleClient(new HttpClient(handler),new TestSessionProvider(),new NoWaitRateLimiter(),new NoWaitRetryDelay(),Options.Create(ValidOptions()),NullLogger<SmartApiHistoricalCandleClient>.Instance,stopOnForbidden:true);
+        await Assert.ThrowsAsync<SmartApiException>(()=>client.GetAsync(new("NIFTY","NSE","123"),CandleInterval.FiveMinutes,DateTimeOffset.Parse("2026-12-24T03:45:00Z"),DateTimeOffset.Parse("2026-12-24T03:50:00Z"),default));
+        Assert.Single(handler.Requests);
+    }
+    [Theory]
+    [InlineData("203.0.113.4","203.0.113.4",true)]
+    [InlineData("203.0.113.4","203.0.113.5",false)]
+    [InlineData(null,"203.0.113.4",false)]
+    [InlineData("::1","::1",false)]
+    public void HistoricalNetworkPreflightRequiresMatchingActualIpv4(string? configured,string? observed,bool expected)=>
+        Assert.Equal(expected,SmartApiOptionsConfiguration.PublicIpv4MatchesObserved(configured,observed));
+
+    [Fact]
     public void TotpGeneratorMatchesSixDigitRfc6238Sha1Vector()
     {
         const string secret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
@@ -418,6 +434,25 @@ public sealed class SmartApiTests
         Assert.Equal("WEB", captured.Headers["X-SourceID"]);
         Assert.Equal("{\"exchange\":\"NSE\",\"symboltoken\":\"123456789\",\"interval\":\"FIVE_MINUTE\",\"fromdate\":\"2026-12-18 09:15\",\"todate\":\"2026-12-24 15:30\"}", captured.Body);
         Assert.DoesNotContain("test-api-key", exception.SanitizedRequestBody, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("Access denied because of exceeding access rate",true,"TEXT")]
+    [InlineData("<html>Access denied because of exceeding access rate secret-reflected-jwt</html>",true,"HTML")]
+    [InlineData("<html>Forbidden secret-reflected-jwt</html>",false,"HTML")]
+    public async Task HistoricalSingleAttempt403RetainsSafeNonJsonDiagnostics(string body,bool throttle,string kind)
+    {
+        var handler=new QueueHandler(new HttpResponseMessage(HttpStatusCode.Forbidden){Content=new StringContent(body)});
+        var client=new SmartApiHistoricalCandleClient(new HttpClient(handler),new TestSessionProvider(),new NoWaitRateLimiter(),
+            new NoWaitRetryDelay(),Options.Create(ValidOptions()),NullLogger<SmartApiHistoricalCandleClient>.Instance,maximumAttempts:1);
+        var t=new DateTimeOffset(2026,12,31,9,15,0,TimeSpan.FromHours(5.5));
+        var error=await Assert.ThrowsAsync<SmartApiException>(()=>client.GetAsync(new("BEL","NSE","383"),CandleInterval.OneMinute,t,t.AddMinutes(29),default));
+        Assert.Single(handler.Requests);
+        Assert.Equal(throttle,error.IsTransient);
+        Assert.Equal(throttle,error.HistoricalDiagnostics!.ExplicitThrottle);
+        Assert.Equal(kind,error.HistoricalDiagnostics.ResponseKind);
+        Assert.Equal(64,error.HistoricalDiagnostics.BodySha256.Length);
+        Assert.DoesNotContain("secret-reflected-jwt",error.Message);
     }
 
     [Fact]

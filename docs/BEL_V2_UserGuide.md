@@ -45,3 +45,13 @@ Live operation has additional requirements in the
 does not grant permission, change the host profile or start a collector.
 Inspect current system health separately from historical model review. For
 24 December replay use the 1m Trap overlay at 14:56 and 14:57 IST.
+
+## Sync Missing Data — BEL V3 (2026-12-31)
+
+Use **Sync Missing Data** on BEL Intelligence or Market Data. Select Today, last 7/30 days, custom dates, or all missing since the last successful sync, and the required symbol/interval pairs. Click **Preview** first: this reads SQL only and lists missing versus invalid completed candles.
+
+After checking the scope, confirm historical access/SQL repair authorization and the account's registered IP/entitlement, then click **Start authorized sync**. Progress, repaired/inserted rows, failures and history remain visible in the modal. Closing it does not cancel collection. Use **Cancel safely** or explicitly authorize **Resume this exact scope** after interruptions. Fix an IP/authentication/403 problem before resuming; the application does not bypass provider restrictions.
+
+Valid SQL records are preserved. Repaired originals and actual availability timestamps are archived. Features and eligible V3 research outputs are recalculated retrospectively; they never become original live predictions. Charts refresh while preserving date/mode/horizon. No depth, OFI, OI, IV or volume is fabricated. RESEARCH_ONLY / NO_TRADE always applies.
+
+Startup gap detection is enabled; automatic recovery is disabled by default. Configuration, routes, safeguards and evidence: [Market Data Sync](BEL_V3_MarketDataSync.md). Keep the local job/provenance directory in backups. A prepared repair without a commit marker needs review before resume.

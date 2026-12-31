@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="13b0001a-80a6-448c-bac8-b30e9c32c689" name="acer@DESKTOP-8IQS2SO 2026-12-31 11:36:29" runUser="DESKTOP-8IQS2SO\acer" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-31T11:36:29.4441060+05:30" queuing="2026-12-31T11:36:29.4441071+05:30" start="2026-12-31T11:36:22.8959686+05:30" finish="2026-12-31T11:37:06.0256570+05:30" />
+  <TestSettings name="default" id="b1dd6f9e-c071-4633-b635-adb2849a9466">
+    <Deployment runDeploymentRoot="acer_DESKTOP-8IQS2SO_2026-12-31_11_36_29" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f8528923-a34f-4d29-a2ab-848f83d18a61" testId="9483c8db-676f-9ac1-cbf7-6e970c9fc977" testName="NiftyPrediction.Tests.BelDepthTests.MicrostructureSlopesCoverageAndReplayParity" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0505166" startTime="2026-12-31T11:36:28.2572921+05:30" endTime="2026-12-31T11:36:28.2572924+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f8528923-a34f-4d29-a2ab-848f83d18a61" />
+    <UnitTestResult executionId="7ff3c457-2ca5-484f-b431-70b5e1c3608d" testId="eab4da2c-38c6-4b9f-c82d-d7d2a3214a78" testName="NiftyPrediction.Tests.BelDepthTests.OrderFlowHasNoEfSchemaChanges" computerName="DESKTOP-8IQS2SO" duration="00:00:02.5460432" startTime="2026-12-31T11:36:32.9354477+05:30" endTime="2026-12-31T11:36:32.9354489+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ff3c457-2ca5-484f-b431-70b5e1c3608d" />
+    <UnitTestResult executionId="aa23bbc6-3af8-4edd-b580-5d8bd46044dc" testId="6bb60de1-6906-1cca-b47b-8431e4c671b6" testName="NiftyPrediction.Tests.BelDepthTests.V3HashAndQualityGuard" computerName="DESKTOP-8IQS2SO" duration="00:00:00.2244057" startTime="2026-12-31T11:36:28.4820401+05:30" endTime="2026-12-31T11:36:28.4820412+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa23bbc6-3af8-4edd-b580-5d8bd46044dc" />
+    <UnitTestResult executionId="3b6b60c1-d700-4601-ae0f-1e7e106aec46" testId="b0e50495-27cc-db54-e5c8-35f288a3f7ce" testName="NiftyPrediction.Tests.BelDepthTests.V3ArchiveAndSignalRNoDuplicate" computerName="DESKTOP-8IQS2SO" duration="00:00:01.8924507" startTime="2026-12-31T11:36:30.3851076+05:30" endTime="2026-12-31T11:36:30.3851088+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b6b60c1-d700-4601-ae0f-1e7e106aec46">
+      <Output>
+        <StdOut>V3-ROOT C:\Users\acer\AppData\Local\Temp\bel-5a-tests\d4f87bb4f9a540a0a772a70b42dc9863</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1962b91f-fff3-4809-a2e8-b8626bfb4a53" testId="f403cb56-a6cb-471a-3aea-88b499e1f113" testName="NiftyPrediction.Tests.BelDepthTests.V3MinuteReplayRejectsLiveFutureAndNonSessionInputs" computerName="DESKTOP-8IQS2SO" duration="00:00:00.1711070" startTime="2026-12-31T11:37:05.7788195+05:30" endTime="2026-12-31T11:37:05.7788205+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1962b91f-fff3-4809-a2e8-b8626bfb4a53" />
+    <UnitTestResult executionId="abf1d6a0-9ec9-4bbc-8214-8fd98904ca23" testId="ccd40272-081e-86f1-e3cc-14dba34c2eed" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityBenchmark(rate: 1000, seconds: 301)" computerName="DESKTOP-8IQS2SO" duration="00:00:23.1165275" startTime="2026-12-31T11:36:59.5143956+05:30" endTime="2026-12-31T11:36:59.5143964+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="abf1d6a0-9ec9-4bbc-8214-8fd98904ca23">
+      <Output>
+        <StdOut>LIQ-BENCH rate=1000 seconds=301 wall=22.648 fps=13290.1 meanUs=19.31 p95Us=35.30 p99Us=74.10 allocatedMiBs=104.84 heapStartMiB=11.77 heapEndMiB=172.04 rssMiB=249.73 coverage300=1.0000 retained=299.999 depthEvictions=0 flow300=1.0000 lost=0 errors=0 duplicateAlerts=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ea206da7-a4c1-4282-9369-ec42b71f34f7" testId="b8881832-320f-a2d2-0405-f974a2bc2376" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;sequence&quot;)" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0008778" startTime="2026-12-31T11:36:33.0595841+05:30" endTime="2026-12-31T11:36:33.0595854+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea206da7-a4c1-4282-9369-ec42b71f34f7" />
+    <UnitTestResult executionId="4f8fc146-dad9-455a-9d9e-59cb75316942" testId="1346f67b-52df-db30-a2f8-dc9a06330003" testName="NiftyPrediction.Tests.BelDepthTests.MicrostructureElapsedTimeDerivativesAndDiscontinuity" computerName="DESKTOP-8IQS2SO" duration="00:00:00.3910351" startTime="2026-12-31T11:36:28.2083622+05:30" endTime="2026-12-31T11:36:28.2084328+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f8fc146-dad9-455a-9d9e-59cb75316942" />
+    <UnitTestResult executionId="9ca9e44f-a744-4851-8352-cbcdecb29600" testId="31bea507-450b-9c6c-318d-ac2dc96b8ef5" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;partial&quot;)" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0024450" startTime="2026-12-31T11:36:33.0584651+05:30" endTime="2026-12-31T11:36:33.0584659+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ca9e44f-a744-4851-8352-cbcdecb29600" />
+    <UnitTestResult executionId="3c784b51-8f2d-4f64-bb41-30f83eef5073" testId="2155f742-2cbc-6faa-2413-9a48a46a891e" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityQueueLossAndDisabledContract" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0655566" startTime="2026-12-31T11:36:33.1269246+05:30" endTime="2026-12-31T11:36:33.1269255+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c784b51-8f2d-4f64-bb41-30f83eef5073" />
+    <UnitTestResult executionId="2953ea4f-f175-401c-a4ec-5cc2003ff1e1" testId="24477ea1-080e-a25a-dbbe-b817d557a184" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;session&quot;)" computerName="DESKTOP-8IQS2SO" duration="00:00:00.1144969" startTime="2026-12-31T11:36:33.0502784+05:30" endTime="2026-12-31T11:36:33.0502801+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2953ea4f-f175-401c-a4ec-5cc2003ff1e1" />
+    <UnitTestResult executionId="3483fab0-f959-46d8-8660-78f36a1a921b" testId="12146c66-8178-a122-7d86-145b5b3ec16a" testName="NiftyPrediction.Tests.BelDepthTests.V3BindingRequiresSeparatePostFreezeApproval" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0188667" startTime="2026-12-31T11:37:05.7982607+05:30" endTime="2026-12-31T11:37:05.7982615+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3483fab0-f959-46d8-8660-78f36a1a921b" />
+    <UnitTestResult executionId="f73fb696-e725-4db9-9641-0781034eb775" testId="91cc8fad-7337-6a79-0cb3-4d97cf07748e" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;order&quot;)" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0008426" startTime="2026-12-31T11:36:33.0556819+05:30" endTime="2026-12-31T11:36:33.0556823+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f73fb696-e725-4db9-9641-0781034eb775" />
+    <UnitTestResult executionId="d78461e3-ff6e-4c0f-aa86-9f4bbf3d63c3" testId="5f7acab7-4b83-e2f1-bf61-560ad9f2d29e" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityBenchmark(rate: 500, seconds: 3)" computerName="DESKTOP-8IQS2SO" duration="00:00:03.0586834" startTime="2026-12-31T11:36:36.3943543+05:30" endTime="2026-12-31T11:36:36.3943555+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d78461e3-ff6e-4c0f-aa86-9f4bbf3d63c3">
+      <Output>
+        <StdOut>LIQ-BENCH rate=500 seconds=3 wall=3.022 fps=496.4 meanUs=73.52 p95Us=120.60 p99Us=222.10 allocatedMiBs=4.08 heapStartMiB=8.64 heapEndMiB=9.39 rssMiB=113.48 coverage300=0.0067 retained=1.998 depthEvictions=0 flow300=0.0100 lost=0 errors=0 duplicateAlerts=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="496b58f6-1c36-4619-bbd4-a07e6d980875" testId="68d51348-3bbb-5294-6ed7-28aab5b66418" testName="NiftyPrediction.Tests.BelDepthTests.V3BatchSerializationAndStaleResponse" computerName="DESKTOP-8IQS2SO" duration="00:00:00.2052719" startTime="2026-12-31T11:36:33.3330789+05:30" endTime="2026-12-31T11:36:33.3330816+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="496b58f6-1c36-4619-bbd4-a07e6d980875" />
+    <UnitTestResult executionId="b7bf94e6-d424-468d-a79d-46806642acdf" testId="071932e1-3bda-a8a9-db76-4c98d05a5367" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityBenchmark(rate: 100, seconds: 3)" computerName="DESKTOP-8IQS2SO" duration="00:00:03.0188985" startTime="2026-12-31T11:37:02.5347164+05:30" endTime="2026-12-31T11:37:02.5347168+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7bf94e6-d424-468d-a79d-46806642acdf">
+      <Output>
+        <StdOut>LIQ-BENCH rate=100 seconds=3 wall=3.016 fps=99.5 meanUs=44.81 p95Us=99.30 p99Us=203.80 allocatedMiBs=0.87 heapStartMiB=172.14 heapEndMiB=168.89 rssMiB=250.30 coverage300=0.0067 retained=1.990 depthEvictions=0 flow300=0.0099 lost=0 errors=0 duplicateAlerts=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="767a5517-5133-4872-b338-b6b29e111818" testId="4991433c-d7f8-9710-fd48-203c0dda3ea1" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;timestamp&quot;)" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0039503" startTime="2026-12-31T11:36:33.0545828+05:30" endTime="2026-12-31T11:36:33.0545840+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="767a5517-5133-4872-b338-b6b29e111818" />
+    <UnitTestResult executionId="aac7e14d-1008-4ff3-abce-88eb5e44758d" testId="bb587d39-3c2c-3765-0d17-46aef5535ee7" testName="NiftyPrediction.Tests.BelDepthTests.MicrostructureRejectsStaleFutureAndPartialObservations" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0033937" startTime="2026-12-31T11:37:05.6073494+05:30" endTime="2026-12-31T11:37:05.6073503+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aac7e14d-1008-4ff3-abce-88eb5e44758d" />
+    <UnitTestResult executionId="ecd1e71b-aa2a-40e1-8c79-55e206d8629d" testId="3e9c32aa-0124-8cbf-2578-f234b94930e6" testName="NiftyPrediction.Tests.BelDepthTests.V3ReplayUsesExplicitAsOfAndRejectsLiveOrFutureInputs" computerName="DESKTOP-8IQS2SO" duration="00:00:00.0364212" startTime="2026-12-31T11:37:05.6036940+05:30" endTime="2026-12-31T11:37:05.6036945+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ecd1e71b-aa2a-40e1-8c79-55e206d8629d" />
+    <UnitTestResult executionId="11d8cd7e-38f3-4737-88ef-b936eea76a3b" testId="7b28918e-b437-87d8-048c-5d914e94f2d0" testName="NiftyPrediction.Tests.BelDepthTests.LiquidityBenchmark(rate: 1000, seconds: 3)" computerName="DESKTOP-8IQS2SO" duration="00:00:03.0303797" startTime="2026-12-31T11:37:05.5665618+05:30" endTime="2026-12-31T11:37:05.5665635+05:30" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="11d8cd7e-38f3-4737-88ef-b936eea76a3b">
+      <Output>
+        <StdOut>LIQ-BENCH rate=1000 seconds=3 wall=3.017 fps=994.5 meanUs=17.45 p95Us=39.60 p99Us=92.80 allocatedMiBs=8.08 heapStartMiB=168.99 heapEndMiB=175.79 rssMiB=249.70 coverage300=0.0067 retained=1.999 depthEvictions=0 flow300=0.0100 lost=0 errors=0 duplicateAlerts=0</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;timestamp&quot;)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="4991433c-d7f8-9710-fd48-203c0dda3ea1">
+      <Execution id="767a5517-5133-4872-b338-b6b29e111818" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityRejectsDiscontinuity" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.MicrostructureElapsedTimeDerivativesAndDiscontinuity" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="1346f67b-52df-db30-a2f8-dc9a06330003">
+      <Execution id="4f8fc146-dad9-455a-9d9e-59cb75316942" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="MicrostructureElapsedTimeDerivativesAndDiscontinuity" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityBenchmark(rate: 1000, seconds: 301)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="ccd40272-081e-86f1-e3cc-14dba34c2eed">
+      <Execution id="abf1d6a0-9ec9-4bbc-8214-8fd98904ca23" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityBenchmark" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.V3ReplayUsesExplicitAsOfAndRejectsLiveOrFutureInputs" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="3e9c32aa-0124-8cbf-2578-f234b94930e6">
+      <Execution id="ecd1e71b-aa2a-40e1-8c79-55e206d8629d" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="V3ReplayUsesExplicitAsOfAndRejectsLiveOrFutureInputs" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.MicrostructureRejectsStaleFutureAndPartialObservations" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="bb587d39-3c2c-3765-0d17-46aef5535ee7">
+      <Execution id="aac7e14d-1008-4ff3-abce-88eb5e44758d" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="MicrostructureRejectsStaleFutureAndPartialObservations" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.V3BatchSerializationAndStaleResponse" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="68d51348-3bbb-5294-6ed7-28aab5b66418">
+      <Execution id="496b58f6-1c36-4619-bbd4-a07e6d980875" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="V3BatchSerializationAndStaleResponse" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.V3HashAndQualityGuard" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="6bb60de1-6906-1cca-b47b-8431e4c671b6">
+      <Execution id="aa23bbc6-3af8-4edd-b580-5d8bd46044dc" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="V3HashAndQualityGuard" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityQueueLossAndDisabledContract" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="2155f742-2cbc-6faa-2413-9a48a46a891e">
+      <Execution id="3c784b51-8f2d-4f64-bb41-30f83eef5073" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityQueueLossAndDisabledContract" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityBenchmark(rate: 100, seconds: 3)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="071932e1-3bda-a8a9-db76-4c98d05a5367">
+      <Execution id="b7bf94e6-d424-468d-a79d-46806642acdf" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityBenchmark" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.V3MinuteReplayRejectsLiveFutureAndNonSessionInputs" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="f403cb56-a6cb-471a-3aea-88b499e1f113">
+      <Execution id="1962b91f-fff3-4809-a2e8-b8626bfb4a53" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="V3MinuteReplayRejectsLiveFutureAndNonSessionInputs" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;session&quot;)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="24477ea1-080e-a25a-dbbe-b817d557a184">
+      <Execution id="2953ea4f-f175-401c-a4ec-5cc2003ff1e1" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityRejectsDiscontinuity" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;partial&quot;)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="31bea507-450b-9c6c-318d-ac2dc96b8ef5">
+      <Execution id="9ca9e44f-a744-4851-8352-cbcdecb29600" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityRejectsDiscontinuity" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.V3BindingRequiresSeparatePostFreezeApproval" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="12146c66-8178-a122-7d86-145b5b3ec16a">
+      <Execution id="3483fab0-f959-46d8-8660-78f36a1a921b" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="V3BindingRequiresSeparatePostFreezeApproval" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;order&quot;)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="91cc8fad-7337-6a79-0cb3-4d97cf07748e">
+      <Execution id="f73fb696-e725-4db9-9641-0781034eb775" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityRejectsDiscontinuity" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityRejectsDiscontinuity(type: &quot;sequence&quot;)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="b8881832-320f-a2d2-0405-f974a2bc2376">
+      <Execution id="ea206da7-a4c1-4282-9369-ec42b71f34f7" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityRejectsDiscontinuity" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.MicrostructureSlopesCoverageAndReplayParity" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="9483c8db-676f-9ac1-cbf7-6e970c9fc977">
+      <Execution id="f8528923-a34f-4d29-a2ab-848f83d18a61" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="MicrostructureSlopesCoverageAndReplayParity" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityBenchmark(rate: 1000, seconds: 3)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="7b28918e-b437-87d8-048c-5d914e94f2d0">
+      <Execution id="11d8cd7e-38f3-4737-88ef-b936eea76a3b" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityBenchmark" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.LiquidityBenchmark(rate: 500, seconds: 3)" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="5f7acab7-4b83-e2f1-bf61-560ad9f2d29e">
+      <Execution id="d78461e3-ff6e-4c0f-aa86-9f4bbf3d63c3" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="LiquidityBenchmark" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.V3ArchiveAndSignalRNoDuplicate" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="b0e50495-27cc-db54-e5c8-35f288a3f7ce">
+      <Execution id="3b6b60c1-d700-4601-ae0f-1e7e106aec46" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="V3ArchiveAndSignalRNoDuplicate" />
+    </UnitTest>
+    <UnitTest name="NiftyPrediction.Tests.BelDepthTests.OrderFlowHasNoEfSchemaChanges" storage="d:\project\nifty\nifty\tmp\urgent-tests\bin\niftyprediction.tests\release\niftyprediction.tests.dll" id="eab4da2c-38c6-4b9f-c82d-d7d2a3214a78">
+      <Execution id="7ff3c457-2ca5-484f-b431-70b5e1c3608d" />
+      <TestMethod codeBase="D:\Project\nifty\nifty\tmp\urgent-tests\bin\NiftyPrediction.Tests\release\NiftyPrediction.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NiftyPrediction.Tests.BelDepthTests" name="OrderFlowHasNoEfSchemaChanges" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="9483c8db-676f-9ac1-cbf7-6e970c9fc977" executionId="f8528923-a34f-4d29-a2ab-848f83d18a61" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eab4da2c-38c6-4b9f-c82d-d7d2a3214a78" executionId="7ff3c457-2ca5-484f-b431-70b5e1c3608d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6bb60de1-6906-1cca-b47b-8431e4c671b6" executionId="aa23bbc6-3af8-4edd-b580-5d8bd46044dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0e50495-27cc-db54-e5c8-35f288a3f7ce" executionId="3b6b60c1-d700-4601-ae0f-1e7e106aec46" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f403cb56-a6cb-471a-3aea-88b499e1f113" executionId="1962b91f-fff3-4809-a2e8-b8626bfb4a53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ccd40272-081e-86f1-e3cc-14dba34c2eed" executionId="abf1d6a0-9ec9-4bbc-8214-8fd98904ca23" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8881832-320f-a2d2-0405-f974a2bc2376" executionId="ea206da7-a4c1-4282-9369-ec42b71f34f7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1346f67b-52df-db30-a2f8-dc9a06330003" executionId="4f8fc146-dad9-455a-9d9e-59cb75316942" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31bea507-450b-9c6c-318d-ac2dc96b8ef5" executionId="9ca9e44f-a744-4851-8352-cbcdecb29600" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2155f742-2cbc-6faa-2413-9a48a46a891e" executionId="3c784b51-8f2d-4f64-bb41-30f83eef5073" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24477ea1-080e-a25a-dbbe-b817d557a184" executionId="2953ea4f-f175-401c-a4ec-5cc2003ff1e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12146c66-8178-a122-7d86-145b5b3ec16a" executionId="3483fab0-f959-46d8-8660-78f36a1a921b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91cc8fad-7337-6a79-0cb3-4d97cf07748e" executionId="f73fb696-e725-4db9-9641-0781034eb775" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f7acab7-4b83-e2f1-bf61-560ad9f2d29e" executionId="d78461e3-ff6e-4c0f-aa86-9f4bbf3d63c3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="68d51348-3bbb-5294-6ed7-28aab5b66418" executionId="496b58f6-1c36-4619-bbd4-a07e6d980875" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="071932e1-3bda-a8a9-db76-4c98d05a5367" executionId="b7bf94e6-d424-468d-a79d-46806642acdf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4991433c-d7f8-9710-fd48-203c0dda3ea1" executionId="767a5517-5133-4872-b338-b6b29e111818" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bb587d39-3c2c-3765-0d17-46aef5535ee7" executionId="aac7e14d-1008-4ff3-abce-88eb5e44758d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e9c32aa-0124-8cbf-2578-f234b94930e6" executionId="ecd1e71b-aa2a-40e1-8c79-55e206d8629d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b28918e-b437-87d8-048c-5d914e94f2d0" executionId="11d8cd7e-38f3-4737-88ef-b936eea76a3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="20" executed="20" passed="20" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.26)&#xD;
+[xUnit.net 00:00:01.70]   Discovering: NiftyPrediction.Tests&#xD;
+[xUnit.net 00:00:02.11]   Discovered:  NiftyPrediction.Tests&#xD;
+[xUnit.net 00:00:02.13]   Starting:    NiftyPrediction.Tests&#xD;
+[xUnit.net 00:00:40.25]   Finished:    NiftyPrediction.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

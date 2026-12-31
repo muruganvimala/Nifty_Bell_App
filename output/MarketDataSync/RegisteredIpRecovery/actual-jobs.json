@@ -1,0 +1,720 @@
+[
+  {
+    "id": "406e876f846848b98d139ead829a1dff",
+    "preview": {
+      "id": "097a824426e94572b743a3ec472f7e0b",
+      "request": {
+        "range": "Last7",
+        "fromDate": null,
+        "toDate": null,
+        "series": [
+          {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "PSE",
+            "interval": 5
+          }
+        ]
+      },
+      "fromDate": "2026-12-25",
+      "toDate": "2026-12-31",
+      "asOfUtc": "2026-12-31T15:42:37.7770775+00:00",
+      "coverage": [
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          "expected": 1500,
+          "present": 1116,
+          "missing": 380,
+          "invalid": 4,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          "expected": 300,
+          "present": 220,
+          "missing": 78,
+          "invalid": 2,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          "expected": 300,
+          "present": 225,
+          "missing": 75,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          "expected": 300,
+          "present": 224,
+          "missing": 76,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "PSE",
+            "interval": 5
+          },
+          "expected": 300,
+          "present": 216,
+          "missing": 83,
+          "invalid": 1,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        }
+      ],
+      "actionable": 699,
+      "researchOnly": true,
+      "classification": "HISTORICAL_RECOVERY"
+    },
+    "state": "Recomputing",
+    "createdUtc": "2026-12-31T15:42:43.9428673+00:00",
+    "updatedUtc": "2026-12-31T15:43:52.800995+00:00",
+    "results": [
+      {
+        "series": {
+          "symbol": "BEL",
+          "interval": 1
+        },
+        "status": "Completed",
+        "inserted": 380,
+        "repaired": 4,
+        "duplicates": 0,
+        "failedRequests": 0
+      },
+      {
+        "series": {
+          "symbol": "BEL",
+          "interval": 5
+        },
+        "status": "Completed",
+        "inserted": 78,
+        "repaired": 2,
+        "duplicates": 0,
+        "failedRequests": 0
+      },
+      {
+        "series": {
+          "symbol": "NIFTY",
+          "interval": 5
+        },
+        "status": "Completed",
+        "inserted": 75,
+        "repaired": 0,
+        "duplicates": 0,
+        "failedRequests": 0
+      },
+      {
+        "series": {
+          "symbol": "BANKNIFTY",
+          "interval": 5
+        },
+        "status": "Completed",
+        "inserted": 76,
+        "repaired": 0,
+        "duplicates": 0,
+        "failedRequests": 0
+      },
+      {
+        "series": {
+          "symbol": "PSE",
+          "interval": 5
+        },
+        "status": "Completed",
+        "inserted": 83,
+        "repaired": 1,
+        "duplicates": 0,
+        "failedRequests": 0
+      }
+    ],
+    "diagnostic": null,
+    "research": null,
+    "currentSeries": 5,
+    "progress": null,
+    "currentRepaired": 0,
+    "changedDates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "researchOnly": true,
+    "decision": "NO_TRADE",
+    "classification": "HISTORICAL_RECOVERY",
+    "active": true,
+    "plannedChunks": 5,
+    "completedChunks": 5,
+    "percentageComplete": 100,
+    "elapsedMilliseconds": 68858
+  },
+  {
+    "id": "f8056f92919f49269fabc36c25e16909",
+    "preview": {
+      "id": "e7153fe4c0404ac1b0ebe78e35a9bfc3",
+      "request": {
+        "range": "Today",
+        "fromDate": null,
+        "toDate": null,
+        "series": [
+          {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "PSE",
+            "interval": 5
+          }
+        ]
+      },
+      "fromDate": "2026-12-31",
+      "toDate": "2026-12-31",
+      "asOfUtc": "2026-12-31T15:26:44.469745+00:00",
+      "coverage": [
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          "expected": 375,
+          "present": 246,
+          "missing": 128,
+          "invalid": 1,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "PSE",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        }
+      ],
+      "actionable": 233,
+      "researchOnly": true,
+      "classification": "HISTORICAL_RECOVERY"
+    },
+    "state": "Completed",
+    "createdUtc": "2026-12-31T15:26:53.3972454+00:00",
+    "updatedUtc": "2026-12-31T15:41:38.7945904+00:00",
+    "results": [
+      {
+        "series": {
+          "symbol": "BEL",
+          "interval": 1
+        },
+        "status": "Completed",
+        "inserted": 128,
+        "repaired": 1,
+        "duplicates": 0,
+        "failedRequests": 0
+      },
+      {
+        "series": {
+          "symbol": "BEL",
+          "interval": 5
+        },
+        "status": "Completed",
+        "inserted": 26,
+        "repaired": 0,
+        "duplicates": 0,
+        "failedRequests": 0
+      },
+      {
+        "series": {
+          "symbol": "NIFTY",
+          "interval": 5
+        },
+        "status": "Completed",
+        "inserted": 26,
+        "repaired": 0,
+        "duplicates": 0,
+        "failedRequests": 0
+      },
+      {
+        "series": {
+          "symbol": "BANKNIFTY",
+          "interval": 5
+        },
+        "status": "Completed",
+        "inserted": 26,
+        "repaired": 0,
+        "duplicates": 0,
+        "failedRequests": 0
+      },
+      {
+        "series": {
+          "symbol": "PSE",
+          "interval": 5
+        },
+        "status": "Completed",
+        "inserted": 26,
+        "repaired": 0,
+        "duplicates": 0,
+        "failedRequests": 0
+      }
+    ],
+    "diagnostic": "Historical recovery and research outputs are RETROSPECTIVE, excluded from original prospective validation.",
+    "research": {
+      "featureRows": 375,
+      "eligibleRows": 325,
+      "scoredTargets": 3421,
+      "unavailableTargets": 2204,
+      "classification": "RETROSPECTIVE"
+    },
+    "currentSeries": 5,
+    "progress": null,
+    "currentRepaired": 0,
+    "changedDates": [
+      "2026-12-31"
+    ],
+    "researchOnly": true,
+    "decision": "NO_TRADE",
+    "classification": "HISTORICAL_RECOVERY",
+    "active": false,
+    "plannedChunks": 5,
+    "completedChunks": 5,
+    "percentageComplete": 100,
+    "elapsedMilliseconds": 885397
+  },
+  {
+    "id": "96570608e56b4cf88983c7632f69708f",
+    "preview": {
+      "id": "d435e9db942d45a09f39c02b1eeecc9c",
+      "request": {
+        "range": "Today",
+        "fromDate": null,
+        "toDate": null,
+        "series": [
+          {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "PSE",
+            "interval": 5
+          }
+        ]
+      },
+      "fromDate": "2026-12-31",
+      "toDate": "2026-12-31",
+      "asOfUtc": "2026-12-31T15:24:40.0673337+00:00",
+      "coverage": [
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          "expected": 375,
+          "present": 246,
+          "missing": 128,
+          "invalid": 1,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "PSE",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        }
+      ],
+      "actionable": 233,
+      "researchOnly": true,
+      "classification": "HISTORICAL_RECOVERY"
+    },
+    "state": "Blocked",
+    "createdUtc": "2026-12-31T15:24:46.1127018+00:00",
+    "updatedUtc": "2026-12-31T15:24:46.5930307+00:00",
+    "results": [],
+    "diagnostic": "IP_MISMATCH: configured header differs from observed outbound IPv4. Verify registered network; no broker request made.",
+    "research": null,
+    "currentSeries": 0,
+    "progress": null,
+    "currentRepaired": 0,
+    "changedDates": null,
+    "researchOnly": true,
+    "decision": "NO_TRADE",
+    "classification": "HISTORICAL_RECOVERY",
+    "active": false,
+    "plannedChunks": 5,
+    "completedChunks": 0,
+    "percentageComplete": 0,
+    "elapsedMilliseconds": 480
+  },
+  {
+    "id": "4fb36740fc3448a2a1225d4c58e540bc",
+    "preview": {
+      "id": "24376d7fc63e42b68e383e98197b2024",
+      "request": {
+        "range": "Today",
+        "fromDate": null,
+        "toDate": null,
+        "series": [
+          {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "PSE",
+            "interval": 5
+          }
+        ]
+      },
+      "fromDate": "2026-12-31",
+      "toDate": "2026-12-31",
+      "asOfUtc": "2026-12-31T15:22:34.1810692+00:00",
+      "coverage": [
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          "expected": 375,
+          "present": 246,
+          "missing": 128,
+          "invalid": 1,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "PSE",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        }
+      ],
+      "actionable": 233,
+      "researchOnly": true,
+      "classification": "HISTORICAL_RECOVERY"
+    },
+    "state": "Blocked",
+    "createdUtc": "2026-12-31T15:22:41.2253122+00:00",
+    "updatedUtc": "2026-12-31T15:22:41.53094+00:00",
+    "results": [],
+    "diagnostic": "IP_MISMATCH: configured header differs from observed outbound IPv4. Verify registered network; no broker request made.",
+    "research": null,
+    "currentSeries": 0,
+    "progress": null,
+    "currentRepaired": 0,
+    "changedDates": null,
+    "researchOnly": true,
+    "decision": "NO_TRADE",
+    "classification": "HISTORICAL_RECOVERY",
+    "active": false,
+    "plannedChunks": 5,
+    "completedChunks": 0,
+    "percentageComplete": 0,
+    "elapsedMilliseconds": 305
+  },
+  {
+    "id": "da1e284de8584da58b9ea99cb45d90c8",
+    "preview": {
+      "id": "ec442abd064f447198f799671887a177",
+      "request": {
+        "range": "Today",
+        "fromDate": null,
+        "toDate": null,
+        "series": [
+          {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "PSE",
+            "interval": 5
+          }
+        ]
+      },
+      "fromDate": "2026-12-31",
+      "toDate": "2026-12-31",
+      "asOfUtc": "2026-12-31T15:22:12.3268045+00:00",
+      "coverage": [
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          "expected": 375,
+          "present": 246,
+          "missing": 128,
+          "invalid": 1,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "PSE",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        }
+      ],
+      "actionable": 233,
+      "researchOnly": true,
+      "classification": "HISTORICAL_RECOVERY"
+    },
+    "state": "Blocked",
+    "createdUtc": "2026-12-31T15:22:23.6342681+00:00",
+    "updatedUtc": "2026-12-31T15:22:24.299767+00:00",
+    "results": [],
+    "diagnostic": "IP_MISMATCH: configured header differs from observed outbound IPv4. Verify registered network; no broker request made.",
+    "research": null,
+    "currentSeries": 0,
+    "progress": null,
+    "currentRepaired": 0,
+    "changedDates": null,
+    "researchOnly": true,
+    "decision": "NO_TRADE",
+    "classification": "HISTORICAL_RECOVERY",
+    "active": false,
+    "plannedChunks": 5,
+    "completedChunks": 0,
+    "percentageComplete": 0,
+    "elapsedMilliseconds": 665
+  }
+]

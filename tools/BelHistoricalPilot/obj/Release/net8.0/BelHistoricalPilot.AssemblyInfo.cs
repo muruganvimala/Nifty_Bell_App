@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BelHistoricalPilot")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3d180441cfc9af515d0957b4b6119926e8c37129")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+682a80234683787741692421c53e95b0d5a39a1d")]
 [assembly: System.Reflection.AssemblyProductAttribute("BelHistoricalPilot")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BelHistoricalPilot")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -74,7 +74,7 @@ public sealed class MarketCollectorController : ControllerBase
                     var expected = HistoricalCandleBackfillService.ExpectedStarts(chunk.Symbol, chunk.Interval, chunk.FromDate, chunk.ToDate);
                     if (expected.Count == 0) continue;
                     var existing = await repository.GetAsync(chunk.Symbol, chunk.Interval, expected[0], expected[^1], cancellationToken);
-                    var present = HistoricalCandleQualityValidator.Validate(chunk.Symbol, chunk.Interval, chunk.FromDate, chunk.ToDate, existing).Accepted.Select(x => x.StartUtc).ToHashSet();
+                    var present = HistoricalCandleQualityValidator.ExistingValidStarts(chunk.Symbol, chunk.Interval, chunk.FromDate, chunk.ToDate, existing);
                     var missing = expected.Count(x => !present.Contains(x));
                     if (missing > 0) selected.Add(chunk with { ExpectedSlots = missing });
                 }

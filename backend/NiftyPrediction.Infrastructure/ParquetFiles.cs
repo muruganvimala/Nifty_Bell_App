@@ -11,6 +11,7 @@ namespace NiftyPrediction.Infrastructure;
 public sealed class ParquetFiles(ArchiveOptions options) : IParquetArchiveWriter,IParquetArchiveReader
 {
     public static string VersionFor(string dataset)=>dataset is "cash_quote_observations" or "cash_auction_observations"?"BEL-CASH-OBS-1":
+        dataset=="bel_v3_minute_decisions"?"BEL-V3-1M-R01":
         dataset=="bel_microstructure_features"?BelMicrostructureSnapshot.FeatureVersion:
         dataset=="bel_v3_decisions"?"BEL-V3-CAL-1":dataset=="bel_v2_decisions"?"BEL-CAL-1":dataset=="bel_v2_features"?BelFeatureRow.Version:
         dataset is "breakout_trap_features" or "breakout_trap_events"?TrapRow.Version:
@@ -24,6 +25,7 @@ public sealed class ParquetFiles(ArchiveOptions options) : IParquetArchiveWriter
         {"bel_v2_features",typeof(RegimeRow)},
         {"bel_v2_decisions",typeof(RegimeRow)},
         {"bel_v3_decisions",typeof(RegimeRow)},
+        {"bel_v3_minute_decisions",typeof(RegimeRow)},
         {"bel_microstructure_features",typeof(RegimeRow)},
         {"breakout_trap_features",typeof(RegimeRow)},{"breakout_trap_events",typeof(RegimeRow)},
         {"recovery_features",typeof(RegimeRow)},{"recovery_events",typeof(RegimeRow)},

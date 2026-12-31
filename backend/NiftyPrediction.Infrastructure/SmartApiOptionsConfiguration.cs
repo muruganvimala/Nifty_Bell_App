@@ -2,6 +2,10 @@ namespace NiftyPrediction.Infrastructure;
 
 public static class SmartApiOptionsConfiguration
 {
+    public static bool PublicIpv4MatchesObserved(string? configured,string? observed)=>
+        System.Net.IPAddress.TryParse(configured,out var expected)&&System.Net.IPAddress.TryParse(observed,out var actual)&&
+        expected.AddressFamily==System.Net.Sockets.AddressFamily.InterNetwork&&actual.AddressFamily==System.Net.Sockets.AddressFamily.InterNetwork&&expected.Equals(actual);
+
     public static void ApplyNetworkAddressCompatibility(
         SmartApiOptions options,
         Func<string, string?> getConfigurationValue)

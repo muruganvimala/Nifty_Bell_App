@@ -6,6 +6,19 @@ param(
     [switch]$Futures,[switch]$Options,[switch]$Schedule,[switch]$PlanOnly,[switch]$V3Prospective,[switch]$Phase6BReport
 )
 . "$PSScriptRoot\NiftySystem.Common.ps1"
+# Persist pre-launch failures too. Previously these checks threw before a log existed.
+$reports=Join-Path $runtime 'reports'
+$name="BEL-Research-$RegularSession"
+if(!$PlanOnly -and !$Schedule){
+    $null=New-Item -ItemType Directory -Force -Path $reports
+    [ordered]@{utc=[datetime]::UtcNow.ToString('o');stage='PRECHECK_ENTERED'}|ConvertTo-Json -Compress|
+        Add-Content -LiteralPath (Join-Path $reports ($name+'.jsonl')) -Encoding UTF8
+}
+function Stop-BelPrecheck([string]$Code){
+    [ordered]@{utc=[datetime]::UtcNow.ToString('o');stage='PRECHECK_FAILED';code=$Code}|ConvertTo-Json -Compress|
+        Add-Content -LiteralPath (Join-Path $reports ($name+'.jsonl')) -Encoding UTF8
+    throw $Code
+}
 $day=[datetime]::ParseExact($RegularSession,'yyyy-MM-dd',[cultureinfo]::InvariantCulture)
 $zone=[TimeZoneInfo]::FindSystemTimeZoneById('India Standard Time')
 $start=[TimeZoneInfo]::ConvertTimeToUtc($day.AddHours(8).AddMinutes(55),$zone)
@@ -42,8 +55,8 @@ if($Schedule){
     Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Settings $settings -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -RunLevel Limited
     return
 }
-if([datetime]::UtcNow -lt $start -or [datetime]::UtcNow -ge $start.AddMinutes(20)){throw 'Only 08:55 to before 09:15 IST on the approved date'}
-if(Read-NiftyState){throw 'Existing launcher state. Check ownership before observation.'}
+if([datetime]::UtcNow -lt $start -or [datetime]::UtcNow -ge $start.AddMinutes(20)){Stop-BelPrecheck 'OUTSIDE_APPROVED_0855_0915_START_WINDOW'}
+if(Read-NiftyState){Stop-BelPrecheck 'EXISTING_LAUNCHER_OWNERSHIP_REQUIRES_REVIEW'}
 $null=New-Item -ItemType Directory -Force -Path $reports
 $log=Join-Path $reports ($name+'.jsonl')
 function Write-BelCheckpoint($Stage,$Stats=$null){

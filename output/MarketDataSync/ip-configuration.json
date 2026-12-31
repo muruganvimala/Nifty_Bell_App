@@ -1,0 +1,8 @@
+{
+  "outboundMatchesRegistered": true,
+  "dotnetPublicIpUpdated": true,
+  "pythonSecureEnvUpdated": true,
+  "allOtherDotnetValuesPreserved": true,
+  "allOtherPythonValuesPreserved": true,
+  "redirectSettingsUnchanged": true
+}

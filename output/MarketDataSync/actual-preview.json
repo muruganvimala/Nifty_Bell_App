@@ -1,0 +1,98 @@
+{
+    "id":  "0a4e9fec91b748c0b3c8bb80a197d502",
+    "request":  {
+                    "range":  "Today",
+                    "fromDate":  null,
+                    "toDate":  null,
+                    "series":  [
+                                   {
+                                       "symbol":  "BEL",
+                                       "interval":  1
+                                   },
+                                   {
+                                       "symbol":  "BEL",
+                                       "interval":  5
+                                   },
+                                   {
+                                       "symbol":  "NIFTY",
+                                       "interval":  5
+                                   },
+                                   {
+                                       "symbol":  "BANKNIFTY",
+                                       "interval":  5
+                                   },
+                                   {
+                                       "symbol":  "PSE",
+                                       "interval":  5
+                                   }
+                               ]
+                },
+    "fromDate":  "2026-12-31",
+    "toDate":  "2026-12-31",
+    "asOfUtc":  "2026-12-31T15:16:51.0140291+00:00",
+    "coverage":  [
+                     {
+                         "series":  {
+                                        "symbol":  "BEL",
+                                        "interval":  1
+                                    },
+                         "expected":  375,
+                         "present":  246,
+                         "missing":  128,
+                         "invalid":  1,
+                         "unverifiedDates":  0,
+                         "plannedChunks":  1
+                     },
+                     {
+                         "series":  {
+                                        "symbol":  "BEL",
+                                        "interval":  5
+                                    },
+                         "expected":  75,
+                         "present":  49,
+                         "missing":  26,
+                         "invalid":  0,
+                         "unverifiedDates":  0,
+                         "plannedChunks":  1
+                     },
+                     {
+                         "series":  {
+                                        "symbol":  "NIFTY",
+                                        "interval":  5
+                                    },
+                         "expected":  75,
+                         "present":  49,
+                         "missing":  26,
+                         "invalid":  0,
+                         "unverifiedDates":  0,
+                         "plannedChunks":  1
+                     },
+                     {
+                         "series":  {
+                                        "symbol":  "BANKNIFTY",
+                                        "interval":  5
+                                    },
+                         "expected":  75,
+                         "present":  49,
+                         "missing":  26,
+                         "invalid":  0,
+                         "unverifiedDates":  0,
+                         "plannedChunks":  1
+                     },
+                     {
+                         "series":  {
+                                        "symbol":  "PSE",
+                                        "interval":  5
+                                    },
+                         "expected":  75,
+                         "present":  49,
+                         "missing":  26,
+                         "invalid":  0,
+                         "unverifiedDates":  0,
+                         "plannedChunks":  1
+                     }
+                 ],
+    "actionable":  233,
+    "researchOnly":  true,
+    "classification":  "HISTORICAL_RECOVERY"
+}

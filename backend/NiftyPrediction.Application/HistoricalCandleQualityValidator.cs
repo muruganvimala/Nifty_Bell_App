@@ -11,6 +11,16 @@ public sealed record HistoricalCandleQualityResult(IReadOnlyList<MarketCandle> A
 
 public static class HistoricalCandleQualityValidator
 {
+    // Coverage of persisted observations is distinct from validation of a provider response.
+    // Never relabel live observations as HistoricalValidated or modify the stored entity.
+    public static HashSet<DateTimeOffset> ExistingValidStarts(string symbol,CandleInterval interval,DateOnly from,DateOnly to,
+        IEnumerable<MarketCandle> rows,DateTimeOffset? nowUtc=null)=>rows.GroupBy(c=>c.StartUtc).Where(g=>g.Count()==1).Select(g=>g.Single())
+        .Where(c=>c.Symbol==symbol&&c.Interval==interval&&c.StartUtc.Offset==TimeSpan.Zero&&NseCalendar.Date(c.StartUtc)>=from&&NseCalendar.Date(c.StartUtc)<=to&&
+            NseCalendar.Contains(c.StartUtc,symbol,(int)interval)&&ObservationReport.Eligible(c)&&c.EndTimeUtc<=(nowUtc??DateTimeOffset.UtcNow)&&
+            c.Low<=c.Open&&c.Open<=c.High&&c.Low<=c.Close&&c.Close<=c.High&&
+            (symbol!="BEL"||c.Volume==decimal.Truncate(c.Volume!.Value)))
+        .Select(c=>c.StartUtc).ToHashSet();
+
     public static HistoricalCandleQualityResult Validate(string symbol, CandleInterval interval,
         DateOnly fromDate, DateOnly toDate, IEnumerable<MarketCandle> response,
         DateTimeOffset? nowUtc = null)

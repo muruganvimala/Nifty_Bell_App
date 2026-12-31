@@ -7,6 +7,20 @@ namespace NiftyPrediction.Tests;
 public sealed class HistoricalCollectionTests
 {
     [Fact]
+    public void MissingOnlyCoveragePreservesValidLiveRowsWithoutRelaxingProviderQuality()
+    {
+        var day=new DateOnly(2026,12,31);var start=NseCalendar.Open(day);var now=NseCalendar.Close(day).AddHours(1);
+        var live=new MarketCandle("BEL",CandleInterval.OneMinute,start,100,101,99,100,10,true,CandleDataQuality.Observed);
+        var sparse=new MarketCandle("BEL",CandleInterval.OneMinute,start.AddMinutes(1),100,101,99,100,null,true,CandleDataQuality.Sparse);
+        var unknown=new MarketCandle("BEL",CandleInterval.OneMinute,start.AddMinutes(2),100,101,99,100,10,true,CandleDataQuality.Unknown);
+        Assert.Equal(new[]{start},HistoricalCandleQualityValidator.ExistingValidStarts("BEL",CandleInterval.OneMinute,day,day,[live,sparse,unknown],now));
+        Assert.Empty(HistoricalCandleQualityValidator.Validate("BEL",CandleInterval.OneMinute,day,day,[live],now).Accepted);
+        Assert.Empty(HistoricalCandleQualityValidator.ExistingValidStarts("BEL",CandleInterval.OneMinute,day,day,[live,live],now));
+        Assert.Equal(CandleDataQuality.Observed,live.DataQuality);Assert.Null(sparse.Volume);
+        var five=new MarketCandle("NIFTY",CandleInterval.FiveMinutes,start,100,101,99,100,null,true,CandleDataQuality.Complete);
+        Assert.Single(HistoricalCandleQualityValidator.ExistingValidStarts("NIFTY",CandleInterval.FiveMinutes,day,day,[five],now));
+    }
+    [Fact]
     public void ObservedEightThousandRowTruncationRecoversOnlyMissingPrefix()
     {
         var first = new DateOnly(2025,1,1);

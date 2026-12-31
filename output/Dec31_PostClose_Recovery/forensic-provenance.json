@@ -1,0 +1,126 @@
+{
+  "classification": "RETROSPECTIVE_INCOMPLETE_FORENSIC_SNAPSHOT",
+  "originalManifestsUnchanged": true,
+  "datasets": [
+    {
+      "dataset": "bel_v2_decisions",
+      "originalStatus": "WRITING",
+      "listedRows": 2717,
+      "parts": 247,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "bel_v2_features",
+      "originalStatus": "WRITING",
+      "listedRows": 247,
+      "parts": 247,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "bel_v3_decisions",
+      "originalStatus": "WRITING",
+      "listedRows": 1235,
+      "parts": 247,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "breakout_trap_features",
+      "originalStatus": "WRITING",
+      "listedRows": 247,
+      "parts": 247,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "cash_quote_observations",
+      "originalStatus": "WRITING",
+      "listedRows": 8248,
+      "parts": 1425,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "diagnostics",
+      "originalStatus": "WRITING",
+      "listedRows": 4823,
+      "parts": 1295,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "events",
+      "originalStatus": "WRITING",
+      "listedRows": 55,
+      "parts": 11,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "liquidity",
+      "originalStatus": "WRITING",
+      "listedRows": 5604,
+      "parts": 1186,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "market_depth",
+      "originalStatus": "WRITING",
+      "listedRows": 8259,
+      "parts": 1426,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "market_regime_features",
+      "originalStatus": "WRITING",
+      "listedRows": 247,
+      "parts": 247,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "order_book",
+      "originalStatus": "WRITING",
+      "listedRows": 8259,
+      "parts": 1426,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "order_flow",
+      "originalStatus": "WRITING",
+      "listedRows": 5705,
+      "parts": 1192,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "recovery_features",
+      "originalStatus": "WRITING",
+      "listedRows": 247,
+      "parts": 247,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "sudden_movement_diagnostics",
+      "originalStatus": "WRITING",
+      "listedRows": 247,
+      "parts": 247,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    },
+    {
+      "dataset": "sudden_movement_features",
+      "originalStatus": "WRITING",
+      "listedRows": 247,
+      "parts": 247,
+      "unlistedParquet": 0,
+      "partialFiles": 0
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "http": 200,
+    "body": {
+      "configurationIdentity": "SmartAPI-historical-raw-v1|NSE-effective-sessions-20261229-v3|rows=6000|deferIndexTail=False",
+      "expectedSlots": 450,
+      "unverifiedDateCount": 0,
+      "plannedChunks": 2,
+      "missingOnly": true,
+      "chunks": [
+        {
+          "index": 0,
+          "symbol": "BEL",
+          "interval": 1,
+          "fromDate": "2026-12-31",
+          "toDate": "2026-12-31",
+          "expectedSlots": 375,
+          "unverifiedDates": [],
+          "configurationIdentity": "SmartAPI-historical-raw-v1|NSE-effective-sessions-20261229-v3|rows=6000|deferIndexTail=False",
+          "chunkKey": "1e835ff6c50bf88120819d1636b302cadda18198320c196b3c5f5ea1b8f40851"
+        },
+        {
+          "index": 1,
+          "symbol": "BEL",
+          "interval": 5,
+          "fromDate": "2026-12-31",
+          "toDate": "2026-12-31",
+          "expectedSlots": 75,
+          "unverifiedDates": [],
+          "configurationIdentity": "SmartAPI-historical-raw-v1|NSE-effective-sessions-20261229-v3|rows=6000|deferIndexTail=False",
+          "chunkKey": "f5f821c71c93c99bfa4f38d0f538eb237117e4ee8f9d022adcd167b713db8387"
+        }
+      ]
+    }
+  },
+  {
+    "http": 200,
+    "body": {
+      "configurationIdentity": "SmartAPI-historical-raw-v1|NSE-effective-sessions-20261229-v3|rows=6000|deferIndexTail=False",
+      "expectedSlots": 225,
+      "unverifiedDateCount": 0,
+      "plannedChunks": 3,
+      "missingOnly": true,
+      "chunks": [
+        {
+          "index": 0,
+          "symbol": "BANKNIFTY",
+          "interval": 5,
+          "fromDate": "2026-12-31",
+          "toDate": "2026-12-31",
+          "expectedSlots": 75,
+          "unverifiedDates": [],
+          "configurationIdentity": "SmartAPI-historical-raw-v1|NSE-effective-sessions-20261229-v3|rows=6000|deferIndexTail=False",
+          "chunkKey": "65fabf73ceb7429d6d9e1fc452bf569a4fec2feec9a062f8af900c8c219f9770"
+        },
+        {
+          "index": 1,
+          "symbol": "NIFTY",
+          "interval": 5,
+          "fromDate": "2026-12-31",
+          "toDate": "2026-12-31",
+          "expectedSlots": 75,
+          "unverifiedDates": [],
+          "configurationIdentity": "SmartAPI-historical-raw-v1|NSE-effective-sessions-20261229-v3|rows=6000|deferIndexTail=False",
+          "chunkKey": "9799c9d509083200010a15f39d2c06d15d00e4f24d0ffd16dddd4a87e1b21990"
+        },
+        {
+          "index": 2,
+          "symbol": "PSE",
+          "interval": 5,
+          "fromDate": "2026-12-31",
+          "toDate": "2026-12-31",
+          "expectedSlots": 75,
+          "unverifiedDates": [],
+          "configurationIdentity": "SmartAPI-historical-raw-v1|NSE-effective-sessions-20261229-v3|rows=6000|deferIndexTail=False",
+          "chunkKey": "7703b58291fd80d71d33a849694c4989ad844402a852d402161336de186067dd"
+        }
+      ]
+    }
+  }
+]

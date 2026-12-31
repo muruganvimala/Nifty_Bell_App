@@ -13,7 +13,7 @@ public interface IHistoricalCandleSource
 }
 public sealed record BackfillRequest(string Symbol, CandleInterval Interval, DateOnly FromDate, DateOnly ToDate,
     bool MissingOnly = false, int MaximumExpectedRows = HistoricalCollectionPlanner.DefaultMaximumExpectedRows,
-    bool DeferObservedIndexTail = false);
+    bool DeferObservedIndexTail = false,DateTimeOffset? CompletedThroughUtc=null);
 
 public sealed class HistoricalCandleBackfillService(
     IInstrumentResolver instruments,
@@ -70,7 +70,7 @@ public sealed class HistoricalCandleBackfillService(
         ValidateInterval(request.Interval);
         if (request.ToDate < request.FromDate) throw new ArgumentException("toDate must be on or after fromDate.");
         var jobId = $"{symbol}:{request.Interval}:{request.FromDate:yyyyMMdd}:{request.ToDate:yyyyMMdd}:{request.MissingOnly}";
-        var jobLock = JobLocks.GetOrAdd(jobId, _ => new SemaphoreSlim(1, 1));
+        var jobLock = JobLocks.GetOrAdd("shared-historical-collector", _ => new SemaphoreSlim(1, 1));
         await jobLock.WaitAsync(cancellationToken);
         var started = (timeProvider ?? TimeProvider.System).GetUtcNow();
         var timer = Stopwatch.StartNew();
@@ -83,6 +83,12 @@ public sealed class HistoricalCandleBackfillService(
                 previousStatus.RequestedToDate == request.ToDate && previousStatus.Status is "Failed" or "Cancelled";
             var planRequest = new HistoricalCollectionPlanRequest(request.FromDate, request.ToDate, [symbol], [request.Interval], request.MissingOnly, request.MaximumExpectedRows, request.DeferObservedIndexTail);
             var plan = HistoricalCollectionPlanner.Create(planRequest);
+            if(request.CompletedThroughUtc is {} cutoff)
+            {
+                if(cutoff.Offset!=TimeSpan.Zero||cutoff>started)throw new ArgumentException("Completed cutoff must be a past UTC timestamp.");
+                plan=plan with{ConfigurationIdentity=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(plan.ConfigurationIdentity+"|"+cutoff.ToString("O")))).ToLowerInvariant(),
+                    Chunks=plan.Chunks.Select(c=>c with{ExpectedSlots=c.UnverifiedDates.Count>0?c.ExpectedSlots:ExpectedStarts(symbol,request.Interval,c.FromDate,c.ToDate).Count(t=>t.AddMinutes((int)request.Interval)<=cutoff)}).ToArray()};
+            }
             var collectionKey = HistoricalCollectionPlanner.CollectionKey(planRequest, plan.ConfigurationIdentity);
             var oldCheckpoint = checkpoints is null ? null : await checkpoints.GetAsync(collectionKey, cancellationToken);
             var oldByChunk = oldCheckpoint?.Chunks.ToDictionary(x => x.ChunkKey) ?? new Dictionary<string, HistoricalChunkCheckpoint>();
@@ -134,7 +140,7 @@ public sealed class HistoricalCandleBackfillService(
                     current = current with { State = HistoricalChunkState.Running, UpdatedAtUtc = (timeProvider ?? TimeProvider.System).GetUtcNow(), Diagnostic = null };
                     checkpoint = Replace(checkpoint, current, HistoricalCollectionState.Running);
                     await SaveCheckpointAsync(checkpoint, cancellationToken);
-                    var expected = ExpectedStarts(symbol, request.Interval, chunk.FromDate, chunk.ToDate);
+                    var expected = ExpectedStarts(symbol, request.Interval, chunk.FromDate, chunk.ToDate).Where(t=>request.CompletedThroughUtc==null||t.AddMinutes((int)request.Interval)<=request.CompletedThroughUtc).ToList();
                     if (expected.Count == 0)
                     {
                         current = current with { State = HistoricalChunkState.Completed, UpdatedAtUtc = (timeProvider ?? TimeProvider.System).GetUtcNow(), Diagnostic = "No scheduled regular-session slots in this provider window." };
@@ -148,7 +154,7 @@ public sealed class HistoricalCandleBackfillService(
                     var (fromLocal, toLocal) = ToProviderRange(expected, request.Interval);
                     var existing = await candles.GetAsync(symbol, request.Interval, expected.Count == 0 ? fromLocal.ToUniversalTime() : expected[0],
                         expected.Count == 0 ? toLocal.ToUniversalTime() : expected[^1], cancellationToken);
-                    var existingKeys = HistoricalCandleQualityValidator.Validate(symbol, request.Interval, chunk.FromDate, chunk.ToDate, existing).Accepted.Select(x => x.StartUtc).ToHashSet();
+                    var existingKeys = HistoricalCandleQualityValidator.ExistingValidStarts(symbol, request.Interval, chunk.FromDate, chunk.ToDate, existing);
                     var deferred = request.MissingOnly && request.DeferObservedIndexTail ? DeferredIndexTail(symbol, expected, existingKeys) : [];
                     var requestPresent = existingKeys.Concat(deferred).ToHashSet();
                     Exception? chunkFailure = null;
@@ -173,7 +179,7 @@ public sealed class HistoricalCandleBackfillService(
                             var ordered = validation.Accepted.ToArray();
                             var persistence = await candles.UpsertAsync(ordered, cancellationToken);
                             var stored = await candles.GetAsync(symbol, request.Interval, expected[0], expected[^1], cancellationToken);
-                            var covered = HistoricalCandleQualityValidator.Validate(symbol, request.Interval, chunk.FromDate, chunk.ToDate, stored).Accepted.Select(x => x.StartUtc).ToHashSet();
+                            var covered = HistoricalCandleQualityValidator.ExistingValidStarts(symbol, request.Interval, chunk.FromDate, chunk.ToDate, stored);
                             var missing = expected.Where(x => !covered.Contains(x)).ToArray();
                             var complete = missing.Length == 0;
                             var rejected = validation.Counts.InvalidTimestamp + validation.Counts.OutsideRequestedRange +

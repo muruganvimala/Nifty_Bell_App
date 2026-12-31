@@ -1,0 +1,122 @@
+{
+  "httpStatus": 202,
+  "body": {
+    "id": "f8056f92919f49269fabc36c25e16909",
+    "preview": {
+      "id": "e7153fe4c0404ac1b0ebe78e35a9bfc3",
+      "request": {
+        "range": "Today",
+        "fromDate": null,
+        "toDate": null,
+        "series": [
+          {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          {
+            "symbol": "PSE",
+            "interval": 5
+          }
+        ]
+      },
+      "fromDate": "2026-12-31",
+      "toDate": "2026-12-31",
+      "asOfUtc": "2026-12-31T15:26:44.469745+00:00",
+      "coverage": [
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 1
+          },
+          "expected": 375,
+          "present": 246,
+          "missing": 128,
+          "invalid": 1,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BEL",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "NIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "BANKNIFTY",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        },
+        {
+          "series": {
+            "symbol": "PSE",
+            "interval": 5
+          },
+          "expected": 75,
+          "present": 49,
+          "missing": 26,
+          "invalid": 0,
+          "unverifiedDates": 0,
+          "plannedChunks": 1
+        }
+      ],
+      "actionable": 233,
+      "researchOnly": true,
+      "classification": "HISTORICAL_RECOVERY"
+    },
+    "state": "Queued",
+    "createdUtc": "2026-12-31T15:26:53.3972454+00:00",
+    "updatedUtc": "2026-12-31T15:36:07.4512364+00:00",
+    "results": [],
+    "diagnostic": null,
+    "research": null,
+    "currentSeries": 0,
+    "progress": null,
+    "currentRepaired": 0,
+    "changedDates": null,
+    "researchOnly": true,
+    "decision": "NO_TRADE",
+    "classification": "HISTORICAL_RECOVERY",
+    "active": true,
+    "plannedChunks": 5,
+    "completedChunks": 0,
+    "percentageComplete": 0,
+    "elapsedMilliseconds": 554053
+  }
+}

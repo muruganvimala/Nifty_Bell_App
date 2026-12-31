@@ -1,0 +1,10 @@
+[
+  {
+    "case": "one-minute-live",
+    "text": "Model signal\nNO_TRADE\nResearch release\nV3 \u00b7 BEL-V3-1M-R01 \u00b7 R02\nV2 \u00b7 WF01R/CAL01 \u00b7 R01\nPrediction horizon\n1 minute \u00b7 Experimental R01\n3 minutes \u00b7 Frozen V3\n5 minutes \u00b7 Frozen V3\nPrediction target\nDirection pct 1\nDirection atr 1\nFall excursion pct 1\nFall excursion atr 1\nRise excursion pct 1\nRise excursion atr 1\nVolatility expansion range pct 1\nVolatility expansion range atr 1\nRecovery pct 1\nRecovery atr 1\n\nEXPERIMENTAL \u00b7 RESEARCH_ONLY\n\nDATA UNAVAILABLE\nLive one-minute observer is not loaded or unavailable\n\n1m model input \u00b7 Completed 5m context"
+  },
+  {
+    "case": "live-order-book",
+    "text": "\nOBI \u00b7 L1\n0.6824\nOBI \u00b7 L3\n0.8831\nOBI \u00b7 L5\n0.7986\nWeighted OBI\n0.8182\nSpread\n0.05\nOFI\n0\nNormalized OFI\n0\nOFI acceleration\nUnavailable\n\nVALID \u00b7 11:41 IST\n\nOFI \u00b7 INSUFFICIENT_DATA \u00b7 11:41 IST\n\nLiquidity & absorption\nClassification\nUnavailable\nBid disappearance\nUnavailable\nAsk disappearance\nUnavailable\nBid refill\nUnavailable\nAsk refill\nUnavailable\nBuy absorption\nUnavailable\nSell absorption\nUnavailable\n\nINSUFFICIENT_DATA \u00b7 11:41 IST"
+  }
+]
