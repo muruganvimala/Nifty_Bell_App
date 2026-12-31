@@ -107,6 +107,10 @@ try{
     Write-BelCheckpoint 'REVIEW_REQUIRED'
     throw
 }finally{
+    Push-Location $pythonRoot
+    try{
+        & .\.venv\Scripts\python.exe -B -m src.bel_v2.microstructure --inspect-closed --source $archive --day $RegularSession --output $reports *> (Join-Path $reports "BEL-Microstructure-$RegularSession-inspection.log")
+    }finally{Pop-Location}
     if($V3Prospective){
         Push-Location $pythonRoot
         try{

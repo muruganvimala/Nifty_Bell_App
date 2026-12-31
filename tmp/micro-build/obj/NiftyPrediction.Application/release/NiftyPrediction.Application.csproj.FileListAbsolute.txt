@@ -1,0 +1,16 @@
+D:\Project\nifty\nifty\tmp\micro-build\bin\NiftyPrediction.Application\release\NiftyPrediction.Application.deps.json
+D:\Project\nifty\nifty\tmp\micro-build\bin\NiftyPrediction.Application\release\NiftyPrediction.Application.dll
+D:\Project\nifty\nifty\tmp\micro-build\bin\NiftyPrediction.Application\release\NiftyPrediction.Application.pdb
+D:\Project\nifty\nifty\tmp\micro-build\bin\NiftyPrediction.Application\release\NiftyPrediction.Domain.dll
+D:\Project\nifty\nifty\tmp\micro-build\bin\NiftyPrediction.Application\release\NiftyPrediction.Domain.pdb
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPrediction.Application.csproj.AssemblyReference.cache
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPrediction.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPrediction.Application.AssemblyInfoInputs.cache
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPrediction.Application.AssemblyInfo.cs
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPrediction.Application.csproj.CoreCompileInputs.cache
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPrediction.Application.sourcelink.json
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPre.79283815.Up2Date
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPrediction.Application.dll
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\refint\NiftyPrediction.Application.dll
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\NiftyPrediction.Application.pdb
+D:\Project\nifty\nifty\tmp\micro-build\obj\NiftyPrediction.Application\release\ref\NiftyPrediction.Application.dll

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NiftyPrediction.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d8bac46f9e6945c867790bff30090c4f304fd855")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5ca5755612980d6d3f5b884e243862755f76d610")]
 [assembly: System.Reflection.AssemblyProductAttribute("NiftyPrediction.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NiftyPrediction.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

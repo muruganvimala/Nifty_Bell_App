@@ -89,7 +89,8 @@ public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveRead
         return new(quotes.Count,accepted,quotes.Count-accepted,futures.Count,options.Count,oi,iv,rejected);
     }
 
-    public async Task<ReplaySummary> RunAsync(ReplayRequest request,CancellationToken ct=default)
+    public async Task<ReplaySummary> RunAsync(ReplayRequest request,CancellationToken ct=default,
+        BelMicrostructureFeatureService? micro=null,Action<BelMicrostructureSnapshot>? observe=null)
     {
         if (request.Symbol!="BEL" || request.FromTime>request.ToTime || !double.IsFinite(request.ReplaySpeed) ||
             request.ReplaySpeed<0 || request.Dataset!="all" && !ParquetFiles.Types.ContainsKey(request.Dataset))
@@ -145,6 +146,7 @@ public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveRead
                 while(next<boundaries.Length && boundaries[next].AvailableAtUtc<=r.AvailableAtUtc)
                 {
                     flow.Reset(boundaries[next].Reason);
+                    micro?.Reset(boundaries[next].Reason);
                     liquid.Reset(boundaries[next++].Reason);
                     segments++;
                 }
@@ -152,6 +154,9 @@ public sealed class ArchiveReplay(ArchiveManifests manifests,IParquetArchiveRead
                 var ob=obi.Calculate(book);
                 flow.Accept(book);
                 liquid.Accept(book,ob,flow.Current);
+                var feature=micro?.Add(book,ob,flow.Current,liquid.Current,clock.Now,clock.Now,
+                    DateTimeOffset.UtcNow,"RETROSPECTIVE_RECONSTRUCTION");
+                if(feature!=null)observe?.Invoke(feature);
                 transitions+=liquid.DrainChanges().Length;
                 snapshots++;
             }

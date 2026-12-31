@@ -121,6 +121,9 @@ var features=builder.Configuration.GetSection("BelV2:Features").Get<FeatureOptio
 builder.Services.AddSingleton(features);
 builder.Services.AddScoped<BelV2FeatureService>();
 builder.Services.AddScoped<NseMcpApi.Controllers.BelV3ReplayService>();
+builder.Services.AddSingleton(builder.Configuration.GetSection("BelV3:Microstructure").Get<BelMicrostructureFeatureOptions>()??new());
+builder.Services.AddSingleton<BelMicrostructureFeatureService>();
+builder.Services.AddScoped<NseMcpApi.Controllers.BelMinuteReplayService>();
 builder.Services.AddSingleton<BelFeaturePublisher>();
 builder.Services.AddHttpClient<BelSignalDecisionService>(client=>
 {

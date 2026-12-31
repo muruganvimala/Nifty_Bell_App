@@ -26,6 +26,31 @@
 
 Database migration status: unchanged (six migrations). Live validation: pending. Research qualification: pending. Decision policy: NO_TRADE / RESEARCH_ONLY.
 
+### Phase 7A microstructure readiness — READ_ONLY_AUDIT_COMPLETE / DATA_COLLECTION_REQUIRED (2026-12-31)
+
+- [Source and actual archive audit](BEL_V3_Phase07A_Microstructure.md), [machine-readable counts and model inputs](BEL_V3_Phase07A_ArchiveAudit.json). One original live date (December 30), 19 manifests/326,978 rows, 12,657 selected Parquet parts checksum verified, zero changed manifests. 10,972 non-null OBI/spread/microprice snapshots, 370 observed minute buckets and 2,428 reception intervals above three seconds. Original OFI/liquidity/events have zero rows; all 370 minute feature vectors are unavailable due to GAP_OR_INVALID_SESSION_PREFIX.
+- Microprice, OFI acceleration, spread expansion and top-of-book liquidity rates already exist. Dedicated OBI acceleration and multi-level regression liquidity slopes are missing from the research feature contract. Inside/engulfing patterns exist in Python; .NET has wick/trap/recovery rules; dedicated doji/hammer/shooting-star/star/outside-bar catalogue is missing. Reuse session-aware definitions without changing legacy model semantics.
+- Futures/OI observations exist, options chains are all partial, PCR sometimes available, IV/Greeks absent. The five frozen SEL LightGBM artifacts use zero microstructure/derivatives inputs; exact ordered inputs and actual nonzero split features were inspected. Separate advanced 1m/3m/5m training remains blocked on genuine continuous feature rows and independent sessions/events. Prioritized plan is in the audit report.
+- Audit ran before the 08:55 session while the task was Ready. No source changes, restarts, training, orders or schedule changes. Original live archives were preserved, RESEARCH_ONLY / NO_TRADE retained. Phase 7B implementation is not started.
+
+### BEL-TIMESFM-R01 isolated zero-shot experiment — OFFLINE_VERIFIED (2026-12-31)
+
+- [Actual results, provenance and limitations](BEL_TIMESFM_R01_Research.md). Official TimesFM 3.0 checkpoint/repository revisions pinned, separate CPU .venv-timesfm, 72 genuine zero-shot paths on 24 predetermined anchors across 12 complete 2024–2026 sessions. Price, returns and multivariate past-only market/indicator inputs, 1/3/5/10/15-minute metrics. 8,079 selected OHLCV observations matched read-only SQL. Existing data/model/SQL hashes unchanged.
+- All three modes have higher MAE than persistence at all horizons on this bounded research sample. Median inference approximately 171–376 ms, peak process memory 2.72 GiB. Matched LightGBM direction comparisons use only eight 2026 anchors and cannot support superiority. No event probabilities estimated, no model qualified. TimesFM 3.0 weights permit non-commercial research only.
+- Isolated verified-cache FastAPI service and Angular /bel-timesfm forecast view added after offline verification. Actual price/return screenshots captured, Python 3 tests passed, Angular 47 passed/production build. No change to existing launchers, schedules, frozen thresholds or models. Temporary research services stopped, December 31 08:55 observer remains separate. RESEARCH_ONLY / NO_TRADE.
+
+### Isolated next-minute research extension — OFFLINE_VERIFIED (2026-12-31)
+
+- [Actual research results and limitations](BEL_V3_OneMinute_Research.md). MINUTE-R02-01 / BEL-V3-1M-R01 reuses six R02 next-minute event labels and adds two direction/two conditional recovery definitions. Ten targets, 70 LightGBM artifacts, three chronological expanding folds with session embargo, train-only transformations and separated calibration fit/method-selection/audit blocks. Original 107-feature framework and SEL-R02-01 plans preserved.
+- Angular explicit 1/3/5-minute prediction selection, isolated Python/.NET historical inference routes, actual probabilities and unavailable reasons. Subsequent authorized offline startup verified the complete running stack. The new release has no live scheduler or activation.
+- Existing V3 regression tests 5 passed, isolated Release build 0 warnings/errors, Python targeted 15 passed/1 skipped, Angular 46 passed and production build passed. Historical comparison shows weak event precision/recall and near-majority direction behavior; no threshold qualified. Frozen prospective protocol requires 30+ unseen sessions and existing support requirements. NO_TRADE / RESEARCH_ONLY / MODEL_QUALIFICATION_PENDING.
+
+### Next-minute end-to-end integration — OFFLINE_VERIFIED (2026-12-31)
+
+- [Actual integration report and screenshots](BEL_V3_OneMinute_Integration.md). SQL sessions December 15, 16, 24 replayed through .NET features and actual Python LightGBM inference. 1,125 feature rows, 7,474 successful scores, 3,776 explicit unavailable decisions, 7,458 independently matured scored outcomes. All ten target classifiers exercised on eligible inputs in each session. Earlier-prefix predictions exactly matched the complete replay.
+- Actual Angular screenshots verify 1m/3m/5m releases, probabilities, clocks/calibration and unavailable recovery. Real caller-only SignalR replay delivery passed. .NET V3 tests 6 passed, Python 15 passed/1 skipped, Angular 46 passed/production build. SQL counts/hash, R02 and frozen/new manifests verified unchanged. Existing 08:55 IST December 31 task remains Ready with one trigger. All six offline services stopped afterward.
+- LIVE_VALIDATION_PENDING / MODEL_QUALIFICATION_PENDING. These retrospective sessions are excluded from prospective evidence. Experimental live recording remains disabled. NO_TRADE / RESEARCH_ONLY.
+
 ### December 31 supervised research readiness — scheduled
 
 - OFFLINE_VERIFIED: all six services verified in Historical mode and stopped, all five frozen OPT-R02-01 model SHA-256 hashes and pinned SEL-R02-01 plans verified, date/clock checks, archive writable probe, corrected retrospective and regression checks completed. Actual V3 live inference remains unavailable until valid input exists. All five plans remain unqualified and NO_TRADE.

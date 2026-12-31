@@ -12,6 +12,21 @@ namespace NiftyPrediction.Tests;
 public sealed partial class BelDepthTests
 {
     [Fact]
+    public void V3MinuteReplayRejectsLiveFutureAndNonSessionInputs()
+    {
+        var clock=new Clock{Now=new DateTimeOffset(2026,12,31,0,0,0,TimeSpan.Zero)};
+        var profile=new ObservationProfile("Historical",new DateOnly(2026,12,24),false,false,false,false,"",null);
+        var service=new NseMcpApi.Controllers.BelMinuteReplayService(null!,profile,new NseCalendar(),clock,null!);
+        var t=new DateTimeOffset(2026,12,24,8,30,0,TimeSpan.Zero);
+        Assert.True(service.Allowed(t));
+        Assert.False(service.Allowed(clock.Now.AddDays(1)));
+        Assert.False(service.Allowed(t.ToOffset(TimeSpan.FromHours(5.5))));
+        Assert.False(service.Allowed(t.AddHours(3)));
+        var live=new NseMcpApi.Controllers.BelMinuteReplayService(null!,profile with {Mode="LiveObservation"},new NseCalendar(),clock,null!);
+        Assert.False(live.Allowed(t));
+    }
+
+    [Fact]
     public void V3BindingRequiresSeparatePostFreezeApproval()
     {
         ConfigurationManager config=new();

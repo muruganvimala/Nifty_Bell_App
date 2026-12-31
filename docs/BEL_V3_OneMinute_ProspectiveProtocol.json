@@ -1,0 +1,50 @@
+{
+  "version": "BEL-V3-1M-R01",
+  "releaseHash": "bb1e204c71c3132ffe5056e9b2807e3697f9da5db069d620533dce14015d10a8",
+  "modelHashes": {
+    "VOLATILITY_EXPANSION_range_pct_1": "6295c6787f24e0cdaf920f28983e77dc1522c8964e4e3b11162f8ad03628a8f8",
+    "FALL_excursion_pct_1": "d3dc70a495b222fa6a9e8713bfd584129225d73f573d311541796ad2f20f9c78",
+    "RISE_excursion_pct_1": "7242eb646e8da94a9cd767f3d37e0d44d51c521f24c590409dfddba826069e92",
+    "VOLATILITY_EXPANSION_range_atr_1": "7521962cbe410cb2d1787793ac5a424f8261b283af63f45a2727efd8f71ac1b9",
+    "FALL_excursion_atr_1": "6fe8abe183276d4d6e3d9b7b410532db301e0dd115fa3399f456044856a226d2",
+    "RISE_excursion_atr_1": "c3c661d225ca16fb1bc37e1547da9109f70c92663f9668b738ee7b5df220fdac",
+    "direction_pct_1": "03ebd4900e6819ecbcf6e67f83322a28ab872790bb9b9855f42f8afdc1aee3c8",
+    "direction_atr_1": "af6482dcdbb9130ec572e5af6f3f8158e9c0cf9c73a010e4b143520cfa988802",
+    "recovery_pct_1": "9cd47ba6a3cef731b456f6420d071a2dc81ef486dfe762d9dacc98e3b767ce8e",
+    "recovery_atr_1": "30d13f9c8af0c1f0475e62188539884dc3e37a616728596a5d470a1ae2654480"
+  },
+  "schemaHash": "af869604c5a59279ddabf0932aeccfbe92f39a7746be2de24b006871fba3efa9",
+  "plansHash": "b948bbe7bd3358e84c67d3eabece882dd4123ff81e0fb16cd4494320156cdcae",
+  "activation": false,
+  "decision": "NO_TRADE",
+  "researchOnly": true,
+  "minimumUnseenSessions": 30,
+  "criteria": {
+    "minSessionCount": 15,
+    "minSignalSessions": 10,
+    "minAlerts": 50,
+    "minEvents": 30,
+    "minDetected": 20,
+    "minRecall": 0.2,
+    "minCoverage": 0.01,
+    "maxFalsePerSession": 1.0,
+    "minimumFreshSessions": 30
+  },
+  "record": [
+    "target",
+    "raw probabilities",
+    "calibrated probabilities",
+    "model hash",
+    "observation UTC",
+    "availability UTC",
+    "feature quality",
+    "abstention reason",
+    "latency",
+    "subsequent independent outcome"
+  ],
+  "outcomeHorizonMinutes": 1,
+  "availability": "completed contiguous next minute only; never bridge gaps or sessions",
+  "freeze": "Freeze protocol before separately authorized collection; no retuning on prospective sessions",
+  "independentHistoricalEvidence": false,
+  "advanceWarning": "Target touch time is not strict warning before movement onset"
+}

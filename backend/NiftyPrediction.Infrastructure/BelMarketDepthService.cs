@@ -17,7 +17,8 @@ public sealed class InMemoryMarketDepthSnapshotStore : IMarketDepthSnapshotStore
 public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar calendar,TimeProvider clock,
     IMarketDepthSnapshotStore store,IOrderBookImbalanceCalculator calculator,
     BelMarketDepthStatisticsService statistics, IBelOrderFlowService? flow=null,
-    IBelLiquidityDetectionService? liquidity=null,IMarketDataArchive? archive=null)
+    IBelLiquidityDetectionService? liquidity=null,IMarketDataArchive? archive=null,
+    BelMicrostructureFeatureService? micro=null,BelMicrostructureFeatureOptions? microOptions=null)
     : BackgroundService, IBelMarketDepthService, IOrderFlowReader, ILiquidityReader
 {
     private readonly record struct Frame(int Epoch,long Loss,byte[] Bytes,DateTimeOffset Received);
@@ -50,6 +51,7 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
 
     private void Clear(MarketDepthQuality quality,string? reason=null,long count=1)
     {
+        micro?.Reset(reason??quality.ToString());
         flow?.Reset(reason??quality.ToString());
         liquidity?.Reset(reason??quality.ToString());
         Capture(reason=="CONNECTED" && _connections>1?"RECONNECT":reason??quality.ToString(),null,count);
@@ -61,6 +63,7 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
 
     private void Reject(MarketDepthQuality quality,string reason)
     {
+        micro?.Reset(reason);
         RecordRejection(reason);
         // The last accepted snapshot remains usable only until its original freshness deadline.
         flow?.Reset(reason);
@@ -159,6 +162,13 @@ public sealed class BelMarketDepthService(MarketDepthOptions options,NseCalendar
                         _result=result;
                         flow?.Accept(snapshot);
                         if (liquidity?.Enabled==true) liquidity.Accept(snapshot,result,flow?.Current);
+                        if(microOptions?.Enabled==true && micro!=null && archive?.Enabled==true)
+                        {
+                            var now=clock.GetUtcNow();
+                            var feature=micro.Add(snapshot,result,flow?.Current,liquidity?.Current,now,now,now,"PROSPECTIVE_OBSERVATION");
+                            if(feature!=null)archive.TryAppend(new(null,null,null,null,null,[],now,Regime:new("bel_microstructure_features",
+                                snapshot.ExchangeTimestampUtc,now,feature.Quality,snapshot.Source,feature.SegmentId,feature,null)));
+                        }
                         Capture(quality==MarketDepthQuality.PARTIAL?"PARTIAL":null,snapshot);
                     }
                     catch(Exception)

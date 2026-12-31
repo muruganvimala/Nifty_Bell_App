@@ -1,0 +1,14 @@
+{
+  "existingModelsUnchanged": true,
+  "datasetsUnchanged": true,
+  "frozenFivePlansVerified": true,
+  "sqlCounts": {
+    "MarketCandles": 499329,
+    "MarketCollectionStatuses": 6,
+    "MarketLiveCollectorStatuses": 1,
+    "PredictionHistory": 37,
+    "BelPaperSignals": 0,
+    "__EFMigrationsHistory": 6
+  },
+  "priorSqlUnchanged": true
+}

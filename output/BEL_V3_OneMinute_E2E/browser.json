@@ -1,0 +1,18 @@
+[
+  {
+    "horizon": 1,
+    "text": "Model signal\nNO_TRADE\nResearch release\nV3 \u00b7 BEL-V3-1M-R01 \u00b7 R02\nV2 \u00b7 WF01R/CAL01 \u00b7 R01\nPrediction horizon\n1 minute \u00b7 Experimental R01\n3 minutes \u00b7 Frozen V3\n5 minutes \u00b7 Frozen V3\nPrediction target\nDirection pct 1\nDirection atr 1\nFall excursion pct 1\nFall excursion atr 1\nRise excursion pct 1\nRise excursion atr 1\nVolatility expansion range pct 1\nVolatility expansion range atr 1\nRecovery pct 1\nRecovery atr 1\n\nEXPERIMENTAL \u00b7 RESEARCH_ONLY\n\nCalibrated probabilities\n\nDOWN\n13.3%\nSIDEWAYS\n71.5%\nUP\n15.2%\n\nRaw probabilities\n\nDOWN\n13.3%\nSIDEWAYS\n71.5%\nUP\n15.2%\nModel\nBEL-V3-1M-R01\nHorizon\n1 minute\nObservation\n14:00 IST\nCalibration\nraw\nHash\n03ebd4900e6819\nQuality\nVALID\nAvailable\n14:00 IST\nInference (ms)\n1,847.7645\n\nNOT_QUALIFIED\n\n1m model input \u00b7 Completed 5m context\n\nREPLAY \u00b7 Retrospective research using historical close times"
+  },
+  {
+    "horizon": 3,
+    "text": "Model signal\nNO_TRADE\nResearch release\nV3 \u00b7 SEL-R02-01 \u00b7 R02\nV2 \u00b7 WF01R/CAL01 \u00b7 R01\nPrediction horizon\n1 minute \u00b7 Experimental R01\n3 minutes \u00b7 Frozen V3\n5 minutes \u00b7 Frozen V3\nPrediction target\nBase formation \u00b7 3m\nBull trap \u00b7 3m\nCalibrated\nUnavailable\nRaw\nUnavailable\nModel\nSEL-R02-01\nHorizon\n3 min\nCalibration\nsigmoid\nDiagnostic cut\n70.0%\nQuality\nVALID\nObservation\n14:00 IST\nRecorded\n06:31 IST\nHash\n6ab9028f18199c\u2026\n\nIneligible cohort\n\n1m model input \u00b7 Completed 5m context\n\nREPLAY \u00b7 Retrospective research using historical close times"
+  },
+  {
+    "horizon": 5,
+    "text": "Model signal\nNO_TRADE\nResearch release\nV3 \u00b7 SEL-R02-01 \u00b7 R02\nV2 \u00b7 WF01R/CAL01 \u00b7 R01\nPrediction horizon\n1 minute \u00b7 Experimental R01\n3 minutes \u00b7 Frozen V3\n5 minutes \u00b7 Frozen V3\nPrediction target\nSudden fall \u00b7 5m\nATR expansion \u00b7 5m\nFailed recovery \u00b7 5m\nCalibrated\n3.8%\nRaw\n36.6%\nModel\nSEL-R02-01\nHorizon\n5 min\nCalibration\nsigmoid\nDiagnostic cut\n10.0%\nQuality\nVALID\nObservation\n14:00 IST\nRecorded\n06:31 IST\nHash\ne2edf9eada93f9\u2026\n\nBelow threshold\n\n1m model input \u00b7 Completed 5m context\n\nREPLAY \u00b7 Retrospective research using historical close times"
+  },
+  {
+    "case": "unavailable_recovery",
+    "text": "Model signal\nNO_TRADE\nResearch release\nV3 \u00b7 BEL-V3-1M-R01 \u00b7 R02\nV2 \u00b7 WF01R/CAL01 \u00b7 R01\nPrediction horizon\n1 minute \u00b7 Experimental R01\n3 minutes \u00b7 Frozen V3\n5 minutes \u00b7 Frozen V3\nPrediction target\nDirection pct 1\nDirection atr 1\nFall excursion pct 1\nFall excursion atr 1\nRise excursion pct 1\nRise excursion atr 1\nVolatility expansion range pct 1\nVolatility expansion range atr 1\nRecovery pct 1\nRecovery atr 1\n\nEXPERIMENTAL \u00b7 RESEARCH_ONLY\n\nCalibrated probabilities\n\nRaw probabilities\n\nModel\nBEL-V3-1M-R01\nHorizon\n1 minute\nObservation\n14:00 IST\nCalibration\nraw\nHash\n9cd47ba6a3cef7\nQuality\nVALID\nAvailable\n14:00 IST\nInference (ms)\n1,389.432\n\nNO_QUALIFYING_PRECEDING_DECLINE\n\n1m model input \u00b7 Completed 5m context\n\nREPLAY \u00b7 Retrospective research using historical close times"
+  }
+]

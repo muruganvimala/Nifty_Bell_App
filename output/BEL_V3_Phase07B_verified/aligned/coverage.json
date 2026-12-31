@@ -1,0 +1,18 @@
+{
+  "version": "BEL-MICRO-FEATURES-1",
+  "provenance": "RETROSPECTIVE_RECONSTRUCTION",
+  "day": "2026-12-30",
+  "sourceSnapshots": 10972,
+  "eligibleCompletedCandles": 0,
+  "profiles": {
+    "bookEligible": 0,
+    "dynamicsEligible": 0,
+    "flowEligible": 0,
+    "liquidityEligible": 0
+  },
+  "maturedLabels": {},
+  "reasons": {},
+  "researchOnly": true,
+  "decision": "NO_TRADE",
+  "trainingReady": false
+}

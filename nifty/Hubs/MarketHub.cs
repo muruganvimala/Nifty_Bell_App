@@ -32,6 +32,15 @@ public sealed class MarketHub : Hub
 
     public bool AcknowledgeBelV3(string signalId,[FromServices] BelV3DecisionWorker worker)=>worker.Acknowledge(signalId);
 
+    public async Task ReplayBelMinute(DateTimeOffset asOfUtc,[FromServices] BelMinuteReplayService replay)
+    {
+        if(!replay.Allowed(asOfUtc))throw new HubException("Offline completed-minute cutoff required");
+        var result=await replay.At(asOfUtc,Context.ConnectionAborted);
+        if(result is OkObjectResult ok)
+            await Clients.Caller.SendAsync("BelMinuteReplayPrediction",ok.Value,Context.ConnectionAborted);
+        else throw new HubException("Research inference unavailable");
+    }
+
     public async Task ReplayBelV3(DateTimeOffset asOfUtc,[FromServices] BelV3ReplayService replay)
     {
         if(!replay.Allowed(asOfUtc,"REPLAY"))throw new HubException("Completed offline historical cutoff required.");
